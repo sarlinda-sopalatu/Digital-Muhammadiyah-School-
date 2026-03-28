@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Admin Dashboard - Digital Muhammadiyah School</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="responsive-dashboard.css" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#00503a",
+        "secondary": "#2d5a7b",
+        "tertiary": "#8b4557",
+        "accent": "#f0c14b",
+        "surface": "#f8faf9",
+        "on-surface": "#1a1a1a",
+        "muted": "#6b7280",
+      },
+      fontFamily: {
+        "display": ["Outfit", "sans-serif"],
+        "body": ["Space Grotesk", "sans-serif"],
+      },
+    },
+  },
+}
+</script>
+<style>
+*{box-sizing:border-box}body{font-family:'Space Grotesk',sans-serif;background:#f8faf9}
+h1,h2,h3,h4{font-family:'Outfit',sans-serif}
+.sidebar{transition:width .3s}.sidebar-collapsed{width:72px}.sidebar-expanded{width:280px}
+.card{transition:all .3s}.card:hover{transform:translateY(-2px);box-shadow:0 10px 40px rgba(0,0,0,.1)}
+.stat-card{transition:all .3s}.stat-card:hover{transform:scale(1.02)}
+.table-row:hover{background:#f0fdf4}
+</style>
+<link href="muhammadiyah-aisyiyah-theme.css" rel="stylesheet"/>
+<link href="accessibility-suite.css" rel="stylesheet"/>
+<script src="accessibility-suite.js" defer></script>
+<link href="portal-rubric-theme.css" rel="stylesheet"/>
+<script src="portal-rubric.js" defer></script>
+</head>
+<body class="portal-body flex h-screen overflow-hidden">
+<!-- Sidebar -->
+<aside class="portal-sidebar sidebar sidebar-expanded bg-primary text-white flex flex-col h-full">
+<div class="p-4 flex items-center justify-between border-b border-white/10">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center">
+<span class="material-symbols-rounded">admin_panel_settings</span>
+</div>
+<span class="font-bold text-lg sidebar-content">Admin Panel</span>
+</div>
+<button onclick="toggleSidebar()" class="lg:block hidden">
+<span class="material-symbols-rounded">chevron_left</span>
+</button>
+</div>
+
+<nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+<a href="#" class="flex items-center gap-3 px-4 py-3 bg-white/10 rounded-xl">
+<span class="material-symbols-rounded">dashboard</span>
+<span class="sidebar-content">Dashboard</span>
+</a>
+<a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-white/10 rounded-xl transition">
+<span class="material-symbols-rounded">school</span>
+<span class="sidebar-content">Data Siswa</span>
+</a>
+<a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-white/10 rounded-xl transition">
+<span class="material-symbols-rounded">people</span>
+<span class="sidebar-content">Data Guru</span>
+</a>
+<a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-white/10 rounded-xl transition">
+<span class="material-symbols-rounded">class</span>
+<span class="sidebar-content">Kelas & Jurusan</span>
+</a>
+<a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-white/10 rounded-xl transition">
+<span class="material-symbols-rounded">assignment</span>
+<span class="sidebar-content">Nilai Akademik</span>
+</a>
+<a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-white/10 rounded-xl transition">
+<span class="material-symbols-rounded">calendar_month</span>
+<span class="sidebar-content">Kalender</span>
+</a>
+<a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-white/10 rounded-xl transition">
+<span class="material-symbols-rounded">payments</span>
+<span class="sidebar-content">Keuangan</span>
+</a>
+<a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-white/10 rounded-xl transition">
+<span class="material-symbols-rounded">campaign</span>
+<span class="sidebar-content">Pengumuman</span>
+</a>
+<a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-white/10 rounded-xl transition">
+<span class="material-symbols-rounded">settings</span>
+<span class="sidebar-content">Pengaturan</span>
+</a>
+</nav>
+
+<div class="p-4 border-t border-white/10">
+<a href="index.html" class="flex items-center gap-3 px-4 py-3 hover:bg-white/10 rounded-xl transition">
+<span class="material-symbols-rounded">logout</span>
+<span class="sidebar-content">Keluar</span>
+</a>
+</div>
+</aside>
+
+<!-- Main Content -->
+<main class="portal-main flex-1 flex flex-col h-full overflow-hidden">
+<!-- Header -->
+<header class="portal-header bg-white border-b px-6 py-4 flex items-center justify-between">
+<div>
+<h1 class="text-xl font-bold text-on-surface">Dashboard Administrator</h1>
+<p class="text-sm text-muted">Selamat datang, Admin</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<input type="search" placeholder="Cari..." class="pl-10 pr-4 py-2 border rounded-xl focus:ring-2 focus:ring-primary focus:border-primary">
+<span class="material-symbols-rounded absolute left-3 top-1/2 -translate-y-1/2 text-muted">search</span>
+</div>
+<button class="p-2 hover:bg-surface rounded-full relative">
+<span class="material-symbols-rounded">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+</button>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-bold">A</div>
+<div>
+<p class="text-sm font-medium">Administrator</p>
+<p class="text-xs text-muted">admin@digitalmuji.id</p>
+</div>
+</div>
+</div>
+</header>
+
+<!-- Content -->
+<div class="flex-1 overflow-y-auto p-6">
+<div class="portal-toolbar">
+<span class="portal-chip"><span class="material-symbols-rounded text-sm">verified_user</span>Sistem Normal</span>
+<span class="portal-chip"><span class="material-symbols-rounded text-sm">groups</span>5.234 Siswa Aktif</span>
+<span class="portal-chip"><span class="material-symbols-rounded text-sm">campaign</span>3 Pengumuman Pending</span>
+</div>
+
+<!-- Stats -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+<div class="stat-card bg-white p-6 rounded-2xl shadow-sm">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-sm text-muted">Total Siswa</p>
+<p class="text-3xl font-bold text-primary">5,234</p>
+<p class="text-xs text-green-600">↑ 12% dari tahun lalu</p>
+</div>
+<div class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center">
+<span class="material-symbols-rounded text-3xl text-primary">school</span>
+</div>
+</div>
+</div>
+
+<div class="stat-card bg-white p-6 rounded-2xl shadow-sm">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-sm text-muted">Total Guru</p>
+<p class="text-3xl font-bold text-secondary">342</p>
+<p class="text-xs text-green-600">↑ 8% dari tahun lalu</p>
+</div>
+<div class="w-14 h-14 bg-secondary/10 rounded-2xl flex items-center justify-center">
+<span class="material-symbols-rounded text-3xl text-secondary">psychology</span>
+</div>
+</div>
+</div>
+
+<div class="stat-card bg-white p-6 rounded-2xl shadow-sm">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-sm text-muted">Total Kelas</p>
+<p class="text-3xl font-bold text-tertiary">156</p>
+<p class="text-xs text-muted">Aktif semester ini</p>
+</div>
+<div class="w-14 h-14 bg-tertiary/10 rounded-2xl flex items-center justify-center">
+<span class="material-symbols-rounded text-3xl text-tertiary">class</span>
+</div>
+</div>
+</div>
+
+<div class="stat-card bg-white p-6 rounded-2xl shadow-sm">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-sm text-muted">PPDB Terdaftar</p>
+<p class="text-3xl font-bold text-accent">1,890</p>
+<p class="text-xs text-green-600">↑ 23% dari tahun lalu</p>
+</div>
+<div class="w-14 h-14 bg-accent/20 rounded-2xl flex items-center justify-center">
+<span class="material-symbols-rounded text-3xl text-accent">how_to_reg</span>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Charts & Tables -->
+<div class="grid lg:grid-cols-3 gap-6 mb-8">
+<!-- Chart -->
+<div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm">
+<h3 class="font-bold text-lg mb-4">Statistik Siswa per Jenjang</h3>
+<div class="h-64 flex items-end justify-around gap-4">
+<div class="w-full bg-primary/10 rounded-t-lg flex flex-col items-center justify-end pb-2" style="height: 60%">
+<span class="text-xs font-medium">SD</span>
+<span class="text-sm font-bold">2,450</span>
+</div>
+<div class="w-full bg-secondary/10 rounded-t-lg flex flex-col items-center justify-end pb-2" style="height: 45%">
+<span class="text-xs font-medium">SMP</span>
+<span class="text-sm font-bold">1,650</span>
+</div>
+<div class="w-full bg-tertiary/10 rounded-t-lg flex flex-col items-center justify-end pb-2" style="height: 35%">
+<span class="text-xs font-medium">SMA</span>
+<span class="text-sm font-bold">1,134</span>
+</div>
+</div>
+<div class="flex justify-around mt-4">
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-primary rounded-full"></span><span class="text-xs">SD/MI</span></div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-secondary rounded-full"></span><span class="text-xs">SMP/MTs</span></div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-tertiary rounded-full"></span><span class="text-xs">SMA/MA</span></div>
+</div>
+</div>
+
+<!-- Quick Actions -->
+<div class="bg-white p-6 rounded-2xl shadow-sm">
+<h3 class="font-bold text-lg mb-4">Aksi Cepat</h3>
+<div class="space-y-3">
+<button class="w-full flex items-center gap-3 p-3 bg-primary/10 text-primary rounded-xl hover:bg-primary hover:text-white transition">
+<span class="material-symbols-rounded">person_add</span>
+<span>Tambah Siswa</span>
+</button>
+<button class="w-full flex items-center gap-3 p-3 bg-secondary/10 text-secondary rounded-xl hover:bg-secondary hover:text-white transition">
+<span class="material-symbols-rounded">person_add</span>
+<span>Tambah Guru</span>
+</button>
+<button class="w-full flex items-center gap-3 p-3 bg-tertiary/10 text-tertiary rounded-xl hover:bg-tertiary hover:text-white transition">
+<span class="material-symbols-rounded">campaign</span>
+<span>Buat Pengumuman</span>
+</button>
+<button class="w-full flex items-center gap-3 p-3 bg-accent/20 text-on-surface rounded-xl hover:bg-accent transition">
+<span class="material-symbols-rounded">description</span>
+<span>Generate Laporan</span>
+</button>
+</div>
+</div>
+</div>
+
+<!-- Recent Activities -->
+<div class="bg-white p-6 rounded-2xl shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-bold text-lg">Aktivitas Terbaru</h3>
+<a href="#" class="text-sm text-primary hover:underline">Lihat Semua</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full">
+<thead>
+<tr class="border-b">
+<th class="text-left py-3 px-4 text-sm font-medium text-muted">Aktivitas</th>
+<th class="text-left py-3 px-4 text-sm font-medium text-muted">User</th>
+<th class="text-left py-3 px-4 text-sm font-medium text-muted">Waktu</th>
+<th class="text-left py-3 px-4 text-sm font-medium text-muted">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b table-row">
+<td class="py-3 px-4"><div class="flex items-center gap-2"><span class="material-symbols-rounded text-green-600">check_circle</span>Login Sistem</div></td>
+<td class="py-3 px-4 text-sm">Admin</td>
+<td class="py-3 px-4 text-sm">2 menit yang lalu</td>
+<td><span class="px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full">Berhasil</span></td>
+</tr>
+<tr class="border-b table-row">
+<td class="py-3 px-4"><div class="flex items-center gap-2"><span class="material-symbols-rounded text-blue-600">person_add</span>Tambah Siswa Baru</div></td>
+<td class="py-3 px-4 text-sm">Admin</td>
+<td class="py-3 px-4 text-sm">15 menit yang lalu</td>
+<td><span class="px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full">Berhasil</span></td>
+</tr>
+<tr class="border-b table-row">
+<td class="py-3 px-4"><div class="flex items-center gap-2"><span class="material-symbols-rounded text-orange-600">edit</span>Update Nilai</div></td>
+<td class="py-3 px-4 text-sm">Budi Santoso, S.Pd</td>
+<td class="py-3 px-4 text-sm">1 jam yang lalu</td>
+<td><span class="px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full">Berhasil</span></td>
+</tr>
+<tr class="border-b table-row">
+<td class="py-3 px-4"><div class="flex items-center gap-2"><span class="material-symbols-rounded text-red-600">warning</span>Login Gagal</div></td>
+<td class="py-3 px-4 text-sm">Unknown</td>
+<td class="py-3 px-4 text-sm">2 jam yang lalu</td>
+<td><span class="px-2 py-1 bg-red-100 text-red-700 text-xs rounded-full">Gagal</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+</div>
+</main>
+
+<script>
+function toggleSidebar() {
+  const sidebar = document.querySelector('.sidebar');
+  const contents = document.querySelectorAll('.sidebar-content');
+  sidebar.classList.toggle('sidebar-expanded');
+  sidebar.classList.toggle('sidebar-collapsed');
+  contents.forEach(c => c.classList.toggle('hidden'));
+}
+</script>
+</body></html>

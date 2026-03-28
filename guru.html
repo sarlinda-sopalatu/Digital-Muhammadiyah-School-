@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Portal Guru Digital Muhammadiyah - Kelola nilai, materi, dan komunikasi"/>
+<title>Portal Guru - Digital Muhammadiyah School</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="responsive-dashboard.css" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        primary: "#00503a",
+        secondary: "#2d5a7b",
+        tertiary: "#8b4557",
+        accent: "#f0c14b",
+        muted: "#6b7280",
+      },
+      fontFamily: {
+        display: ["Outfit", "sans-serif"],
+        body: ["Space Grotesk", "sans-serif"],
+      },
+    },
+  },
+}
+</script>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Space Grotesk',sans-serif;background:#f8faf9}
+h1,h2,h3,h4{font-family:'Outfit',sans-serif}
+.skip-link{position:absolute;top:-40px;left:0;background:#2d5a7b;color:white;padding:8px 16px;z-index:100;transition:top .3s}
+.skip-link:focus{top:0}
+:focus-visible{outline:3px solid #f0c14b;outline-offset:2px}
+.nav-link{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;transition:.2s;color:#6b7280;width:100%;text-align:left;border:none;cursor:pointer;background:transparent}
+.nav-link:hover{background:#e8f0ed;color:#00503a}
+.nav-link.active{background:#00503a;color:#fff}
+.nav-link:focus-visible{outline:3px solid #f0c14b;outline-offset:2px;box-shadow:0 0 0 5px rgba(240,193,75,0.3)}
+.section-card{background:#fff;border-radius:18px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.kpi{background:linear-gradient(135deg,#eef3f8,#ffffff);border:1px solid #e5e7eb;border-radius:14px;padding:14px}
+.panel{display:none}
+.panel.active{display:block}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.portal-body.contrast-mode{background:#1a1a1a;color:#fff}
+.portal-body.contrast-mode .section-card,.portal-body.contrast-mode .portal-sidebar{background:#262626 !important}
+body.motion-reduced *,.motion-reduced *::before,.motion-reduced *::after{animation:none !important;transition:none !important}
+body.enhanced-focus *:focus-visible{outline:4px solid #f0c14b !important;outline-offset:4px !important}
+</style>
+<link href="muhammadiyah-aisyiyah-theme.css" rel="stylesheet"/>
+<link href="accessibility-suite.css" rel="stylesheet"/>
+<script src="accessibility-suite.js" defer></script>
+<link href="portal-rubric-theme.css" rel="stylesheet"/>
+<script src="portal-rubric.js" defer></script>
+</head>
+<body class="portal-body flex h-screen overflow-hidden" role="application" aria-label="Portal Guru">
+<a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+<div id="a11y-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+<!-- Accessibility Control Panel -->
+<div class="fixed bottom-6 right-6 z-50 flex flex-col gap-2" role="toolbar" aria-label="Pengaturan Aksesibilitas">
+<button onclick="toggleContrast()" aria-label="Mode Kontras Tinggi" class="w-12 h-12 rounded-xl bg-primary text-white shadow-lg hover:scale-110 transition-all flex items-center justify-center"><span class="material-symbols-rounded text-xl">contrast</span></button>
+<button onclick="toggleFocus()" aria-label="Perbesar Indikator Fokus" class="w-12 h-12 rounded-xl bg-white border text-on-surface shadow-lg hover:bg-primary hover:text-white transition-all flex items-center justify-center"><span class="material-symbols-rounded text-xl">center_focus_strong</span></button>
+<button onclick="toggleMotion()" aria-label="Nonaktifkan Animasi" class="w-12 h-12 rounded-xl bg-tertiary text-white shadow-lg hover:scale-110 transition-all flex items-center justify-center"><span class="material-symbols-rounded text-xl">animation</span></button>
+<button onclick="adjustFontSize(15)" aria-label="Perbesar Font" class="w-12 h-12 rounded-xl bg-white border text-on-surface shadow-lg hover:bg-primary hover:text-white transition-all flex items-center justify-center"><span class="material-symbols-rounded text-xl">text_increase</span></button>
+<button onclick="adjustFontSize(-15)" aria-label="Perkecil Font" class="w-12 h-12 rounded-xl bg-white border text-on-surface shadow-lg hover:bg-primary hover:text-white transition-all flex items-center justify-center"><span class="material-symbols-rounded text-xl">text_decrease</span></button>
+</div>
+
+<aside class="portal-sidebar w-72 bg-white border-r flex flex-col h-full" role="navigation" aria-label="Menu Portal Guru">
+  <div class="p-4 border-b">
+    <div class="flex items-center gap-3">
+      <div class="w-12 h-12 bg-secondary rounded-full text-white font-bold flex items-center justify-center" aria-hidden="true">BS</div>
+      <div><p class="font-bold text-sm">Budi Santoso, M.Pd</p><p class="text-xs text-muted">Guru Matematika • NIP 19881212</p></div>
+    </div>
+  </div>
+
+  <nav class="flex-1 p-3 space-y-1 overflow-y-auto" role="menubar" aria-label="Navigasi Guru">
+    <button class="nav-link active" data-target="ringkasan" role="menuitem" aria-selected="true"><span class="material-symbols-rounded" aria-hidden="true">dashboard</span><span>Ringkasan</span></button>
+    <button class="nav-link" data-target="kelas" role="menuitem"><span class="material-symbols-rounded" aria-hidden="true">class</span><span>Manajemen Kelas</span></button>
+    <button class="nav-link" data-target="nilai" role="menuitem"><span class="material-symbols-rounded" aria-hidden="true">assignment</span><span>Nilai & Absensi</span></button>
+    <button class="nav-link" data-target="materi" role="menuitem"><span class="material-symbols-rounded" aria-hidden="true">upload_file</span><span>Bank Materi</span></button>
+    <button class="nav-link" data-target="ujian" role="menuitem"><span class="material-symbols-rounded" aria-hidden="true">quiz</span><span>Tugas & Ujian</span></button>
+    <button class="nav-link" data-target="jadwal" role="menuitem"><span class="material-symbols-rounded" aria-hidden="true">calendar_month</span><span>Jadwal Mengajar</span></button>
+    <button class="nav-link" data-target="komunikasi" role="menuitem"><span class="material-symbols-rounded" aria-hidden="true">chat</span><span>Komunikasi</span></button>
+    <button class="nav-link" data-target="laporan" role="menuitem"><span class="material-symbols-rounded" aria-hidden="true">summarize</span><span>Laporan</span></button>
+    <button class="nav-link" data-target="profil" role="menuitem"><span class="material-symbols-rounded" aria-hidden="true">person</span><span>Profil Guru</span></button>
+  </nav>
+
+  <div class="p-3 border-t"><a href="index.html" class="nav-link hover:bg-red-50 hover:text-red-600" role="menuitem"><span class="material-symbols-rounded" aria-hidden="true">logout</span><span>Keluar</span></a></div>
+</aside>
+
+<main id="main-content" class="portal-main flex-1 overflow-y-auto p-6" role="main" aria-label="Konten Utama">
+  <header class="portal-header">
+    <h1 id="page-title" class="text-2xl font-bold" tabindex="-1">Dashboard Operasional Guru</h1>
+    <p class="text-sm text-muted">Klik menu di kiri untuk menampilkan modul kerja sesuai kebutuhan.</p>
+  </header>
+
+  <div class="portal-toolbar" role="status" aria-live="polite">
+    <span class="portal-chip"><span class="material-symbols-rounded text-sm" aria-hidden="true">groups</span>8 Kelas Aktif</span>
+    <span class="portal-chip"><span class="material-symbols-rounded text-sm" aria-hidden="true">grading</span>18 Penilaian Tertunda</span>
+    <span class="portal-chip"><span class="material-symbols-rounded text-sm" aria-hidden="true">event_available</span>4 Agenda Hari Ini</span>
+  </div>
+
+  <section id="panel-ringkasan" class="panel active" role="region" aria-labelledby="ringkasan-guru">
+    <div class="section-card p-6 bg-gradient-to-r from-secondary to-[#3d6a8b] text-white">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold">Ringkasan Operasional Guru</h2>
+          <p class="text-white/80 text-sm mt-1">Pantau pembelajaran, evaluasi, dan komunikasi wali murid dari satu dashboard.</p>
+        </div>
+        <button class="px-4 py-2 bg-white text-secondary rounded-lg font-semibold text-sm" data-open-target="kelas">Buka Manajemen Kelas</button>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
+        <div class="kpi"><p class="text-xs text-muted">Kelas Diampu</p><p class="text-2xl font-bold text-secondary">8</p></div>
+        <div class="kpi"><p class="text-xs text-muted">Total Siswa</p><p class="text-2xl font-bold text-secondary">240</p></div>
+        <div class="kpi"><p class="text-xs text-muted">Penilaian Tertunda</p><p class="text-2xl font-bold text-orange-600">18</p></div>
+        <div class="kpi"><p class="text-xs text-muted">Materi Terunggah</p><p class="text-2xl font-bold text-secondary">46</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-kelas" class="panel section-card p-6">
+    <h2 class="font-bold text-lg mb-4">Manajemen Kelas</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead><tr class="border-b"><th class="text-left py-2">Kelas</th><th class="text-left py-2">Siswa</th><th class="text-left py-2">Wali Kelas</th><th class="text-left py-2">Progress Materi</th><th class="text-left py-2">Aksi</th></tr></thead>
+        <tbody>
+          <tr class="border-b"><td class="py-2">7A Matematika</td><td>32</td><td>Bu Nia</td><td>72%</td><td><button class="px-2 py-1 bg-secondary text-white rounded text-xs">Buka</button></td></tr>
+          <tr class="border-b"><td class="py-2">7B Matematika</td><td>30</td><td>Pak Asep</td><td>70%</td><td><button class="px-2 py-1 bg-secondary text-white rounded text-xs">Buka</button></td></tr>
+          <tr><td class="py-2">8A Matematika</td><td>28</td><td>Bu Intan</td><td>75%</td><td><button class="px-2 py-1 bg-secondary text-white rounded text-xs">Buka</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="panel-nilai" class="panel section-card p-6">
+    <h2 class="font-bold text-lg mb-4">Nilai & Absensi Harian</h2>
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="border rounded-xl p-4"><p class="font-medium mb-2">Input Nilai Kelas 7A</p><p class="text-sm text-muted mb-3">Komponen: UH 3, proyek mini, partisipasi.</p><button class="px-3 py-2 bg-primary text-white rounded-lg text-xs">Mulai Input</button></div>
+      <div class="border rounded-xl p-4"><p class="font-medium mb-2">Absensi Kelas 8B</p><p class="text-sm text-muted mb-3">Status hari ini: 28 hadir, 1 izin, 1 sakit.</p><button class="px-3 py-2 bg-secondary text-white rounded-lg text-xs">Buka Absensi</button></div>
+    </div>
+  </section>
+
+  <section id="panel-materi" class="panel section-card p-6">
+    <h2 class="font-bold text-lg mb-4">Bank Materi Ajar</h2>
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="border rounded-xl p-4"><p class="font-medium">Modul Persamaan Linear</p><p class="text-sm text-muted">Kelas 8 • PDF 24 halaman • Diunduh 120x</p></div>
+      <div class="border rounded-xl p-4"><p class="font-medium">Video Aljabar Dasar</p><p class="text-sm text-muted">Durasi 18 menit • Kelas 7</p></div>
+      <div class="border rounded-xl p-4"><p class="font-medium">Worksheet HOTS</p><p class="text-sm text-muted">Kelas 9 • 30 soal</p></div>
+      <div class="border rounded-xl p-4"><p class="font-medium">Bank Soal Ulangan</p><p class="text-sm text-muted">120 soal • mudah-menengah-sulit</p></div>
+    </div>
+  </section>
+
+  <section id="panel-ujian" class="panel section-card p-6">
+    <h2 class="font-bold text-lg mb-4">Tugas & Ujian Aktif</h2>
+    <div class="space-y-3">
+      <div class="border rounded-xl p-4"><p class="font-medium">UTS Matematika Kelas 7</p><p class="text-sm text-muted">32 submit, 6 belum submit • Deadline 2 hari lagi</p></div>
+      <div class="border rounded-xl p-4"><p class="font-medium">Quiz Harian Aljabar</p><p class="text-sm text-muted">Status draft • Siap dipublikasikan sore ini</p></div>
+    </div>
+  </section>
+
+  <section id="panel-jadwal" class="panel section-card p-6">
+    <h2 class="font-bold text-lg mb-4">Jadwal Mengajar Mingguan</h2>
+    <div class="grid md:grid-cols-3 gap-4">
+      <div class="border rounded-xl p-4"><p class="font-medium">Senin</p><p class="text-sm text-muted">07:00-10:30 • 7A, 7B</p></div>
+      <div class="border rounded-xl p-4"><p class="font-medium">Selasa</p><p class="text-sm text-muted">07:00-12:30 • 8A, 8B</p></div>
+      <div class="border rounded-xl p-4"><p class="font-medium">Rabu</p><p class="text-sm text-muted">10:00-13:00 • 9A, 9B</p></div>
+    </div>
+  </section>
+
+  <section id="panel-komunikasi" class="panel section-card p-6">
+    <h2 class="font-bold text-lg mb-4">Komunikasi Orang Tua & Siswa</h2>
+    <div class="space-y-3">
+      <div class="border rounded-xl p-4"><p class="font-medium">Wali Murid 8A</p><p class="text-sm text-muted">Mohon update progres remedial anak minggu ini.</p></div>
+      <div class="border rounded-xl p-4"><p class="font-medium">Siswa 7B - Rizki</p><p class="text-sm text-muted">Izin terlambat kirim tugas karena sakit.</p></div>
+    </div>
+  </section>
+
+  <section id="panel-laporan" class="panel section-card p-6">
+    <h2 class="font-bold text-lg mb-4">Laporan Akademik</h2>
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="border rounded-xl p-4"><p class="font-medium">Laporan Bulanan Kelas 7</p><p class="text-sm text-muted">Status: siap dikirim ke wali kelas</p></div>
+      <div class="border rounded-xl p-4"><p class="font-medium">Rekap Penilaian Semester</p><p class="text-sm text-muted">Progress: 82% selesai</p></div>
+    </div>
+  </section>
+
+  <section id="panel-profil" class="panel section-card p-6">
+    <h2 class="font-bold text-lg mb-4">Profil Guru</h2>
+    <div class="grid md:grid-cols-2 gap-4 text-sm">
+      <div class="border rounded-xl p-4"><p class="text-muted">Nama</p><p class="font-medium">Budi Santoso, M.Pd</p></div>
+      <div class="border rounded-xl p-4"><p class="text-muted">Mata Pelajaran</p><p class="font-medium">Matematika</p></div>
+      <div class="border rounded-xl p-4"><p class="text-muted">NIP</p><p class="font-medium">19881212 201001 1 001</p></div>
+      <div class="border rounded-xl p-4"><p class="text-muted">Status</p><p class="font-medium">Guru Tetap</p></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+let fontSize = 100;
+let isContrast = false;
+let isEnhancedFocus = false;
+let isMotionReduced = false;
+const a11yStatus = document.getElementById('a11y-status');
+const body = document.body;
+
+function announce(msg) {
+  if (!a11yStatus) return;
+  a11yStatus.textContent = '';
+  setTimeout(() => { a11yStatus.textContent = msg; }, 50);
+}
+
+const pageTitle = document.getElementById('page-title');
+const navLinks = document.querySelectorAll('.nav-link[data-target]');
+const panels = document.querySelectorAll('.panel');
+const titles = {
+  ringkasan: 'Dashboard Operasional Guru',
+  kelas: 'Manajemen Kelas',
+  nilai: 'Nilai & Absensi',
+  materi: 'Bank Materi',
+  ujian: 'Tugas & Ujian',
+  jadwal: 'Jadwal Mengajar',
+  komunikasi: 'Komunikasi',
+  laporan: 'Laporan',
+  profil: 'Profil Guru',
+};
+
+function openPanel(target) {
+  navLinks.forEach((link) => {
+    const isActive = link.dataset.target === target;
+    link.classList.toggle('active', isActive);
+    link.setAttribute('aria-selected', String(isActive));
+  });
+  panels.forEach((panel) => panel.classList.toggle('active', panel.id === `panel-${target}`));
+  pageTitle.textContent = titles[target] || 'Portal Guru';
+  pageTitle.focus();
+  announce('Halaman ' + titles[target] + ' ditampilkan');
+}
+
+navLinks.forEach((link) => {
+  link.addEventListener('click', () => openPanel(link.dataset.target));
+});
+
+document.querySelectorAll('[data-open-target]').forEach((btn) => {
+  btn.addEventListener('click', () => openPanel(btn.dataset.openTarget));
+});
+
+function toggleContrast() {
+  isContrast = !isContrast;
+  body.classList.toggle('contrast-mode', isContrast);
+  announce(isContrast ? 'Mode kontras tinggi aktif' : 'Mode kontras tinggi nonaktif');
+}
+
+function toggleFocus() {
+  isEnhancedFocus = !isEnhancedFocus;
+  body.classList.toggle('enhanced-focus', isEnhancedFocus);
+  announce(isEnhancedFocus ? 'Indikator fokus diperbesar' : 'Indikator fokus normal');
+}
+
+function toggleMotion() {
+  isMotionReduced = !isMotionReduced;
+  body.classList.toggle('motion-reduced', isMotionReduced);
+  announce(isMotionReduced ? 'Animasi dinonaktifkan' : 'Animasi diaktifkan');
+}
+
+function adjustFontSize(delta) {
+  fontSize = Math.max(70, Math.min(150, fontSize + delta));
+  body.style.fontSize = fontSize + '%';
+  announce('Ukuran font ' + fontSize + '%');
+}
+
+const guruParams = new URLSearchParams(window.location.search);
+const guruJenjang = guruParams.get('jenjang');
+const guruSekolah = guruParams.get('sekolah');
+
+if (guruJenjang) {
+  pageTitle.textContent = `Dashboard Operasional Guru - ${guruJenjang}`;
+}
+
+if (guruSekolah) {
+  const guruInfo = document.querySelector('.p-4.border-b .text-xs.text-muted');
+  if (guruInfo) {
+    guruInfo.textContent = `Guru Matematika • ${guruSekolah}`;
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.altKey && e.key >= '1' && e.key <= '9') {
+    const idx = parseInt(e.key) - 1;
+    const targets = ['ringkasan', 'kelas', 'nilai', 'materi', 'ujian', 'jadwal', 'komunikasi', 'laporan', 'profil'];
+    if (targets[idx]) openPanel(targets[idx]);
+  }
+});
+
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  body.classList.add('motion-reduced');
+}
+</script>
+</body>
+</html>

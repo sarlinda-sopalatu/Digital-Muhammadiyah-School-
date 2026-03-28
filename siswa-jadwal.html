@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Jadwal Kelas - Portal Siswa Digital Muhammadiyah</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="responsive-dashboard.css" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {"primary": "#00503a", "secondary": "#2d5a7b", "tertiary": "#8b4557", "accent": "#f0c14b"},
+      fontFamily: {"display": ["Outfit", "sans-serif"], "body": ["Space Grotesk", "sans-serif"]},
+    },
+  },
+}
+</script>
+<style>
+*{box-sizing:border-box}body{font-family:'Space Grotesk',sans-serif;background:#f8faf9}
+h1,h2,h3,h4{font-family:'Outfit',sans-serif}
+.nav-link{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;transition:all .2s;color:#6b7280}
+.nav-link:hover{background:#e8f0ed;color:#00503a}
+.nav-link.active{background:#00503a;color:white}
+</style>
+<link href="muhammadiyah-aisyiyah-theme.css" rel="stylesheet"/>
+<link href="accessibility-suite.css" rel="stylesheet"/>
+<script src="accessibility-suite.js" defer></script>
+<link href="portal-rubric-theme.css" rel="stylesheet"/>
+<script src="portal-rubric.js" defer></script>
+</head>
+<body class="flex h-screen overflow-hidden">
+<aside class="w-72 bg-white border-r flex flex-col h-full">
+<div class="p-4 border-b">
+<a href="index.html" class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center"><span class="material-symbols-rounded text-white">school</span></div>
+<div><p class="font-bold text-primary">Digital Muhammadiyah</p><p class="text-xs text-gray-500">Portal Siswa</p></div>
+</a>
+<div class="flex items-center gap-3 p-3 bg-gray-100 rounded-xl">
+<div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-lg">AP</div>
+<div><p class="font-bold text-sm">Ahmad Pratama</p><p class="text-xs text-gray-500">Kelas 8A • SMP</p></div>
+</div>
+</div>
+<nav class="flex-1 p-3 space-y-1 overflow-y-auto">
+<p class="text-xs font-medium text-gray-400 px-3 mb-2">MENU UTAMA</p>
+<a href="siswa-dashboard.html" class="nav-link"><span class="material-symbols-rounded">dashboard</span><span>Dashboard</span></a>
+<a href="siswa-jadwal.html" class="nav-link active"><span class="material-symbols-rounded">calendar_month</span><span>Jadwal Kelas</span></a>
+<a href="siswa-materi.html" class="nav-link"><span class="material-symbols-rounded">menu_book</span><span>Materi Pelajaran</span></a>
+<a href="siswa-tugas.html" class="nav-link"><span class="material-symbols-rounded">assignment</span><span>Tugas Saya</span></a>
+<a href="siswa-nilai.html" class="nav-link"><span class="material-symbols-rounded">school</span><span>Nilai & Raport</span></a>
+<a href="siswa-absensi.html" class="nav-link"><span class="material-symbols-rounded">how_to_reg</span><span>Absensi</span></a>
+<p class="text-xs font-medium text-gray-400 px-3 mb-2 mt-4">AKADEMIK</p>
+<a href="siswa-ujian.html" class="nav-link"><span class="material-symbols-rounded">fact_check</span><span>Jadwal Ujian</span></a>
+<a href="siswa-perpus.html" class="nav-link"><span class="material-symbols-rounded">local_library</span><span>Perpustakaan</span></a>
+<a href="siswa-ekskul.html" class="nav-link"><span class="material-symbols-rounded">groups</span><span>Ekstrakurikuler</span></a>
+<p class="text-xs font-medium text-gray-400 px-3 mb-2 mt-4">KEUANGAN</p>
+<a href="siswa-pembayaran.html" class="nav-link"><span class="material-symbols-rounded">payments</span><span>Pembayaran SPP</span></a>
+<p class="text-xs font-medium text-gray-400 px-3 mb-2 mt-4">LAINNYA</p>
+<a href="siswa-pesan.html" class="nav-link"><span class="material-symbols-rounded">chat</span><span>Pesan</span></a>
+<a href="siswa-pengumuman.html" class="nav-link"><span class="material-symbols-rounded">campaign</span><span>Pengumuman</span></a>
+<a href="siswa-prestasi.html" class="nav-link"><span class="material-symbols-rounded">emoji_events</span><span>Prestasi</span></a>
+</nav>
+<div class="p-3 border-t">
+<a href="index.html" class="nav-link hover:bg-red-50 hover:text-red-600"><span class="material-symbols-rounded">logout</span><span>Keluar</span></a>
+</div>
+</aside>
+
+<main class="flex-1 flex flex-col h-full overflow-hidden">
+<header class="bg-white border-b px-6 py-4 flex items-center justify-between">
+<div><h1 class="text-xl font-bold">Jadwal Kelas</h1><p class="text-sm text-gray-500">Semester Genap 2024/2025</p></div>
+<div class="flex items-center gap-3">
+<div class="relative">
+<input type="search" placeholder="Cari..." class="pl-10 pr-4 py-2 border rounded-xl text-sm w-64">
+<span class="material-symbols-rounded absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">search</span>
+</div>
+</div>
+</header>
+
+<div class="flex-1 overflow-y-auto p-6">
+<div class="bg-white rounded-2xl shadow-sm p-6 mb-6">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-bold text-lg">Jadwal Mingguan - Kelas 8A</h3>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-primary text-white rounded-lg text-sm">Cetak Jadwal</button>
+<button class="px-4 py-2 border rounded-lg text-sm">Unduh PDF</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full">
+<thead>
+<tr class="border-b">
+<th class="text-left py-3 px-2 text-sm font-medium text-gray-500">Jam</th>
+<th class="text-center py-3 px-2 text-sm font-medium text-gray-500 bg-blue-50">Senin</th>
+<th class="text-center py-3 px-2 text-sm font-medium text-gray-500">Selasa</th>
+<th class="text-center py-3 px-2 text-sm font-medium text-gray-500">Rabu</th>
+<th class="text-center py-3 px-2 text-sm font-medium text-gray-500">Kamis</th>
+<th class="text-center py-3 px-2 text-sm font-medium text-gray-500">Jumat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b">
+<td class="py-3 px-2 text-sm font-medium">07:00-08:30</td>
+<td class="py-3 px-2 text-center"><span class="px-3 py-2 bg-primary/10 text-primary rounded-lg text-xs font-medium block">Matematika<br><span class="text-gray-400 text-[10px]">R.201</span></span></td>
+<td class="py-3 px-2 text-center"><span class="px-3 py-2 bg-secondary/10 text-secondary rounded-lg text-xs font-medium block">IPA<br><span class="text-gray-400 text-[10px]">Lab IPA</span></span></td>
+<td class="py-3 px-2 text-center"><span class="px-3 py-2 bg-primary/10 text-primary rounded-lg text-xs font-medium block">Matematika<br><span class="text-gray-400 text-[10px]">R.201</span></span></td>
+<td class="py-3 px-2 text-center"><span class="px-3 py-2 bg-tertiary/10 text-tertiary rounded-lg text-xs font-medium block">IPS<br><span class="text-gray-400 text-[10px]">R.102</span></span></td>
+<td class="py-3 px-2 text-center"><span class="px-3 py-2 bg-gray-100 text-gray-700 rounded-lg text-xs font-medium block">PKn<br><span class="text-gray-400 text-[10px]">R.103</span></span></td>
+</tr>
+<tr class="border-b">
+<td class="py-3 px-2 text-sm font-medium">09:00-10:30</td>
+<td class="py-3 px-2 text-center"><span class="px-3 py-2 bg-secondary/10 text-secondary rounded-lg text-xs font-medium block">IPA<br><span class="text-gray-400 text-[10px]">Lab IPA</span></span></td>
+<td class="py-3 px-2 text-center"><span class="px-3 py-2 bg-tertiary/10 text-tertiary rounded-lg text-xs font-medium block">B. Indonesia<br><span class="text-gray-400 text-[10px]">R.202</span></span></td>
+<td class="py-3 px-2 text-center"><span class="px-3 py-2 bg-secondary/10 text-secondary rounded-lg text-xs font-medium block">IPA<br><span class="text-gray-400 text-[10px]">Lab IPA</span></span></td>
+<td class="py-3 px-2 text-center"><span class="px-3 py-2 bg-yellow-100 text-yellow-700 rounded-lg text-xs font-medium block">B. Inggris<br><span class="text-gray-400 text-[10px]">R.104</span></span></td>
+<td class="py-3 px-2 text-center"><span class="px-3 py-2 bg-primary/10 text-primary rounded-lg text-xs font-medium block">Matematika<br><span class="text-gray-400 text-[10px]">R.201</span></span></td>
+</tr>
+<tr class="border-b">
+<td class="py-3 px-2 text-sm font-medium">10:30-12:00</td>
+<td class="py-3 px-2 text-center"><span class="px-3 py-2 bg-tertiary/10 text-tertiary rounded-lg text-xs font-medium block">B. Indonesia<br><span class="text-gray-400 text-[10px]">R.202</span></span></td>
+<td class="py-3 px-2 text-center"><span class="px-3 py-2 bg-primary/10 text-primary rounded-lg text-xs font-medium block">Matematika<br><span class="text-gray-400 text-[10px]">R.201</span></span></td>
+<td class="py-3 px-2 text-center"><span class="px-3 py-2 bg-tertiary/10 text-tertiary rounded-lg text-xs font-medium block">IPS<br><span class="text-gray-400 text-[10px]">R.102</span></span></td>
+<td class="py-3 px-2 text-center"><span class="px-3 py-2 bg-tertiary/10 text-tertiary rounded-lg text-xs font-medium block">B. Indonesia<br><span class="text-gray-400 text-[10px]">R.202</span></span></td>
+<td class="py-3 px-2 text-center"><span class="px-3 py-2 bg-purple-100 text-purple-700 rounded-lg text-xs font-medium block">Seni<br><span class="text-gray-400 text-[10px]">R.105</span></span></td>
+</tr>
+<tr>
+<td class="py-3 px-2 text-sm font-medium">13:00-14:30</td>
+<td class="py-3 px-2 text-center"><span class="px-3 py-2 bg-yellow-100 text-yellow-700 rounded-lg text-xs font-medium block">B. Inggris<br><span class="text-gray-400 text-[10px]">R.104</span></span></td>
+<td class="py-3 px-2 text-center"><span class="px-3 py-2 bg-orange-100 text-orange-700 rounded-lg text-xs font-medium block">PJOK<br><span class="text-gray-400 text-[10px]">Lapangan</span></span></td>
+<td class="py-3 px-2 text-center"><span class="px-3 py-2 bg-green-100 text-green-700 rounded-lg text-xs font-medium block">PAI<br><span class="text-gray-400 text-[10px]">R.106</span></span></td>
+<td class="py-3 px-2 text-center"><span class="px-3 py-2 bg-primary/10 text-primary rounded-lg text-xs font-medium block">Matematika<br><span class="text-gray-400 text-[10px]">R.201</span></span></td>
+<td class="py-3 px-2 text-center"><span class="px-3 py-2 bg-pink-100 text-pink-700 rounded-lg text-xs font-medium block">Tahfidz<br><span class="text-gray-400 text-[10px]">Mushola</span></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="grid md:grid-cols-2 gap-6">
+<div class="bg-white rounded-2xl shadow-sm p-6">
+<h3 class="font-bold text-lg mb-4">Guru Pembimbing</h3>
+<div class="space-y-3">
+<div class="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
+<div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-bold text-sm">BS</div>
+<div><p class="font-medium text-sm">Budi Santoso, M.Pd</p><p class="text-xs text-gray-500">Matematika</p></div>
+</div>
+<div class="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
+<div class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center text-white font-bold text-sm">SA</div>
+<div><p class="font-medium text-sm">Dra. Siti Aminah</p><p class="text-xs text-gray-500">IPA</p></div>
+</div>
+<div class="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
+<div class="w-10 h-10 bg-tertiary rounded-full flex items-center justify-center text-white font-bold text-sm">HH</div>
+<div><p class="font-medium text-sm">Dr. Hasan, M.Hum</p><p class="text-xs text-gray-500">Bahasa Indonesia</p></div>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-2xl shadow-sm p-6">
+<h3 class="font-bold text-lg mb-4">Informasi Kelas</h3>
+<div class="space-y-3">
+<div class="flex justify-between p-3 bg-gray-50 rounded-xl">
+<span class="text-sm text-gray-600">Wali Kelas</span>
+<span class="text-sm font-medium">Budi Santoso, M.Pd</span>
+</div>
+<div class="flex justify-between p-3 bg-gray-50 rounded-xl">
+<span class="text-sm text-gray-600">Jumlah Siswa</span>
+<span class="text-sm font-medium">32 Siswa</span>
+</div>
+<div class="flex justify-between p-3 bg-gray-50 rounded-xl">
+<span class="text-sm text-gray-600">Ruang Kelas</span>
+<span class="text-sm font-medium">Ruang 201</span>
+</div>
+<div class="flex justify-between p-3 bg-gray-50 rounded-xl">
+<span class="text-sm text-gray-600">Jam Masuk</span>
+<span class="text-sm font-medium">07:00 WIB</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

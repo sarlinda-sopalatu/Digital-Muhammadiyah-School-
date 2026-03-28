@@ -1,0 +1,4260 @@
+<!DOCTYPE html>
+<html class="light" lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="description" content="Digital Muhammadiyah School - Portal Pendidikan Inklusif untuk SD/SMP/SMA. Desain responsif dengan aksesibilitas penuh untuk semua siswa."/>
+<title>Digital Muhammadiyah School - Portal Pendidikan Inklusif</title>
+<link rel="icon" href="data:image/svg+xml,< svg xmlns='C:\Desain ui.ux - Copy' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏫</text></>">
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#00503a",
+        "primary-dark": "#003828",
+        "primary-light": "#007255",
+        "accent": "#f0c14b",
+        "accent-dark": "#d4a83a",
+        "secondary": "#2d5a7b",
+        "tertiary": "#8b4557",
+        "surface": "#fefefe",
+        "surface-elevated": "#ffffff",
+        "surface-muted": "#f5f7f6",
+        "surface-green": "#e8f0ed",
+        "on-surface": "#1a1a1a",
+        "on-surface-muted": "#6b6b6b",
+        "outline": "#d4d4d4",
+      },
+      fontFamily: {
+        "display": ["Outfit", "sans-serif"],
+        "body": ["Space Grotesk", "sans-serif"],
+      },
+    },
+  },
+}
+</script>
+
+<style>
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: #fefefe;
+}
+h1, h2, h3, h4, h5, h6 { font-family: 'Outfit', sans-serif; }
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #f5f7f6; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #00503a, #007255); border-radius: 5px; }
+
+:focus-visible { outline: 3px solid #f0c14b; outline-offset: 2px; }
+
+.gradient-text-mui {
+  background: linear-gradient(135deg, #00503a 0%, #007255 50%, #f0c14b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bg-mui-light { background-color: #e8f0ed; }
+
+.glass {
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.5);
+}
+
+.blob {
+  filter: blur(50px);
+  opacity: 0.4;
+  animation: blobFloat 10s ease-in-out infinite;
+}
+
+@keyframes blobFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -30px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes float-delayed {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 80, 58, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(0, 80, 58, 0.5); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-slide-up { animation: slideUp 0.8s ease-out forwards; }
+.animate-scale-in { animation: scaleIn 0.6s ease-out forwards; }
+.animate-float { animation: float 3s ease-in-out infinite; }
+.animate-float-delayed { animation: float-delayed 3.5s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+
+.card-hover {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.card-hover:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 25px 50px -12px rgba(0, 80, 58, 0.25);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #00503a 0%, #007255 100%);
+  transition: all 0.3s ease;
+}
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(0, 80, 58, 0.35);
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, #f0c14b 0%, #d4a83a 100%);
+  color: #1a1a1a;
+  transition: all 0.3s ease;
+}
+.btn-accent:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(240, 193, 75, 0.4);
+}
+
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(0, 80, 58, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.orbe {
+  border-radius: 50% 40% 60% 50% / 50% 60% 40% 50%;
+}
+
+.sdg-badge {
+  background: linear-gradient(135deg, #1f8a4a, #2da65d);
+}
+
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #00503a;
+  color: white;
+  padding: 8px 16px;
+  z-index: 100;
+  transition: top 0.3s;
+}
+.skip-link:focus {
+  top: 0;
+}
+
+.tabs input[type="radio"] { display: none; }
+.tabs input[type="radio"]:checked + label {
+  background: linear-gradient(135deg, #00503a, #007255);
+  color: white;
+}
+.tabs .tab-content { display: none; }
+.tabs input[type="radio"]:checked ~ .tab-content { display: block; }
+
+.role-pill {
+  border: 1px solid #d4d4d4;
+  background: #ffffff;
+  color: #1a1a1a;
+  transition: all 0.2s ease;
+}
+
+.role-pill:hover,
+.role-pill:focus-visible {
+  background: #e8f0ed;
+  border-color: #00503a;
+  color: #00503a;
+}
+
+.role-option {
+  border: 1px solid #d4d4d4;
+  border-radius: 0.9rem;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.92);
+  text-align: center;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.role-option:hover {
+  border-color: #00503a;
+  background: rgba(0, 80, 58, 0.06);
+}
+
+.role-option.active {
+  border-color: #00503a;
+  background: linear-gradient(135deg, rgba(0, 80, 58, 0.1), rgba(0, 114, 85, 0.08));
+  color: #00503a;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 80, 58, 0.15);
+}
+
+.mobile-quick-nav {
+  backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.94);
+  border-top: 1px solid #d4d4d4;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+body.contrast-mode {
+  background: #0f1110;
+  color: #ffffff;
+}
+
+body.contrast-mode .bg-white,
+body.contrast-mode .bg-mui-light,
+body.contrast-mode .bg-surface,
+body.contrast-mode .bg-surface-muted,
+body.contrast-mode .bg-surface-elevated {
+  background: #161917 !important;
+}
+
+body.contrast-mode .text-on-surface,
+body.contrast-mode .text-on-surface-muted,
+body.contrast-mode p,
+body.contrast-mode li,
+body.contrast-mode h1,
+body.contrast-mode h2,
+body.contrast-mode h3,
+body.contrast-mode h4,
+body.contrast-mode h5,
+body.contrast-mode h6 {
+  color: #ffffff !important;
+}
+
+body.contrast-mode a,
+body.contrast-mode button {
+  text-decoration-thickness: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body.motion-reduced *, body.motion-reduced *::before, body.motion-reduced *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+body.motion-reduced .blob,
+body.motion-reduced .animate-float,
+body.motion-reduced .animate-float-delayed,
+body.motion-reduced .animate-pulse-glow,
+body.motion-reduced .animate-slide-up,
+body.motion-reduced .animate-scale-in {
+  animation: none !important;
+}
+
+.enhanced-focus *:focus-visible {
+  outline: 3px solid #f0c14b !important;
+  outline-offset: 3px !important;
+}
+
+.enhanced-focus button:focus-visible,
+.enhanced-focus a:focus-visible {
+  outline: 5px solid #f0c14b !important;
+  outline-offset: 4px !important;
+  box-shadow: 0 0 0 8px rgba(240, 193, 75, 0.3) !important;
+}
+
+.high-contrast-focus *:focus-visible {
+  outline: 4px solid #ffff00 !important;
+  outline-offset: 4px !important;
+  background: #000 !important;
+  color: #ffff00 !important;
+}
+
+.high-contrast-focus button:focus-visible,
+.high-contrast-focus a:focus-visible {
+  outline: 6px solid #ffff00 !important;
+  outline-offset: 5px !important;
+  background: #000 !important;
+  color: #ffff00 !important;
+}
+
+
+
+.modal {
+  display: none;
+  transition: opacity 0.3s ease;
+}
+.modal:not(.hidden) { display: flex; }
+
+.modal::-webkit-scrollbar { width: 8px; }
+.modal::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
+.modal::-webkit-scrollbar-thumb { background: #00503a; border-radius: 4px; }
+.modal::-webkit-scrollbar-thumb:hover { background: #007255; }
+
+.login-shell {
+  border-radius: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.22);
+}
+
+.login-shell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 12% 8%, rgba(240, 193, 75, 0.35), transparent 45%),
+              radial-gradient(circle at 88% 88%, rgba(0, 80, 58, 0.18), transparent 52%);
+  pointer-events: none;
+}
+
+.login-shell::after {
+  content: '';
+  position: absolute;
+  inset: -20% -10%;
+  background: linear-gradient(120deg, transparent 35%, rgba(255, 255, 255, 0.25) 50%, transparent 65%);
+  transform: translateX(-70%);
+  animation: shimmerSwipe 5.5s linear infinite;
+  pointer-events: none;
+}
+
+.login-headline {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.login-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.login-input {
+  border: 1px solid #d4d4d4;
+  border-radius: 0.9rem;
+  padding: 0.75rem 0.95rem;
+  width: 100%;
+  transition: all 0.2s ease;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.login-input:focus {
+  outline: none;
+  border-color: currentColor;
+  box-shadow: 0 0 0 4px rgba(0, 80, 58, 0.14);
+}
+
+.login-note {
+  border-radius: 0.95rem;
+  padding: 0.75rem;
+  font-size: 0.8rem;
+  border: 1px dashed;
+}
+
+.login-siswa {
+  background: linear-gradient(165deg, #f8fffc, #edf7f1);
+}
+
+.login-siswa .login-badge {
+  color: #00503a;
+  border-color: rgba(0, 80, 58, 0.35);
+  background: rgba(0, 80, 58, 0.08);
+}
+
+.login-siswa .login-note {
+  border-color: rgba(0, 80, 58, 0.3);
+  background: rgba(0, 80, 58, 0.06);
+  color: #194234;
+}
+
+.login-guru {
+  background: linear-gradient(165deg, #f4fbff, #ecf4fb);
+}
+
+.login-guru .login-badge {
+  color: #2d5a7b;
+  border-color: rgba(45, 90, 123, 0.36);
+  background: rgba(45, 90, 123, 0.09);
+}
+
+.login-guru .login-note {
+  border-color: rgba(45, 90, 123, 0.34);
+  background: rgba(45, 90, 123, 0.07);
+  color: #1f3d54;
+}
+
+.login-ortu {
+  background: linear-gradient(165deg, #fff9fb, #f8edf2);
+}
+
+.login-ortu .login-badge {
+  color: #8b4557;
+  border-color: rgba(139, 69, 87, 0.35);
+  background: rgba(139, 69, 87, 0.09);
+}
+
+.login-ortu .login-note {
+  border-color: rgba(139, 69, 87, 0.35);
+  background: rgba(139, 69, 87, 0.07);
+  color: #5e2d39;
+}
+
+.jenjang-picker {
+  background: linear-gradient(165deg, #f8fffc, #eef6f2);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 1.5rem;
+  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.jenjang-picker::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 8% 10%, rgba(240, 193, 75, 0.22), transparent 38%),
+              radial-gradient(circle at 95% 95%, rgba(0, 80, 58, 0.14), transparent 42%);
+}
+
+.jenjang-option {
+  border: 1px solid #d4d4d4;
+  border-radius: 1rem;
+  padding: 0.9rem;
+  background: rgba(255, 255, 255, 0.92);
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.jenjang-option:hover,
+.jenjang-option.active {
+  border-color: #00503a;
+  background: rgba(0, 80, 58, 0.08);
+  box-shadow: 0 8px 20px rgba(0, 80, 58, 0.16);
+}
+
+.school-option {
+  border: 1px solid #d4d4d4;
+  border-radius: 0.9rem;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.92);
+  text-align: left;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+}
+
+.school-option:hover,
+.school-option.active {
+  border-color: #00503a;
+  background: rgba(0, 80, 58, 0.08);
+  box-shadow: 0 6px 16px rgba(0, 80, 58, 0.14);
+}
+
+.chooser-field {
+  border: 1px solid #d4d4d4;
+  border-radius: 0.9rem;
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.chooser-field:focus {
+  outline: none;
+  border-color: #00503a;
+  box-shadow: 0 0 0 4px rgba(0, 80, 58, 0.15);
+}
+
+.role-option {
+  border: 1px solid #d4d4d4;
+  border-radius: 0.9rem;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.94);
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.role-option:hover,
+.role-option.active {
+  border-color: #00503a;
+  background: rgba(0, 80, 58, 0.08);
+}
+
+.auth-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+}
+
+.auth-split-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-weight: 700;
+  border-radius: 0.85rem;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.auth-split-btn.secondary {
+  background: #ffffff;
+  color: #00503a;
+  border-color: rgba(0, 80, 58, 0.35);
+}
+
+.auth-split-btn.secondary:hover {
+  background: rgba(0, 80, 58, 0.08);
+}
+
+.register-lane {
+  background: linear-gradient(160deg, #ffffff, #f5faf7);
+  border: 1px solid rgba(0, 80, 58, 0.15);
+  border-radius: 1.25rem;
+  box-shadow: 0 14px 34px rgba(0, 80, 58, 0.08);
+}
+
+.register-role-btn {
+  border: 1px solid #d4d4d4;
+  border-radius: 0.8rem;
+  padding: 0.6rem 0.75rem;
+  background: #ffffff;
+  font-weight: 700;
+  font-size: 0.82rem;
+  transition: all 0.2s ease;
+}
+
+.register-role-btn:hover,
+.register-role-btn.active {
+  border-color: #00503a;
+  background: rgba(0, 80, 58, 0.08);
+  color: #00503a;
+}
+
+.join-quick-parent {
+  background: linear-gradient(135deg, rgba(139, 69, 87, 0.1), rgba(240, 193, 75, 0.18));
+  border: 1px solid rgba(139, 69, 87, 0.24);
+  border-radius: 1.2rem;
+}
+
+.registration-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.registration-step {
+  border: 1px dashed #cfe3d7;
+  background: #f7fbf9;
+  border-radius: 0.75rem;
+  padding: 0.45rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #4f6a5f;
+  text-align: center;
+}
+
+.registration-step.active {
+  border-color: #00503a;
+  background: rgba(0, 80, 58, 0.1);
+  color: #00503a;
+}
+
+@media (max-width: 640px) {
+  .registration-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@keyframes shimmerSwipe {
+  0% { transform: translateX(-70%); }
+  100% { transform: translateX(75%); }
+}
+
+/* Stepper Progress Styles */
+#register-progress {
+  background: linear-gradient(90deg, #f0c14b, #00503a);
+}
+
+#register-step-1,
+#register-step-2, 
+#register-step-3 {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Role Selection Cards */
+.register-role-btn {
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.2s ease;
+}
+
+.register-role-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.register-role-btn.active {
+  border-color: #00503a !important;
+  background: rgba(0, 80, 58, 0.08) !important;
+  box-shadow: 0 0 0 3px rgba(0, 80, 58, 0.15);
+}
+
+@media (max-width: 768px) {
+  .hero-section { min-height: auto; padding-top: 100px; }
+  .tabs > div {
+    flex-wrap: wrap;
+    justify-content: stretch;
+  }
+  .tabs > div label {
+    flex: 1 1 calc(50% - 0.5rem);
+    text-align: center;
+  }
+  .access-tools {
+    bottom: 5.8rem;
+    right: 1rem;
+  }
+  .mobile-safe-pb {
+    padding-bottom: 5.5rem;
+  }
+}
+</style>
+<style>
+/* ===== ACCESSIBILITY FEATURES ===== */
+
+/* High Contrast Mode */
+body.contrast-mode {
+  background: #000000;
+  color: #FFFFFF;
+}
+
+body.contrast-mode * {
+  background-color: inherit;
+  color: inherit;
+}
+
+body.contrast-mode .bg-white,
+body.contrast-mode .bg-primary,
+body.contrast-mode .bg-secondary,
+body.contrast-mode .bg-tertiary,
+body.contrast-mode .bg-accent,
+body.contrast-mode .bg-surface,
+body.contrast-mode .bg-surface-muted,
+body.contrast-mode .bg-surface-green,
+body.contrast-mode .bg-surface-elevated,
+body.contrast-mode .bg-mui-light {
+  background: #1a1a1a !important;
+  border: 2px solid #FFFFFF !important;
+}
+
+body.contrast-mode button,
+body.contrast-mode a,
+body.contrast-mode input,
+body.contrast-mode select,
+body.contrast-mode textarea {
+  border: 2px solid #FFFFFF !important;
+  background: #000000 !important;
+  color: #FFFFFF !important;
+}
+
+body.contrast-mode button:hover,
+body.contrast-mode button:focus,
+body.contrast-mode a:hover,
+body.contrast-mode a:focus {
+  background: #FFFF00 !important;
+  color: #000000 !important;
+  border-color: #FFFF00 !important;
+}
+
+body.contrast-mode text,
+body.contrast-mode h1,
+body.contrast-mode h2,
+body.contrast-mode h3,
+body.contrast-mode h4,
+body.contrast-mode h5,
+body.contrast-mode h6,
+body.contrast-mode p,
+body.contrast-mode span,
+body.contrast-mode div {
+  color: #FFFFFF !important;
+}
+
+/* Dark Mode */
+body.dark {
+  background: #1a1a1a;
+  color: #e4e4e7;
+}
+
+body.dark .bg-white,
+body.dark .bg-surface,
+body.dark .bg-surface-elevated {
+  background: #2d2d30 !important;
+  color: #e4e4e7 !important;
+}
+
+body.dark .text-on-surface {
+  color: #e4e4e7 !important;
+}
+
+body.dark .text-on-surface-muted {
+  color: #a1a1a6 !important;
+}
+
+body.dark .border {
+  border-color: #404043 !important;
+}
+
+body.dark .navbar,
+body.dark nav {
+  background: #252526 !important;
+  border-color: #404043 !important;
+}
+
+body.dark button,
+body.dark a {
+  color: inherit;
+}
+
+body.dark .btn-primary {
+  background: linear-gradient(135deg, #005f4a 0%, #008368 100%);
+}
+
+/* Font Sizing */
+body[style*="font-size"] {
+  transition: font-size 0.3s ease;
+}
+
+/* Enhanced Focus */
+body.enhanced-focus *:focus-visible {
+  outline: 4px solid #f0c14b !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 8px rgba(240, 193, 75, 0.3) !important;
+}
+
+body.enhanced-focus button:focus-visible,
+body.enhanced-focus a:focus-visible,
+body.enhanced-focus input:focus-visible,
+body.enhanced-focus select:focus-visible,
+body.enhanced-focus textarea:focus-visible {
+  outline: 5px solid #f0c14b !important;
+  outline-offset: 5px !important;
+  box-shadow: 0 0 0 10px rgba(240, 193, 75, 0.35) !important;
+}
+
+/* Motion Reduction */
+body.motion-reduced,
+body.motion-reduced * {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* Dyslexia-friendly font */
+body.readable-font {
+  font-family: 'Comic Sans MS', cursive, sans-serif !important;
+  letter-spacing: 0.05em;
+  line-height: 1.8 !important;
+}
+
+/* Monochromatic mode (for color blindness) */
+body.monochromatic {
+  filter: grayscale(100%);
+}
+
+/* Accessible form inputs */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #f0c14b;
+  outline-offset: 2px;
+}
+
+body.contrast-mode input:focus-visible,
+body.contrast-mode select:focus-visible,
+body.contrast-mode textarea:focus-visible {
+  outline: 3px solid #FFFF00 !important;
+  outline-offset: 2px !important;
+}
+
+/* High visibility links */
+body.contrast-mode a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* Accessible indicators */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+#a11y-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Accessibility toolbar visibility */
+.access-tools {
+  transition: all 0.3s ease;
+}
+
+.access-tools button {
+  transition: all 0.3s ease;
+}
+
+/* Override for high contrast accessibility buttons */
+body.contrast-mode .access-tools button {
+  background: #000000 !important;
+  border: 2px solid #FFFFFF !important;
+  color: #FFFFFF !important;
+}
+
+body.contrast-mode .access-tools button:hover {
+  background: #FFFF00 !important;
+  color: #000000 !important;
+}
+</style>
+<link href="portal-rubric-theme.css" rel="stylesheet"/>
+<script src="portal-rubric.js" defer></script>
+</head>
+<body class="text-on-surface mobile-safe-pb" role="application" aria-label="Portal Pendidikan Digital Muhammadiyah" data-disable-rubric-panel="true">
+<!-- Skip Link for Accessibility -->
+<a href="#main-content" class="skip-link" onclick="skipToContent(event)">Lewati ke konten utama</a>
+<div id="a11y-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+<!-- Accessibility Control Panel - Compact -->
+<div class="fixed top-1/2 -translate-y-1/2 right-4 z-50" role="toolbar" aria-label="Pengaturan Aksesibilitas">
+<!-- Main Accessibility Button -->
+<button id="a11y-main-btn" onclick="toggleA11yMenu()" aria-label="Buka Menu Aksesibilitas" aria-expanded="false" aria-controls="a11y-quick-menu" class="w-14 h-14 rounded-full bg-primary text-white shadow-xl hover:scale-110 transition-all flex items-center justify-center animate-pulse-glow" title="Aksesibilitas">
+<span class="material-symbols-rounded text-2xl">accessibility</span>
+</button>
+
+<!-- Quick Access Menu -->
+<div id="a11y-quick-menu" class="hidden absolute top-1/2 -translate-y-1/2 right-16 bg-white rounded-2xl shadow-2xl p-4 min-w-[280px] border border-outline z-50 max-w-[90vw]">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-bold text-primary text-sm">Aksesibilitas</h3>
+<button onclick="toggleA11yMenu()" class="p-1 hover:bg-gray-100 rounded-lg">
+<span class="material-symbols-rounded text-lg">close</span>
+</button>
+</div>
+
+<!-- Quick Toggle Buttons (2x5 Grid) -->
+<div class="grid grid-cols-2 gap-2 mb-4">
+<button type="button" id="contrast-toggle-btn" onclick="toggleHighContrast()" aria-pressed="false" class="p-2 rounded-lg bg-surface hover:bg-primary/10 text-xs font-medium text-center transition-all flex flex-col items-center gap-1" title="Kontras Tinggi (Alt+Shift+C)">
+<span class="material-symbols-rounded text-lg">contrast</span>
+<span>Kontras</span>
+</button>
+<button type="button" id="dark-toggle-btn" onclick="toggleDarkMode()" aria-pressed="false" class="p-2 rounded-lg bg-surface hover:bg-primary/10 text-xs font-medium text-center transition-all flex flex-col items-center gap-1" title="Mode Gelap (Alt+Shift+D)">
+<span class="material-symbols-rounded text-lg">dark_mode</span>
+<span>Gelap</span>
+</button>
+<button type="button" id="motion-toggle-btn" onclick="toggleMotionReduction()" aria-pressed="false" class="p-2 rounded-lg bg-surface hover:bg-primary/10 text-xs font-medium text-center transition-all flex flex-col items-center gap-1" title="Kurangi Animasi (Alt+Shift+M)">
+<span class="material-symbols-rounded text-lg">animation</span>
+<span>Animasi</span>
+</button>
+<button type="button" id="focus-toggle-btn" onclick="toggleEnhancedFocus()" aria-pressed="false" class="p-2 rounded-lg bg-surface hover:bg-primary/10 text-xs font-medium text-center transition-all flex flex-col items-center gap-1" title="Fokus (Alt+Shift+F)">
+<span class="material-symbols-rounded text-lg">center_focus_strong</span>
+<span>Fokus</span>
+</button>
+<button type="button" id="dyslexia-toggle-btn" onclick="toggleReadableFont()" aria-pressed="false" class="p-2 rounded-lg bg-surface hover:bg-primary/10 text-xs font-medium text-center transition-all flex flex-col items-center gap-1" title="Font Dyslexia">
+<span class="material-symbols-rounded text-lg">abc</span>
+<span>Dyslexia</span>
+</button>
+<button type="button" id="colorblind-toggle-btn" onclick="toggleMonochromatic()" aria-pressed="false" class="p-2 rounded-lg bg-surface hover:bg-primary/10 text-xs font-medium text-center transition-all flex flex-col items-center gap-1" title="Color Blind">
+<span class="material-symbols-rounded text-lg">palette</span>
+<span>ColorBlind</span>
+</button>
+
+<button type="button" onclick="adjustFontSize(15)" class="p-2 rounded-lg bg-surface hover:bg-primary/10 text-xs font-medium text-center transition-all flex flex-col items-center gap-1" title="Perbesar Font">
+<span class="material-symbols-rounded text-lg">text_increase</span>
+<span>Besar</span>
+</button>
+<button type="button" onclick="adjustFontSize(-15)" class="p-2 rounded-lg bg-surface hover:bg-primary/10 text-xs font-medium text-center transition-all flex flex-col items-center gap-1" title="Perkecil Font">
+<span class="material-symbols-rounded text-lg">text_decrease</span>
+<span>Kecil</span>
+</button>
+<button type="button" onclick="openAccessibilityMenu(); toggleA11yMenu();" class="p-2 rounded-lg bg-primary text-white hover:bg-primary-dark text-xs font-medium text-center transition-all flex flex-col items-center gap-1 col-span-2" title="Pengaturan Lengkap">
+<span class="material-symbols-rounded text-lg">settings</span>
+<span>Pengaturan Lengkap</span>
+</button>
+</div>
+
+<div class="text-center pt-2 border-t border-outline">
+<p class="text-xs text-on-surface-muted">Tekan <kbd class="font-mono text-[10px] bg-gray-100 px-1 py-0.5 rounded">Alt+Shift</kbd> untuk shortcuts</p>
+</div>
+</div>
+</div>
+
+<!-- Navigation -->
+<nav class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-white/95 backdrop-blur-md" id="navbar">
+<div class="max-w-7xl mx-auto px-6 lg:px-12 py-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 lg:w-12 h-10 lg:h-12 rounded-xl bg-primary flex items-center justify-center animate-float">
+<span class="material-symbols-rounded text-xl lg:text-2xl text-white">school</span>
+</div>
+<div>
+<h1 class="text-lg lg:text-xl font-bold bg-gradient-to-r from-primary via-primary-light to-accent bg-clip-text text-transparent">Digital Muhammadiyah</h1>
+<p class="text-[9px] lg:text-[10px] text-primary font-semibold uppercase tracking-wider">Pendidikan Inklusif Berkemajuan</p>
+</div>
+</div>
+
+<div class="hidden lg:flex items-center gap-1">
+<a href="#beranda" class="px-4 py-2 text-sm font-medium text-on-surface hover:text-primary hover:bg-mui-light rounded-lg transition-all">Beranda</a>
+<a href="#tentang" class="px-4 py-2 text-sm font-medium text-on-surface hover:text-primary hover:bg-mui-light rounded-lg transition-all">Tentang</a>
+<a href="#jenjang" class="px-4 py-2 text-sm font-medium text-on-surface hover:text-primary hover:bg-mui-light rounded-lg transition-all">Jenjang</a>
+<a href="#fitur-inklusi" class="px-4 py-2 text-sm font-medium text-on-surface hover:text-primary hover:bg-mui-light rounded-lg transition-all">Inklusi</a>
+<a href="#berita" class="px-4 py-2 text-sm font-medium text-on-surface hover:text-primary hover:bg-mui-light rounded-lg transition-all">Berita</a>
+<a href="#kontak" class="px-4 py-2 text-sm font-medium text-on-surface hover:text-primary hover:bg-mui-light rounded-lg transition-all">Kontak</a>
+<button onclick="openAccessibilityMenu()" class="ml-2 p-2 hover:bg-primary hover:text-white rounded-lg transition-all" aria-label="Pengaturan Aksesibilitas">
+<span class="material-symbols-rounded text-xl">accessibility</span>
+</button>
+</div>
+
+<button id="mobile-menu-button" class="lg:hidden p-2" aria-label="Buka Menu" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMobileMenu()">
+<span class="material-symbols-rounded text-3xl">menu</span>
+</button>
+</div>
+
+<div class="hidden lg:hidden bg-white border-t shadow-lg" id="mobile-menu">
+<div class="px-6 py-4 flex flex-col gap-2">
+<a href="#beranda" class="mobile-nav-link px-4 py-3 text-sm font-medium text-on-surface hover:text-primary hover:bg-mui-light rounded-lg">Beranda</a>
+<a href="#tentang" class="mobile-nav-link px-4 py-3 text-sm font-medium text-on-surface hover:text-primary hover:bg-mui-light rounded-lg">Tentang</a>
+<a href="#jenjang" class="mobile-nav-link px-4 py-3 text-sm font-medium text-on-surface hover:text-primary hover:bg-mui-light rounded-lg">Jenjang Pendidikan</a>
+<a href="#fitur-inklusi" class="mobile-nav-link px-4 py-3 text-sm font-medium text-on-surface hover:text-primary hover:bg-mui-light rounded-lg">Fitur Inklusi</a>
+<a href="#kontak" class="mobile-nav-link px-4 py-3 text-sm font-medium text-on-surface hover:text-primary hover:bg-mui-light rounded-lg">Kontak</a>
+</div>
+</div>
+</nav>
+
+<main id="main-content">
+<!-- Hero Section -->
+<section id="beranda" class="hero-section relative min-h-screen flex items-center pt-20">
+<div class="absolute inset-0 overflow-hidden pointer-events-none">
+<div class="blob absolute top-10 -left-20 w-[400px] h-[400px] bg-primary/10 rounded-full"></div>
+<div class="blob absolute bottom-10 -right-20 w-[350px] h-[350px] bg-accent/10 rounded-full" style="animation-delay: -3s"></div>
+</div>
+
+<div class="absolute inset-0 dot-grid pointer-events-none opacity-50"></div>
+
+<div class="max-w-7xl mx-auto px-6 lg:px-12 py-12 relative">
+<div class="grid lg:grid-cols-2 gap-12 items-center">
+<div class="text-center lg:text-left animate-slide-up">
+<div class="inline-flex items-center gap-2 px-4 py-2 bg-mui-light rounded-full mb-6">
+<span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+<span class="text-xs font-semibold text-primary">Terakreditasi A • ISO 21001</span>
+</div>
+
+<h2 class="text-4xl lg:text-5xl xl:text-6xl font-black text-on-surface mb-4 lg:mb-6 leading-tight">
+Pendidikan<br/>
+<span class="gradient-text-mui">Berkemajuan</span>
+</h2>
+
+<p class="text-base lg:text-lg text-on-surface-muted mb-6 lg:mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+Portal pendidikan inklusif untuk SD/SMP/SMA Muhammadiyah. Membentuk generasi Qurani yang berilmu, berakhlak, dan berkarakter dengan akses tanpa batas.
+</p>
+
+<div class="flex flex-wrap justify-center lg:justify-start gap-3 lg:gap-4 mb-8">
+<a href="#jenjang" class="btn-primary px-6 lg:px-8 py-3 lg:py-4 text-white font-semibold rounded-xl lg:rounded-2xl flex items-center gap-2">
+<span class="text-sm lg:text-base">Lihat Program</span>
+<span class="material-symbols-rounded text-xl">arrow_forward</span>
+</a>
+<a href="#bergabung" class="btn-accent px-6 lg:px-8 py-3 lg:py-4 font-semibold rounded-xl lg:rounded-2xl flex items-center gap-2">
+<span class="text-sm lg:text-base">Daftar Sekolah Anda</span>
+<span class="material-symbols-rounded text-xl">arrow_forward</span>
+</a>
+</div>
+
+<div class="flex flex-wrap justify-center lg:justify-start gap-6 lg:gap-10 pt-4">
+<div class="text-center">
+<p class="text-3xl lg:text-4xl font-bold text-primary">25+</p>
+<p class="text-xs lg:text-sm text-on-surface-muted">Tahun</p>
+</div>
+<div class="text-center">
+<p class="text-3xl lg:text-4xl font-bold text-primary">50+</p>
+<p class="text-xs lg:text-sm text-on-surface-muted">Sekolah</p>
+</div>
+<div class="text-center">
+<p class="text-3xl lg:text-4xl font-bold text-primary">15K+</p>
+<p class="text-xs lg:text-sm text-on-surface-muted">Siswa</p>
+</div>
+<div class="text-center">
+<p class="text-3xl lg:text-4xl font-bold text-primary">100%</p>
+<p class="text-xs lg:text-sm text-on-surface-muted">Inklusif</p>
+</div>
+</div>
+</div>
+
+<div class="relative animate-scale-in">
+<div class="relative">
+<div class="orbe w-full aspect-[4/3] overflow-hidden shadow-2xl">
+<img alt="" class="w-full h-full object-cover" src="./Annotation 2026-03-28 202645.png" loading="eager"/>
+</div>
+
+<div class="absolute -bottom-4 lg:bottom-6 -left-4 lg:left-6 bg-white p-4 lg:p-5 rounded-2xl shadow-xl animate-float">
+<div class="flex items-center gap-3">
+<div class="w-10 lg:w-12 h-10 lg:h-12 bg-accent/20 rounded-xl flex items-center justify-center">
+<span class="material-symbols-rounded text-lg lg:text-xl text-primary">verified</span>
+</div>
+<div>
+<p class="font-bold text-sm lg:text-base">Terakreditasi A</p>
+<p class="text-[10px] lg:text-xs text-on-surface-muted">BNSP Indonesia</p>
+</div>
+</div>
+</div>
+
+<div class="absolute -top-4 lg:top-6 -right-4 lg:right-6 bg-white p-4 lg:p-5 rounded-2xl shadow-xl animate-float-delayed">
+<div class="flex items-center gap-3">
+<div class="w-10 lg:w-12 h-10 lg:h-12 bg-primary/10 rounded-xl flex items-center justify-center">
+<span class="material-symbols-rounded text-lg lg:text-xl text-primary">accessibility_new</span>
+</div>
+<div>
+<p class="font-bold text-sm lg:text-base">Inklusif</p>
+<p class="text-[10px] lg:text-xs text-on-surface-muted">Akses Penuh</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="absolute bottom-0 left-0 right-0 h-12 lg:h-16">
+<svg viewBox="0 0 1440 100" fill="none" class="w-full h-full"><path d="M0 50C120 100 240 0 360 50C480 100 600 0 720 50C840 100 960 0 1080 50C1200 100 1320 0 1440 50L1440 100H0V50Z" fill="#f5f7f6"/></svg>
+</div>
+</section>
+
+
+<!-- About Section - Nilai Islam -->
+<section id="tentang" class="py-16 lg:py-24 bg-surface">
+<div class="max-w-7xl mx-auto px-6 lg:px-12">
+<div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+<article class="lg:col-span-7 bg-white rounded-3xl p-6 lg:p-8 shadow-xl">
+<span class="text-sm font-semibold text-primary uppercase tracking-widest mb-3 block">Tentang Kami</span>
+<h2 class="text-3xl lg:text-4xl font-black text-on-surface mb-4">
+Islam <span class="gradient-text-mui">Berkemajuan</span>
+</h2>
+<p class="text-on-surface-muted leading-relaxed mb-6">
+Digital Muhammadiyah School membangun ekosistem belajar yang menyeimbangkan iman, ilmu, dan kepedulian sosial. Kami menghadirkan pendidikan modern yang tetap berakar pada nilai Islam: berakhlak, inklusif, kolaboratif, dan siap menghadapi masa depan.
+</p>
+
+<div class="grid sm:grid-cols-2 gap-3">
+<div class="bg-mui-light rounded-2xl p-4 flex items-center gap-3">
+<span class="material-symbols-rounded text-2xl text-primary">auto_stories</span>
+<div>
+<p class="font-bold text-sm">Ilmu Berlandas Iman</p>
+<p class="text-xs text-on-surface-muted">Akademik unggul dengan pembinaan adab.</p>
+</div>
+</div>
+<div class="bg-mui-light rounded-2xl p-4 flex items-center gap-3">
+<span class="material-symbols-rounded text-2xl text-primary">diversity_3</span>
+<div>
+<p class="font-bold text-sm">Inklusif untuk Semua</p>
+<p class="text-xs text-on-surface-muted">Ramah kebutuhan siswa beragam.</p>
+</div>
+</div>
+<div class="bg-mui-light rounded-2xl p-4 flex items-center gap-3">
+<span class="material-symbols-rounded text-2xl text-primary">eco</span>
+<div>
+<p class="font-bold text-sm">Lestari dan Bertanggung Jawab</p>
+<p class="text-xs text-on-surface-muted">Budaya sekolah peduli lingkungan.</p>
+</div>
+</div>
+<div class="bg-mui-light rounded-2xl p-4 flex items-center gap-3">
+<span class="material-symbols-rounded text-2xl text-primary">group</span>
+<div>
+<p class="font-bold text-sm">Gotong Royong Digital</p>
+<p class="text-xs text-on-surface-muted">Sinergi sekolah, keluarga, komunitas.</p>
+</div>
+</div>
+</div>
+</article>
+
+<aside class="lg:col-span-5 bg-primary text-white rounded-3xl p-6 lg:p-8 shadow-xl">
+<h3 class="text-xl font-bold mb-5 flex items-center gap-2">
+<span class="material-symbols-rounded text-2xl text-accent">sustainable</span>
+Komitmen SDGs
+</h3>
+<p class="text-sm text-white/80 mb-6">Nilai Islam Berkemajuan kami terjemahkan ke aksi nyata yang terukur melalui target pembangunan berkelanjutan.</p>
+
+<div class="space-y-3">
+<div class="bg-white/10 rounded-2xl p-4 flex items-center justify-between">
+<div>
+<p class="text-xs uppercase tracking-widest text-white/70">SDG 4</p>
+<p class="font-semibold">Pendidikan Berkualitas</p>
+</div>
+<span class="text-3xl font-black text-accent">4</span>
+</div>
+<div class="bg-white/10 rounded-2xl p-4 flex items-center justify-between">
+<div>
+<p class="text-xs uppercase tracking-widest text-white/70">SDG 10</p>
+<p class="font-semibold">Pengurangan Kesenjangan</p>
+</div>
+<span class="text-3xl font-black text-accent">10</span>
+</div>
+<div class="bg-white/10 rounded-2xl p-4 flex items-center justify-between">
+<div>
+<p class="text-xs uppercase tracking-widest text-white/70">SDG 17</p>
+<p class="font-semibold">Kemitraan untuk Tujuan</p>
+</div>
+<span class="text-3xl font-black text-accent">17</span>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</section>
+
+<!-- Programs Section - Tabbed -->
+<section id="jenjang" class="py-16 lg:py-24 bg-gradient-to-b from-surface-muted to-surface">
+<div class="max-w-7xl mx-auto px-4 lg:px-8">
+<div class="relative rounded-[2.5rem] border border-primary/20 bg-gradient-to-br from-emerald-100/70 via-white to-amber-100/70 shadow-2xl overflow-hidden p-5 lg:p-8">
+<div class="absolute -top-14 -left-12 w-48 h-48 rounded-full bg-primary/10 blur-2xl pointer-events-none"></div>
+<div class="absolute -bottom-16 -right-10 w-52 h-52 rounded-full bg-accent/25 blur-2xl pointer-events-none"></div>
+<div class="mb-8">
+<div class="relative bg-white/80 backdrop-blur-sm rounded-[2rem] border border-primary/15 shadow-lg px-5 lg:px-10 py-8 lg:py-10 overflow-hidden">
+<div class="absolute -top-16 -right-12 w-44 h-44 rounded-full bg-primary/10 blur-2xl pointer-events-none"></div>
+<div class="absolute -bottom-20 -left-10 w-40 h-40 rounded-full bg-accent/20 blur-2xl pointer-events-none"></div>
+
+<div class="relative text-center">
+<span class="text-sm font-semibold text-primary uppercase tracking-widest mb-3 block">Program Pendidikan</span>
+<h2 class="text-3xl lg:text-4xl font-black text-on-surface leading-tight">
+Jenjang Pendidikan Lengkap
+</h2>
+<p class="mt-4 text-base lg:text-lg text-primary max-w-4xl mx-auto leading-relaxed font-semibold">
+Mewujudkan Pendidikan Inklusif yang Berkemajuan dan Mencerahkan Bangsa.
+</p>
+  </div>
+
+<div class="relative mt-7 grid lg:grid-cols-3 gap-4 text-left">
+<article class="bg-gradient-to-br from-emerald-50 to-white rounded-2xl border border-emerald-200/70 p-5 lg:p-6 shadow-sm h-full flex flex-col">
+<p class="inline-flex items-center gap-1.5 w-fit px-2.5 py-1 rounded-full bg-emerald-100 text-[11px] uppercase tracking-widest text-emerald-700 font-semibold"><span class="material-symbols-rounded text-sm" aria-hidden="true">stars</span>Untuk Siswa</p>
+<h3 class="text-lg font-black text-primary mt-1">Jadilah Bintang Masa Depan</h3>
+<p class="text-sm text-on-surface-muted mt-2">Belajar dengan cara menyenangkan melalui teknologi.</p>
+<p class="text-sm text-on-surface-muted mt-1">Asah bakatmu dalam lingkungan yang suportif dan inklusif.</p>
+</article>
+
+<article class="bg-gradient-to-br from-sky-50 to-white rounded-2xl border border-sky-200/70 p-5 lg:p-6 shadow-sm h-full flex flex-col">
+<p class="inline-flex items-center gap-1.5 w-fit px-2.5 py-1 rounded-full bg-sky-100 text-[11px] uppercase tracking-widest text-sky-700 font-semibold"><span class="material-symbols-rounded text-sm" aria-hidden="true">school</span>Untuk Guru</p>
+<h3 class="text-lg font-black text-secondary mt-1">Penggerak Perubahan</h3>
+<p class="text-sm text-on-surface-muted mt-2">Mari mengabdi dengan inovasi sebagai pendidik berkemajuan.</p>
+<p class="text-sm text-on-surface-muted mt-1">Mencerahkan bangsa dengan nilai, ilmu, dan keteladanan.</p>
+</article>
+
+<article class="bg-gradient-to-br from-amber-50 to-white rounded-2xl border border-amber-200/70 p-5 lg:p-6 shadow-sm h-full flex flex-col">
+<p class="inline-flex items-center gap-1.5 w-fit px-2.5 py-1 rounded-full bg-amber-100 text-[11px] uppercase tracking-widest text-amber-700 font-semibold"><span class="material-symbols-rounded text-sm" aria-hidden="true">family_restroom</span>Untuk Orang Tua</p>
+<h3 class="text-lg font-black text-primary mt-1">Investasi Terbaik</h3>
+<p class="text-sm text-on-surface-muted mt-2">Berikan pendidikan terbaik yang seimbang untuk buah hati Anda.</p>
+<p class="text-sm text-on-surface-muted mt-1">Mencakup kecerdasan intelektual, emosional, dan spiritual.</p>
+</article>
+</div>
+
+<div class="relative mt-6 grid sm:grid-cols-3 gap-3">
+<div class="bg-surface-green rounded-xl border border-primary/20 px-4 py-3 text-center">
+<div class="flex items-center justify-center gap-1.5 text-primary">
+<span class="material-symbols-rounded text-sm" aria-hidden="true">groups</span>
+<p class="text-2xl font-black">50+</p>
+</div>
+<p class="text-xs text-on-surface-muted mt-1">Guru Inovatif</p>
+</div>
+<div class="bg-surface-green rounded-xl border border-primary/20 px-4 py-3 text-center">
+<div class="flex items-center justify-center gap-1.5 text-primary">
+<span class="material-symbols-rounded text-sm" aria-hidden="true">accessibility_new</span>
+<p class="text-2xl font-black">100%</p>
+</div>
+<p class="text-xs text-on-surface-muted mt-1">Lingkungan Inklusif</p>
+</div>
+<div class="bg-surface-green rounded-xl border border-primary/20 px-4 py-3 text-center">
+<div class="flex items-center justify-center gap-1.5 text-primary">
+<span class="material-symbols-rounded text-sm" aria-hidden="true">devices</span>
+<p class="text-2xl font-black">Modern</p>
+</div>
+<p class="text-xs text-on-surface-muted mt-1">Fasilitas Digital</p>
+</div>
+</div>
+
+<p class="mt-5 text-center text-sm lg:text-base text-on-surface-muted max-w-4xl mx-auto">
+Pilih jenjang pendidikan untuk memulai:
+</p>
+</div>
+</div>
+
+<!-- Tabs -->
+<div class="tabs mb-2" role="tablist" aria-label="Jenjang Pendidikan">
+<div class="flex flex-wrap justify-center gap-2 lg:gap-4 mb-8" role="presentation">
+<input type="radio" id="tab-sd" name="jenjang" checked role="tab" aria-selected="true" aria-controls="tabpanel-sd">
+<label for="tab-sd" class="px-6 lg:px-8 py-3 bg-primary shadow-sm border-2 border-primary text-white font-semibold rounded-full cursor-pointer transition-all hover:bg-primary-dark inline-flex items-center gap-2" tabindex="0" onclick="activateJenjangFlow('tab-sd', 'SD/MI')"><span class="material-symbols-rounded text-base" aria-hidden="true">menu_book</span><span>Daftar SD / MI</span><span class="material-symbols-rounded text-base" aria-hidden="true">arrow_forward</span></label>
+
+<input type="radio" id="tab-smp" name="jenjang" role="tab" aria-selected="false" aria-controls="tabpanel-smp">
+<label for="tab-smp" class="px-6 lg:px-8 py-3 bg-primary shadow-sm border-2 border-primary text-white font-semibold rounded-full cursor-pointer transition-all hover:bg-primary-dark inline-flex items-center gap-2" tabindex="0" onclick="activateJenjangFlow('tab-smp', 'SMP/MTs')"><span class="material-symbols-rounded text-base" aria-hidden="true">science</span><span>Daftar SMP / MTs</span><span class="material-symbols-rounded text-base" aria-hidden="true">arrow_forward</span></label>
+
+<input type="radio" id="tab-sma" name="jenjang" role="tab" aria-selected="false" aria-controls="tabpanel-sma">
+<label for="tab-sma" class="px-6 lg:px-8 py-3 bg-primary shadow-sm border-2 border-primary text-white font-semibold rounded-full cursor-pointer transition-all hover:bg-primary-dark inline-flex items-center gap-2" tabindex="0" onclick="activateJenjangFlow('tab-sma', 'SMA/MA')"><span class="material-symbols-rounded text-base" aria-hidden="true">school</span><span>Daftar SMA / MA</span><span class="material-symbols-rounded text-base" aria-hidden="true">arrow_forward</span></label>
+</div>
+
+<p class="text-center text-xs lg:text-sm text-on-surface-muted -mt-3 mb-6">
+Pendaftaran dirancang aksesibel untuk semua, sesuai semangat inklusivitas (SDG 4).
+</p>
+
+<!-- SD Content -->
+<div class="tab-content" role="tabpanel" id="tabpanel-sd" aria-labelledby="tab-sd" tabindex="0">
+<div class="bg-gradient-to-br from-white/95 to-emerald-50/80 border border-primary/15 rounded-3xl p-6 lg:p-10 shadow-lg">
+<div class="grid lg:grid-cols-2 gap-8 items-center">
+<div>
+<h3 class="text-2xl lg:text-3xl font-black text-primary mb-4">Sekolah Dasar (SD/MI)</h3>
+<p class="text-on-surface-muted mb-4">Program pendidikan dasar untuk anak usia 6-12 tahun dengan pendekatan holistik yang memadukan akademik, karakter, dan kreativitas.</p>
+<ul class="space-y-2 mb-6 text-sm">
+<li class="flex items-center gap-2"><span class="material-symbols-rounded text-primary text-sm">check_circle</span>Kurikulum Merdeka Belajar</li>
+<li class="flex items-center gap-2"><span class="material-symbols-rounded text-primary text-sm">check_circle</span>Program Tahfidz Quran</li>
+<li class="flex items-center gap-2"><span class="material-symbols-rounded text-primary text-sm">check_circle</span>Program Inklusi Penuh</li>
+</ul>
+
+<!-- Login Options for SD -->
+<div class="space-y-3">
+<p class="text-sm font-bold text-primary">Langkah Selanjutnya</p>
+<div class="auth-split">
+<button type="button" onclick="startJenjangAccess('SD/MI')" class="auth-split-btn bg-primary text-white hover:bg-primary-dark" aria-label="Masuk login jenjang SD atau MI">
+<span class="material-symbols-rounded text-lg" aria-hidden="true">login</span>
+<span>Masuk Login SD/MI</span>
+</button>
+<button type="button" onclick="openRegistrationForJenjang('SD/MI')" class="auth-split-btn secondary" aria-label="Daftar akun jenjang SD atau MI">
+<span class="material-symbols-rounded text-lg" aria-hidden="true">person_add</span>
+<span>Daftar Akun SD/MI</span>
+</button>
+</div>
+<p class="text-xs text-on-surface-muted">Login dan Daftar dipisah agar lebih mudah. Klik Daftar Akun jika belum punya akses.</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-mui-light p-5 rounded-2xl text-center">
+<span class="text-3xl font-bold text-primary">6-12</span>
+<p class="text-xs text-on-surface-muted">Tahun</p>
+</div>
+<div class="bg-mui-light p-5 rounded-2xl text-center">
+<span class="text-3xl font-bold text-primary">6</span>
+<p class="text-xs text-on-surface-muted">Kelas</p>
+</div>
+<div class="bg-mui-light p-5 rounded-2xl text-center">
+<span class="text-3xl font-bold text-primary">20</span>
+<p class="text-xs text-on-surface-muted">Siswa/Kelas</p>
+</div>
+<div class="bg-mui-light p-5 rounded-2xl text-center">
+<span class="text-3xl font-bold text-primary">15+</span>
+<p class="text-xs text-on-surface-muted">Ekstrakurikuler</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- SMP Content -->
+<div class="tab-content" role="tabpanel" id="tabpanel-smp" aria-labelledby="tab-smp" tabindex="0" hidden>
+<div class="bg-gradient-to-br from-white/95 to-sky-50/80 border border-secondary/15 rounded-3xl p-6 lg:p-10 shadow-lg">
+<div class="grid lg:grid-cols-2 gap-8 items-center">
+<div>
+<h3 class="text-2xl lg:text-3xl font-black text-primary mb-4">Sekolah Menengah Pertama (SMP/MTs)</h3>
+<p class="text-on-surface-muted mb-4">Program pendidikan menengah untuk usia 12-15 tahun dengan fokus akademik tinggi dan pembentukan karakter Qurani.</p>
+<ul class="space-y-2 mb-6 text-sm">
+<li class="flex items-center gap-2"><span class="material-symbols-rounded text-primary text-sm">check_circle</span>Kurikulum Merdeka Belajar</li>
+<li class="flex items-center gap-2"><span class="material-symbols-rounded text-primary text-sm">check_circle</span>Lab Komputer & Sains</li>
+<li class="flex items-center gap-2"><span class="material-symbols-rounded text-primary text-sm">check_circle</span>Program Internasional</li>
+</ul>
+
+<!-- Login Options for SMP -->
+<div class="space-y-3">
+<p class="text-sm font-bold text-primary">Langkah Selanjutnya</p>
+<div class="auth-split">
+<button type="button" onclick="startJenjangAccess('SMP/MTs')" class="auth-split-btn bg-primary text-white hover:bg-primary-dark" aria-label="Masuk login jenjang SMP atau MTs">
+<span class="material-symbols-rounded text-lg" aria-hidden="true">login</span>
+<span>Masuk Login SMP/MTs</span>
+</button>
+<button type="button" onclick="openRegistrationForJenjang('SMP/MTs')" class="auth-split-btn secondary" aria-label="Daftar akun jenjang SMP atau MTs">
+<span class="material-symbols-rounded text-lg" aria-hidden="true">person_add</span>
+<span>Daftar Akun SMP/MTs</span>
+</button>
+</div>
+<p class="text-xs text-on-surface-muted">Login dan Daftar dipisah agar lebih jelas. Orang tua dapat daftar cepat tanpa form yang rumit.</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-green p-5 rounded-2xl text-center">
+<span class="text-3xl font-bold text-primary">12-15</span>
+<p class="text-xs text-on-surface-muted">Tahun</p>
+</div>
+<div class="bg-surface-green p-5 rounded-2xl text-center">
+<span class="text-3xl font-bold text-primary">3</span>
+<p class="text-xs text-on-surface-muted">Kelas</p>
+</div>
+<div class="bg-surface-green p-5 rounded-2xl text-center">
+<span class="text-3xl font-bold text-primary">25</span>
+<p class="text-xs text-on-surface-muted">Siswa/Kelas</p>
+</div>
+<div class="bg-surface-green p-5 rounded-2xl text-center">
+<span class="text-3xl font-bold text-primary">20+</span>
+<p class="text-xs text-on-surface-muted">Ekstrakurikuler</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- SMA Content -->
+<div class="tab-content" role="tabpanel" id="tabpanel-sma" aria-labelledby="tab-sma" tabindex="0" hidden>
+<div class="bg-gradient-to-br from-white/95 to-rose-50/75 border border-tertiary/15 rounded-3xl p-6 lg:p-10 shadow-lg">
+<div class="grid lg:grid-cols-2 gap-8 items-center">
+<div>
+<h3 class="text-2xl lg:text-3xl font-black text-primary mb-4">Sekolah Menengah Atas (SMA/MA)</h3>
+<p class="text-on-surface-muted mb-4">Program pendidikan atas untuk usia 15-18 tahun dengan persiapan masuk PTN dan pengembangan karakter kepemimpinan.</p>
+<ul class="space-y-2 mb-6 text-sm">
+<li class="flex items-center gap-2"><span class="material-symbols-rounded text-primary text-sm">check_circle</span>Jurusan IPA & IPS</li>
+<li class="flex items-center gap-2"><span class="material-symbols-rounded text-primary text-sm">check_circle</span>Program Tahfidz</li>
+<li class="flex items-center gap-2"><span class="material-symbols-rounded text-primary text-sm">check_circle</span>Bimbingan Karir & PTN</li>
+</ul>
+
+<!-- Login Options for SMA -->
+<div class="space-y-3">
+<p class="text-sm font-bold text-primary">Langkah Selanjutnya</p>
+<div class="auth-split">
+<button type="button" onclick="startJenjangAccess('SMA/MA')" class="auth-split-btn bg-primary text-white hover:bg-primary-dark" aria-label="Masuk login jenjang SMA atau MA">
+<span class="material-symbols-rounded text-lg" aria-hidden="true">login</span>
+<span>Masuk Login SMA/MA</span>
+</button>
+<button type="button" onclick="openRegistrationForJenjang('SMA/MA')" class="auth-split-btn secondary" aria-label="Daftar akun jenjang SMA atau MA">
+<span class="material-symbols-rounded text-lg" aria-hidden="true">person_add</span>
+<span>Daftar Akun SMA/MA</span>
+</button>
+</div>
+<p class="text-xs text-on-surface-muted">Akses dipisah antara login dan daftar untuk mencegah kebingungan saat pendaftaran awal.</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-green p-5 rounded-2xl text-center">
+<span class="text-3xl font-bold text-primary">15-18</span>
+<p class="text-xs text-on-surface-muted">Tahun</p>
+</div>
+<div class="bg-surface-green p-5 rounded-2xl text-center">
+<span class="text-3xl font-bold text-primary">3</span>
+<p class="text-xs text-on-surface-muted">Kelas</p>
+</div>
+<div class="bg-surface-green p-5 rounded-2xl text-center">
+<span class="text-3xl font-bold text-primary">30</span>
+<p class="text-xs text-on-surface-muted">Siswa/Kelas</p>
+</div>
+<div class="bg-surface-green p-5 rounded-2xl text-center">
+<span class="text-3xl font-bold text-primary">98%</span>
+<p class="text-xs text-on-surface-muted">Lulus PTN</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+
+
+<!-- Features Section - Inklusivitas -->
+<section id="fitur-inklusi" class="py-16 lg:py-24 bg-primary text-white relative overflow-hidden">
+<div class="absolute inset-0">
+<div class="blob absolute top-0 right-0 w-[300px] h-[300px] bg-white/5 rounded-full"></div>
+<div class="blob absolute bottom-0 left-0 w-[250px] h-[250px] bg-accent/10 rounded-full"></div>
+</div>
+
+<div class="max-w-7xl mx-auto px-6 lg:px-12 relative">
+<div class="text-center mb-12">
+<span class="text-sm font-semibold text-accent uppercase tracking-widest mb-3 block">Inclusive Digital School</span>
+<h2 class="text-3xl lg:text-4xl font-black">
+Fitur Aksesibilitas <span class="text-accent">Lengkap</span>
+</h2>
+<p class="mt-4 text-white/70 max-w-2xl mx-auto">
+Kami memastikan setiap pengguna dapat mengakses layanan dengan nyaman. Website ini dirancang untuk memenuhi standar WCAG 2.1 Level AA.
+</p>
+</div>
+
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+<div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 lg:p-6 hover:bg-white/20 transition-all card-hover">
+<span class="material-symbols-rounded text-3xl lg:text-4xl text-accent mb-3">keyboard</span>
+<h4 class="font-bold text-base mb-2">Navigasi Keyboard</h4>
+<p class="text-xs text-white/70">Tab, Enter, Escape</p>
+</div>
+<div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 lg:p-6 hover:bg-white/20 transition-all card-hover">
+<span class="material-symbols-rounded text-3xl lg:text-4xl text-accent mb-3">record_voice_over</span>
+<h4 class="font-bold text-base mb-2">Screen Reader</h4>
+<p class="text-xs text-white/70">NVDA, JAWS, VoiceOver</p>
+</div>
+<div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 lg:p-6 hover:bg-white/20 transition-all card-hover">
+<span class="material-symbols-rounded text-3xl lg:text-4xl text-accent mb-3">contrast</span>
+<h4 class="font-bold text-base mb-2">Kontras Tinggi</h4>
+<p class="text-xs text-white/70">Rasio 7:1</p>
+</div>
+<div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 lg:p-6 hover:bg-white/20 transition-all card-hover">
+<span class="material-symbols-rounded text-3xl lg:text-4xl text-accent mb-3">closed_caption</span>
+<h4 class="font-bold text-base mb-2">Subtitle Video</h4>
+<p class="text-xs text-white/70">Semua video dengan CC</p>
+</div>
+<div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 lg:p-6 hover:bg-white/20 transition-all card-hover">
+<span class="material-symbols-rounded text-3xl lg:text-4xl text-accent mb-3">text_fields</span>
+<h4 class="font-bold text-base mb-2">Font Fleksibel</h4>
+<p class="text-xs text-white/70"> hingga 200%</p>
+</div>
+<div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 lg:p-6 hover:bg-white/20 transition-all card-hover">
+<span class="material-symbols-rounded text-3xl lg:text-4xl text-accent mb-3">language</span>
+<h4 class="font-bold text-base mb-2">Multi Bahasa</h4>
+<p class="text-xs text-white/70">Indonesia & Daerah</p>
+</div>
+<div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 lg:p-6 hover:bg-white/20 transition-all card-hover">
+<span class="material-symbols-rounded text-3xl lg:text-4xl text-accent mb-3">phone_android</span>
+<h4 class="font-bold text-base mb-2">Responsif Penuh</h4>
+<p class="text-xs text-white/70">Desktop ke Mobile</p>
+</div>
+<div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 lg:p-6 hover:bg-white/20 transition-all card-hover">
+<span class="material-symbols-rounded text-3xl lg:text-4xl text-accent mb-3">palette</span>
+<h4 class="font-bold text-base mb-2">Warna Aman</h4>
+<p class="text-xs text-white/70">Colorblind-friendly</p>
+</div>
+</div>
+
+<div class="mt-12 bg-white/10 backdrop-blur-sm rounded-2xl p-6 lg:p-8 text-center">
+<h3 class="text-lg font-bold mb-2 flex items-center justify-center gap-2">
+<span class="material-symbols-rounded text-xl" aria-hidden="true">accessibility_new</span>
+Pernyataan Aksesibilitas
+</h3>
+<p class="text-sm text-white/70 max-w-3xl mx-auto mb-4">
+Kami berkomitmen memastikan website ini dapat diakses oleh semua orang, termasuk penyandang disabilitas.
+</p>
+<div class="bg-black/20 rounded-xl p-4 text-left max-w-2xl mx-auto">
+<p class="text-xs font-semibold text-accent mb-2">Pintasan Keyboard:</p>
+<ul class="text-xs text-white/70 space-y-1">
+<li><kbd class="bg-white/20 px-1 rounded">Tab</kbd> Navigasi antar elemen</li>
+<li><kbd class="bg-white/20 px-1 rounded">Enter</kbd> / <kbd class="bg-white/20 px-1 rounded">Space</kbd> Aktivasi tombol</li>
+<li><kbd class="bg-white/20 px-1 rounded">Esc</kbd> Tutup modal/menu</li>
+<li><kbd class="bg-white/20 px-1 rounded">Alt</kbd> + <kbd class="bg-white/20 px-1 rounded">1-6</kbd> Navigasi menu</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CTA Section with Registration -->
+<section id="bergabung" class="py-16 lg:py-24 bg-surface-muted relative overflow-hidden" aria-labelledby="cta-title">
+<div class="absolute inset-0 dot-grid opacity-30"></div>
+<div class="max-w-4xl mx-auto px-6 lg:px-12 text-center relative">
+<h2 id="cta-title" class="text-3xl lg:text-5xl font-black text-on-surface leading-tight mb-4">
+Daftarkan sekolah Anda untuk bergabung dengan <span class="gradient-text-mui">Komunitas Kami</span>.
+</h2>
+<p class="text-on-surface-muted text-base mb-8 max-w-2xl mx-auto">
+Mari bersinergi agar sekolah Anda menjadi garda terdepan dalam mewujudkan pendidikan inklusif yang berkemajuan. Bersama, kita penuhi hak setiap anak atas pendidikan berkualitas sesuai amanat SDGs.
+</p>
+<div class="flex flex-wrap justify-center gap-3 lg:gap-4">
+<button onclick="document.getElementById('ppdb-modal').classList.remove('hidden'); document.body.style.overflow='hidden';" class="btn-primary px-8 lg:px-10 py-4 text-white font-semibold rounded-2xl text-base" aria-label="Buka formulir pendaftaran sekolah">
+Daftar Sekarang
+</button>
+<a href="#kontak" class="px-8 lg:px-10 py-4 border-2 border-primary text-primary font-semibold rounded-2xl text-base hover:bg-primary hover:text-white transition-colors">
+Hubungi Kami
+</a>
+</div>
+</div>
+</section>
+
+<!-- Berita Section -->
+<section id="berita" class="py-16 lg:py-24 bg-surface relative overflow-hidden">
+<div class="max-w-7xl mx-auto px-6 lg:px-12">
+<!-- Section Header -->
+<div class="text-center mb-12 lg:mb-16">
+<h2 class="text-3xl lg:text-4xl font-black text-on-surface mb-4">
+Berita & Artikel <span class="gradient-text-mui">Muhammadiyah</span>
+</h2>
+<p class="text-on-surface-muted text-base max-w-2xl mx-auto">
+Ikuti perkembangan terbaru gerakan pendidikan Muhammadiyah dalam menciptakan ekosistem pembelajaran yang inklusif, modern, dan berakhlak.
+</p>
+</div>
+
+<!-- News Grid -->
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+<!-- Card 1 -->
+<article class="card-hover bg-surface-elevated rounded-2xl overflow-hidden border border-outline hover:border-primary transition-colors shadow-sm hover:shadow-lg">
+<div class="h-40 lg:h-48 relative overflow-hidden group bg-gradient-to-br from-primary to-primary-light">
+<svg viewBox="0 0 600 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" style="stop-color:#00503a;stop-opacity:1" />
+<stop offset="100%" style="stop-color:#007255;stop-opacity:1" />
+</linearGradient>
+</defs>
+<rect width="600" height="400" fill="url(#grad1)"/>
+<rect x="150" y="100" width="300" height="200" fill="#f0c14b" rx="15"/>
+<rect x="170" y="120" width="260" height="160" fill="#e8f0ed" rx="10"/>
+<circle cx="220" cy="160" r="15" fill="#00503a"/>
+<circle cx="380" cy="160" r="15" fill="#00503a"/>
+<path d="M 170 220 Q 300 260 430 220" stroke="#f0c14b" stroke-width="8" fill="none"/>
+<rect x="100" y="280" width="80" height="60" fill="#f0c14b" rx="8"/>
+<rect x="420" y="280" width="80" height="60" fill="#f0c14b" rx="8"/>
+<text x="140" y="315" font-size="40" fill="#00503a">📚</text>
+<text x="460" y="315" font-size="40" fill="#00503a">💻</text>
+</svg>
+<div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors"></div>
+</div>
+<div class="p-5 lg:p-6">
+<div class="flex items-center gap-2 mb-3">
+<span class="text-xs font-semibold text-white bg-primary px-3 py-1 rounded-full">Pendidikan</span>
+<span class="text-xs text-on-surface-muted">28 Maret 2026</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface mb-3 line-clamp-2">
+Muhammadiyah Luncurkan Program Sekolah Inklusif Digital
+</h3>
+<p class="text-sm text-on-surface-muted mb-4 line-clamp-3">
+Organisasi Muhammadiyah menghadirkan ekosistem digital yang mengintegrasikan pembelajaran modern dengan nilai-nilai Islam untuk seluruh jenjang pendidikan.
+</p>
+<button onclick="openNewsModal('berita-1')" class="inline-flex items-center gap-2 text-primary font-semibold text-sm hover:gap-3 transition-all bg-transparent border-none cursor-pointer">
+Baca Selengkapnya
+<span class="material-symbols-rounded text-base">arrow_forward</span>
+</button>
+</div>
+</article>
+
+<!-- Card 2 -->
+<article class="card-hover bg-surface-elevated rounded-2xl overflow-hidden border border-outline hover:border-primary transition-colors shadow-sm hover:shadow-lg">
+<div class="h-40 lg:h-48 relative overflow-hidden group bg-gradient-to-br from-secondary to-sky-500">
+<svg viewBox="0 0 600 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+<rect width="600" height="400" fill="#2d5a7b"/>
+<circle cx="150" cy="150" r="40" fill="#f0c14b"/>
+<circle cx="450" cy="150" r="40" fill="#f0c14b"/>
+<circle cx="300" cy="200" r="40" fill="#00503a"/>
+<circle cx="300" cy="100" r="40" fill="#f0c14b"/>
+<line x1="150" y1="150" x2="300" y2="200" stroke="#f0c14b" stroke-width="3"/>
+<line x1="450" y1="150" x2="300" y2="200" stroke="#f0c14b" stroke-width="3"/>
+<line x1="300" y1="100" x2="300" y2="160" stroke="#f0c14b" stroke-width="3"/>
+<path d="M 200 280 Q 300 320 400 280" stroke="#f0c14b" stroke-width="6" fill="none"/>
+<text x="130" y="170" font-size="35" fill="white">🤝</text>
+<text x="430" y="170" font-size="35" fill="white">♿</text>
+<text x="280" y="220" font-size="35" fill="white">❤️</text>
+<text x="280" y="120" font-size="35" fill="#00503a">🌍</text>
+</svg>
+<div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors"></div>
+</div>
+<div class="p-5 lg:p-6">
+<div class="flex items-center gap-2 mb-3">
+<span class="text-xs font-semibold text-white bg-secondary px-3 py-1 rounded-full">Inklusi</span>
+<span class="text-xs text-on-surface-muted">25 Maret 2026</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface mb-3 line-clamp-2">
+Komitmen Muhammadiyah Terhadap Pendidikan Inklusif
+</h3>
+<p class="text-sm text-on-surface-muted mb-4 line-clamp-3">
+Dengan semangat "Amal Usaha Muhammadiyah", gerakan ini memastikan setiap anak, tanpa memandang latar belakang, mendapat hak atas pendidikan berkualitas.
+</p>
+<button onclick="openNewsModal('berita-2')" class="inline-flex items-center gap-2 text-secondary font-semibold text-sm hover:gap-3 transition-all bg-transparent border-none cursor-pointer">
+Baca Selengkapnya
+<span class="material-symbols-rounded text-base">arrow_forward</span>
+</button>
+</div>
+</article>
+
+<!-- Card 3 -->
+<article class="card-hover bg-surface-elevated rounded-2xl overflow-hidden border border-outline hover:border-primary transition-colors shadow-sm hover:shadow-lg">
+<div class="h-40 lg:h-48 relative overflow-hidden group bg-gradient-to-br from-amber-500 to-orange-600">
+<svg viewBox="0 0 600 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+<rect width="600" height="400" fill="#f59e0b"/>
+<rect x="100" y="80" width="150" height="180" fill="#00503a" rx="10"/>
+<rect x="120" y="100" width="110" height="140" fill="#f0c14b" rx="8"/>
+<rect x="130" y="110" width="90" height="30" fill="#000"/>
+<circle cx="320" cy="150" r="60" fill="#00503a"/>
+<circle cx="320" cy="150" r="50" fill="#e8f0ed"/>
+<path d="M 320 100 L 340 150 L 330 170 Q 320 180 310 170 L 300 150 Z" fill="#f0c14b"/>
+<circle cx="480" cy="140" r="35" fill="#00503a"/>
+<circle cx="490" cy="130" r="12" fill="#f0c14b"/>
+<circle cx="470" cy="130" r="12" fill="#f0c14b"/>
+<path d="M 440 280 L 520 280 Q 530 290 520 300 L 440 300 Q 430 290 440 280" fill="#00503a"/>
+<line x1="280" y1="220" x2="380" y2="280" stroke="#f0c14b" stroke-width="4" stroke-dasharray="8,8"/>
+</svg>
+<div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors"></div>
+</div>
+<div class="p-5 lg:p-6">
+<div class="flex items-center gap-2 mb-3">
+<span class="text-xs font-semibold text-white bg-amber-600 px-3 py-1 rounded-full">Inovasi</span>
+<span class="text-xs text-on-surface-muted">22 Maret 2026</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface mb-3 line-clamp-2">
+Transformasi Digital: Menghadirkan Masa Depan Pendidikan
+</h3>
+<p class="text-sm text-on-surface-muted mb-4 line-clamp-3">
+Muhammadiyah mengintegrasikan teknologi terdepan dalam pembelajaran sambil tetap menjaga nilai-nilai spiritual dan karakter yang kuat.
+</p>
+<button onclick="openNewsModal('berita-3')" class="inline-flex items-center gap-2 text-amber-700 font-semibold text-sm hover:gap-3 transition-all bg-transparent border-none cursor-pointer">
+Baca Selengkapnya
+<span class="material-symbols-rounded text-base">arrow_forward</span>
+</button>
+</div>
+</article>
+
+<!-- Card 4 -->
+<article class="card-hover bg-surface-elevated rounded-2xl overflow-hidden border border-outline hover:border-primary transition-colors shadow-sm hover:shadow-lg">
+<div class="h-40 lg:h-48 relative overflow-hidden group bg-gradient-to-br from-green-500 to-teal-600">
+<svg viewBox="0 0 600 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+<rect width="600" height="400" fill="#16a34a"/>
+<circle cx="150" cy="120" r="35" fill="#f0c14b" stroke="#00503a" stroke-width="3"/>
+<circle cx="300" cy="80" r="35" fill="#f0c14b" stroke="#00503a" stroke-width="3"/>
+<circle cx="450" cy="120" r="35" fill="#f0c14b" stroke="#00503a" stroke-width="3"/>
+<circle cx="150" cy="280" r="35" fill="#f0c14b" stroke="#00503a" stroke-width="3"/>
+<circle cx="450" cy="280" r="35" fill="#f0c14b" stroke="#00503a" stroke-width="3"/>
+<path d="M 150 155 L 300 115" stroke="#f0c14b" stroke-width="3" fill="none"/>
+<path d="M 300 115 L 450 155" stroke="#f0c14b" stroke-width="3" fill="none"/>
+<path d="M 150 155 L 150 245" stroke="#f0c14b" stroke-width="3" fill="none"/>
+<path d="M 450 155 L 450 245" stroke="#f0c14b" stroke-width="3" fill="none"/>
+<circle cx="300" cy="200" r="50" fill="none" stroke="#f0c14b" stroke-width="2" stroke-dasharray="5,5"/>
+<text x="130" y="135" font-size="35" fill="#00503a">🌱</text>
+<text x="280" y="95" font-size="35" fill="#00503a">🌍</text>
+<text x="430" y="135" font-size="35" fill="#00503a">♻️</text>
+<text x="130" y="295" font-size="35" fill="#00503a">👥</text>
+<text x="430" y="295" font-size="35" fill="#00503a">🤝</text>
+</svg>
+<div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors"></div>
+</div>
+<div class="p-5 lg:p-6">
+<div class="flex items-center gap-2 mb-3">
+<span class="text-xs font-semibold text-white bg-emerald-600 px-3 py-1 rounded-full">Komunitas</span>
+<span class="text-xs text-on-surface-muted">20 Maret 2026</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface mb-3 line-clamp-2">
+Bergabung dengan Gerakan Global Pendidikan Berkelanjutan
+</h3>
+<p class="text-sm text-on-surface-muted mb-4 line-clamp-3">
+Muhammadiyah berkomitmen mendukung Sustainable Development Goals (SDGs) dalam membangun ekosistem pendidikan yang berkelanjutan untuk generasi mendatang.
+</p>
+<button onclick="openNewsModal('berita-4')" class="inline-flex items-center gap-2 text-emerald-700 font-semibold text-sm hover:gap-3 transition-all bg-transparent border-none cursor-pointer">
+Baca Selengkapnya
+<span class="material-symbols-rounded text-base">arrow_forward</span>
+</button>
+</div>
+</article>
+
+<!-- Card 5 -->
+<article class="card-hover bg-surface-elevated rounded-2xl overflow-hidden border border-outline hover:border-primary transition-colors shadow-sm hover:shadow-lg">
+<div class="h-40 lg:h-48 relative overflow-hidden group bg-gradient-to-br from-purple-500 to-indigo-600">
+<svg viewBox="0 0 600 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+<rect width="600" height="400" fill="#6d28d9"/>
+<polygon points="300,80 350,140 250,140" fill="#f0c14b" stroke="#00503a" stroke-width="3"/>
+<path d="M 250 140 L 230 280 L 370 280 L 350 140" fill="#00503a" stroke="#f0c14b" stroke-width="2"/>
+<rect x="240" y="150" width="120" height="110" fill="#e8f0ed" rx="5"/>
+<circle cx="270" cy="200" r="8" fill="#00503a"/>
+<circle cx="330" cy="200" r="8" fill="#00503a"/>
+<line x1="250" y1="220" x2="350" y2="220" stroke="#00503a" stroke-width="2"/>
+<circle cx="100" cy="200" r="30" fill="#f0c14b" stroke="#00503a" stroke-width="3"/>
+<circle cx="500" cy="200" r="30" fill="#f0c14b" stroke="#00503a" stroke-width="3"/>
+<path d="M 130 200 L 250 200" stroke="#f0c14b" stroke-width="3" stroke-dasharray="8,8"/>
+<path d="M 350 200 L 470 200" stroke="#f0c14b" stroke-width="3" stroke-dasharray="8,8"/>
+<text x="80" y="215" font-size="35" fill="#00503a">📚</text>
+<text x="480" y="215" font-size="35" fill="#00503a">🏆</text>
+</svg>
+<div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors"></div>
+</div>
+<div class="p-5 lg:p-6">
+<div class="flex items-center gap-2 mb-3">
+<span class="text-xs font-semibold text-white bg-purple-600 px-3 py-1 rounded-full">Beasiswa</span>
+<span class="text-xs text-on-surface-muted">18 Maret 2026</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface mb-3 line-clamp-2">
+Program Beasiswa Muhammadiyah Perkuat Akses Pendidikan
+</h3>
+<p class="text-sm text-on-surface-muted mb-4 line-clamp-3">
+Ratusan siswa berprestasi dari berbagai latar belakang ekonomi mendapat kesempatan emas untuk menjalankan mimpi mereka melalui pendidikan berkualitas.
+</p>
+<button onclick="openNewsModal('berita-5')" class="inline-flex items-center gap-2 text-purple-700 font-semibold text-sm hover:gap-3 transition-all bg-transparent border-none cursor-pointer">
+Baca Selengkapnya
+<span class="material-symbols-rounded text-base">arrow_forward</span>
+</button>
+</div>
+</article>
+
+<!-- Card 6 -->
+<article class="card-hover bg-surface-elevated rounded-2xl overflow-hidden border border-outline hover:border-primary transition-colors shadow-sm hover:shadow-lg">
+<div class="h-40 lg:h-48 relative overflow-hidden group bg-gradient-to-br from-rose-400 to-red-600">
+<svg viewBox="0 0 600 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+<rect width="600" height="400" fill="#e11d48"/>
+<circle cx="150" cy="120" r="35" fill="#f0c14b" stroke="#00503a" stroke-width="2"/>
+<circle cx="450" cy="120" r="35" fill="#f0c14b" stroke="#00503a" stroke-width="2"/>
+<circle cx="300" cy="180" r="40" fill="#f0c14b" stroke="#00503a" stroke-width="2"/>
+<path d="M 150 155 L 300 220" stroke="#f0c14b" stroke-width="4"/>
+<path d="M 450 155 L 300 220" stroke="#f0c14b" stroke-width="4"/>
+<polygon points="300,250 280,290 320,290" fill="#f0c14b" stroke="#00503a" stroke-width="2"/>
+<path d="M 280 290 Q 300 310 320 290" stroke="#00503a" stroke-width="3" fill="none"/>
+<circle cx="280" cy="110" r="8" fill="#fbbf24"/>
+<circle cx="320" cy="105" r="8" fill="#fbbf24"/>
+<circle cx="300" cy="130" r="8" fill="#fbbf24"/>
+<text x="120" y="140" font-size="30" fill="#00503a">😊</text>
+<text x="420" y="140" font-size="30" fill="#00503a">🌟</text>
+<text x="270" y="200" font-size="30" fill="#00503a">💪</text>
+</svg>
+<div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors"></div>
+</div>
+<div class="p-5 lg:p-6">
+<div class="flex items-center gap-2 mb-3">
+<span class="text-xs font-semibold text-white bg-red-600 px-3 py-1 rounded-full">Testimoni</span>
+<span class="text-xs text-on-surface-muted">15 Maret 2026</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface mb-3 line-clamp-2">
+Kisah Sukses Siswa: Dari Keterbatasan Menjadi Prestasi
+</h3>
+<p class="text-sm text-on-surface-muted mb-4 line-clamp-3">
+Testimoni inspiratif dari siswa-siswa yang telah mengalami transformasi positif berkat pendidikan inklusif Muhammadiyah yang mengutamakan karakter dan kualitas.
+</p>
+<button onclick="openNewsModal('berita-6')" class="inline-flex items-center gap-2 text-red-700 font-semibold text-sm hover:gap-3 transition-all bg-transparent border-none cursor-pointer">
+Baca Selengkapnya
+<span class="material-symbols-rounded text-base">arrow_forward</span>
+</button>
+</div>
+</article>
+</div>
+
+<!-- Newsletter CTA -->
+<div class="mt-12 lg:mt-16 p-8 lg:p-12 bg-gradient-to-r from-primary via-primary-light to-accent rounded-3xl text-white text-center">
+<h3 class="text-2xl lg:text-3xl font-bold mb-3">
+Jangan Lewatkan Berita Terkini Muhammadiyah
+</h3>
+<p class="text-white/90 mb-6 max-w-2xl mx-auto">
+Berlangganan newsletter kami untuk mendapatkan update terbaru tentang program, inovasi, dan pencapaian Muhammadiyah dalam dunia pendidikan.
+</p>
+<div class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+<input type="email" placeholder="Masukkan email Anda" class="flex-1 px-5 py-3 rounded-xl bg-white/20 text-white placeholder:text-white/60 border border-white/30 focus:outline-none focus:border-white transition-colors" aria-label="Email untuk berlangganan newsletter"/>
+<button class="px-6 py-3 bg-white text-primary font-semibold rounded-xl hover:bg-white/90 transition-colors whitespace-nowrap">
+Berlangganan
+</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Modal Detail Berita -->
+<!-- Modal 1: Pendidikan -->
+<div id="berita-1-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onclick="closeNewsModal('berita-1')">
+<div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+<div class="bg-gradient-to-r from-primary to-primary-light text-white p-6 lg:p-8 relative">
+<button onclick="closeNewsModal('berita-1')" class="absolute top-4 right-4 p-2 hover:bg-white/20 rounded-lg transition-colors" aria-label="Tutup modal">
+<span class="material-symbols-rounded">close</span>
+</button>
+<span class="text-xs font-semibold bg-white/20 px-3 py-1 rounded-full inline-block mb-3">Pendidikan</span>
+<h2 class="text-2xl lg:text-4xl font-black mb-2">Muhammadiyah Luncurkan Program Sekolah Inklusif Digital</h2>
+<div class="flex items-center gap-2 text-sm text-white/80">
+<span>28 Maret 2026</span>
+<span>•</span>
+<span>Baca: 5 menit</span>
+</div>
+</div>
+<div class="p-6 lg:p-8 space-y-6 text-on-surface">
+<figure class="rounded-2xl overflow-hidden bg-gradient-to-br from-primary via-primary-light to-accent h-64">
+</figure>
+<article class="prose prose-sm max-w-none space-y-4 text-on-surface">
+<h3 class="text-lg font-bold text-primary">Revolusi Digital dalam Pendidikan Berkemajuan</h3>
+<p>Organisasi Muhammadiyah dengan bangga mengumumkan peluncuran Program Sekolah Inklusif Digital yang revolusioner. Inisiatif ini dirancang untuk mengintegrasikan teknologi terdepan dengan nilai-nilai Islam dan semangat inklusi yang menjadi fondasi Muhammadiyah.</p>
+
+<h3 class="text-lg font-bold text-primary">Ekosistem Pembelajaran yang Menyeluruh</h3>
+<p>Program ini mencakup pelatihan guru, infrastruktur digital yang andal, dan kurikulum yang disesuaikan untuk semua jenjang pendidikan dari SD hingga SMA. Setiap siswa, tanpa memandang latar belakang atau kemampuan mereka, akan mendapatkan akses ke pembelajaran berkualitas tinggi.</p>
+
+<h3 class="text-lg font-bold text-primary">Dampak dan Manfaat</h3>
+<ul class="list-disc list-inside space-y-2 pl-2">
+<li>Meningkatkan akses pendidikan bagi anak-anak di daerah terpencil</li>
+<li>Memperkuat kemampuan guru dalam menggunakan teknologi pembelajaran</li>
+<li>Menciptakan lingkungan belajar yang inklusif dan mendukung</li>
+<li>Mengintegrasikan nilai-nilai Islam dan karakter dalam pembelajaran digital</li>
+</ul>
+
+<h3 class="text-lg font-bold text-primary">Visi ke Depan</h3>
+<p>Muhammadiyah berkomitmen untuk menjadi pelopor dalam transformasi pendidikan digital di Indonesia. Program ini adalah langkah pertama menuju ekosistem pendidikan yang lebih adil, inklusif, dan berkualitas untuk generasi masa depan.</p>
+</article>
+</div>
+</div>
+</div>
+
+<!-- Modal 2: Inklusi -->
+<div id="berita-2-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onclick="closeNewsModal('berita-2')">
+<div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+<div class="bg-gradient-to-r from-secondary to-sky-500 text-white p-6 lg:p-8 relative">
+<button onclick="closeNewsModal('berita-2')" class="absolute top-4 right-4 p-2 hover:bg-white/20 rounded-lg transition-colors" aria-label="Tutup modal">
+<span class="material-symbols-rounded">close</span>
+</button>
+<span class="text-xs font-semibold bg-white/20 px-3 py-1 rounded-full inline-block mb-3">Inklusi</span>
+<h2 class="text-2xl lg:text-4xl font-black mb-2">Komitmen Muhammadiyah Terhadap Pendidikan Inklusif</h2>
+<div class="flex items-center gap-2 text-sm text-white/80">
+<span>25 Maret 2026</span>
+<span>•</span>
+<span>Baca: 6 menit</span>
+</div>
+</div>
+<div class="p-6 lg:p-8 space-y-6 text-on-surface">
+<figure class="rounded-2xl overflow-hidden bg-gradient-to-br from-secondary to-sky-500 h-64">
+</figure>
+<article class="prose prose-sm max-w-none space-y-4 text-on-surface">
+<h3 class="text-lg font-bold text-secondary">Pendidikan Tanpa Batas untuk Semua</h3>
+<p>Dengan semangat "Amal Usaha Muhammadiyah", gerakan pendidikan ini berkomitmen memastikan setiap anak, tanpa memandang latar belakang, kemampuan, atau kondisi sosial ekonomis, mendapatkan hak atas pendidikan berkualitas tinggi yang berakhlak.</p>
+
+<h3 class="text-lg font-bold text-secondary">Pilar-Pilar Inklusi</h3>
+<ul class="list-disc list-inside space-y-2 pl-2">
+<li><strong>Aksesibilitas Fisik & Digital:</strong> Fasilitas yang ramah untuk siswa penyandang disabilitas</li>
+<li><strong>Keberagaman Budaya:</strong> Menghormati dan merayakan perbedaan latar belakang siswa</li>
+<li><strong>Dukungan Psikologis:</strong> Layanan konseling dan bimbingan untuk kesejahteraan siswa</li>
+<li><strong>Program Beasiswa:</strong> Bantuan finansial untuk siswa kurang mampu</li>
+</ul>
+
+<h3 class="text-lg font-bold text-secondary">Kesuksesan yang Diukur</h3>
+<p>Lebih dari 50,000 siswa telah merasakan manfaat program inklusif Muhammadiyah. Tingkat retensi siswa meningkat 40%, dan kepuasan orang tua mencapai 95% dalam survei tahun ini.</p>
+
+<h3 class="text-lg font-bold text-secondary">Ajakan untuk Bergabung</h3>
+<p>Kami mengundang sekolah, komunitas, dan individu untuk bergabung dalam gerakan inklusi ini. Bersama, kita ciptakan masa depan pendidikan yang lebih adil dan bermakna.</p>
+</article>
+</div>
+</div>
+</div>
+
+<!-- Modal 3: Inovasi -->
+<div id="berita-3-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onclick="closeNewsModal('berita-3')">
+<div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+<div class="bg-gradient-to-r from-amber-500 to-orange-600 text-white p-6 lg:p-8 relative">
+<button onclick="closeNewsModal('berita-3')" class="absolute top-4 right-4 p-2 hover:bg-white/20 rounded-lg transition-colors" aria-label="Tutup modal">
+<span class="material-symbols-rounded">close</span>
+</button>
+<span class="text-xs font-semibold bg-white/20 px-3 py-1 rounded-full inline-block mb-3">Inovasi</span>
+<h2 class="text-2xl lg:text-4xl font-black mb-2">Transformasi Digital: Menghadirkan Masa Depan Pendidikan</h2>
+<div class="flex items-center gap-2 text-sm text-white/80">
+<span>22 Maret 2026</span>
+<span>•</span>
+<span>Baca: 7 menit</span>
+</div>
+</div>
+<div class="p-6 lg:p-8 space-y-6 text-on-surface">
+<figure class="rounded-2xl overflow-hidden bg-gradient-to-br from-amber-500 to-orange-600 h-64">
+</figure>
+<article class="prose prose-sm max-w-none space-y-4 text-on-surface">
+<h3 class="text-lg font-bold text-amber-700">Inovasi Teknologi untuk Pembelajaran</h3>
+<p>Muhammadiyah mengintegrasikan teknologi terdepan dalam pembelajaran sambil tetap menjaga nilai-nilai spiritual dan karakter yang kuat. Transformasi digital ini bukan hanya tentang gadget, tetapi tentang menciptakan pengalaman belajar yang bermakna.</p>
+
+<h3 class="text-lg font-bold text-amber-700">Teknologi yang Diterapkan</h3>
+<ul class="list-disc list-inside space-y-2 pl-2">
+<li>Platform pembelajaran online interaktif dengan AI untuk personalisasi</li>
+<li>Virtual reality untuk eksplorasi konsep sains dan sejarah</li>
+<li>Sistem manajemen pembelajaran terintegrasi untuk guru dan orang tua</li>
+<li>Tools kolaborasi untuk pembelajaran kelompok yang efektif</li>
+</ul>
+
+<h3 class="text-lg font-bold text-amber-700">Karakter Tetap Jadi Prioritas</h3>
+<p>Meski menggunakan teknologi canggih, Muhammadiyah tidak lupa bahwa pendidikan adalah tentang membentuk karakter. Setiap fitur dirancang untuk memperkuat nilai-nilai kebaikan, kejujuran, dan empati.</p>
+
+<h3 class="text-lg font-bold text-amber-700">Hasil Awal</h3>
+<p>Sekolah-sekolah yang mengimplementasikan program ini melaporkan peningkatan engagement siswa sebesar 60% dan peningkatan prestasi akademik sebesar 35% dalam waktu 6 bulan pertama.</p>
+</article>
+</div>
+</div>
+</div>
+
+<!-- Modal 4: Komunitas -->
+<div id="berita-4-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onclick="closeNewsModal('berita-4')">
+<div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+<div class="bg-gradient-to-r from-green-500 to-teal-600 text-white p-6 lg:p-8 relative">
+<button onclick="closeNewsModal('berita-4')" class="absolute top-4 right-4 p-2 hover:bg-white/20 rounded-lg transition-colors" aria-label="Tutup modal">
+<span class="material-symbols-rounded">close</span>
+</button>
+<span class="text-xs font-semibold bg-white/20 px-3 py-1 rounded-full inline-block mb-3">Komunitas</span>
+<h2 class="text-2xl lg:text-4xl font-black mb-2">Bergabung dengan Gerakan Global Pendidikan Berkelanjutan</h2>
+<div class="flex items-center gap-2 text-sm text-white/80">
+<span>20 Maret 2026</span>
+<span>•</span>
+<span>Baca: 5 menit</span>
+</div>
+</div>
+<div class="p-6 lg:p-8 space-y-6 text-on-surface">
+<figure class="rounded-2xl overflow-hidden bg-gradient-to-br from-green-500 to-teal-600 h-64">
+</figure>
+<article class="prose prose-sm max-w-none space-y-4 text-on-surface">
+<h3 class="text-lg font-bold text-emerald-700">SDGs dan Pendidikan Berkelanjutan</h3>
+<p>Muhammadiyah berkomitmen mendukung Sustainable Development Goals (SDGs), khususnya target 4 yang fokus pada pendidikan berkualitas dan inklusif. Program ini dirancang untuk memastikan pembelajaran yang berkelanjutan bagi generasi mendatang.</p>
+
+<h3 class="text-lg font-bold text-emerald-700">Dimensi Keberlanjutan</h3>
+<ul class="list-disc list-inside space-y-2 pl-2">
+<li><strong>Lingkungan:</strong> Kurikulum tentang pelestarian alam dan energi terbarukan</li>
+<li><strong>Sosial:</strong> Pembelajaran tentang keadilan dan kesetaraan</li>
+<li><strong>Ekonomi:</strong> Pelatihan keterampilan untuk kesiapan kerja yang berkelanjutan</li>
+<li><strong>Spiritual:</strong> Nilai-nilai Islam yang mengajarkan tanggung jawab kepada bumi</li>
+</ul>
+
+<h3 class="text-lg font-bold text-emerald-700">Kemitraan Strategis</h3>
+<p>Kami telah menjalin kemitraan dengan organisasi internasional, pemerintah lokal, dan sektor swasta untuk memperluas jangkauan program. Lebih dari 500 sekolah telah terdaftar dalam gerakan ini.</p>
+
+<h3 class="text-lg font-bold text-emerald-700">Bergabunglah dengan Kami</h3>
+<p>Jika sekolah atau organisasi Anda ingin menjadi bagian dari gerakan ini, hubungi kami untuk informasi lebih lanjut tentang program dan persyaratan kemitraan.</p>
+</article>
+</div>
+</div>
+</div>
+
+<!-- Modal 5: Beasiswa -->
+<div id="berita-5-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onclick="closeNewsModal('berita-5')">
+<div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+<div class="bg-gradient-to-r from-purple-500 to-indigo-600 text-white p-6 lg:p-8 relative">
+<button onclick="closeNewsModal('berita-5')" class="absolute top-4 right-4 p-2 hover:bg-white/20 rounded-lg transition-colors" aria-label="Tutup modal">
+<span class="material-symbols-rounded">close</span>
+</button>
+<span class="text-xs font-semibold bg-white/20 px-3 py-1 rounded-full inline-block mb-3">Beasiswa</span>
+<h2 class="text-2xl lg:text-4xl font-black mb-2">Program Beasiswa Muhammadiyah Perkuat Akses Pendidikan</h2>
+<div class="flex items-center gap-2 text-sm text-white/80">
+<span>18 Maret 2026</span>
+<span>•</span>
+<span>Baca: 6 menit</span>
+</div>
+</div>
+<div class="p-6 lg:p-8 space-y-6 text-on-surface">
+<figure class="rounded-2xl overflow-hidden bg-gradient-to-br from-purple-500 to-indigo-600 h-64">
+</figure>
+<article class="prose prose-sm max-w-none space-y-4 text-on-surface">
+<h3 class="text-lg font-bold text-purple-700">Kesempatan untuk Semua</h3>
+<p>Ratusan siswa berprestasi dari berbagai latar belakang ekonomi mendapat kesempatan emas untuk menjalankan mimpi mereka melalui pendidikan berkualitas. Program beasiswa Muhammadiyah telah membantu lebih dari 10,000 siswa mencapai potensi penuh mereka.</p>
+
+<h3 class="text-lg font-bold text-purple-700">Jenis-Jenis Beasiswa</h3>
+<ul class="list-disc list-inside space-y-2 pl-2">
+<li><strong>Beasiswa Penuh:</strong> Mencakup biaya pendidikan dan kebutuhan hidup</li>
+<li><strong>Beasiswa Akademik:</strong> Untuk siswa dengan prestasi luar biasa</li>
+<li><strong>Beasiswa Sosial:</strong> Untuk siswa dari keluarga kurang mampu</li>
+<li><strong>Beasiswa Berprestasi:</strong> Untuk atlet dan seniman berbakat</li>
+</ul>
+
+<h3 class="text-lg font-bold text-purple-700">Kriteria dan Proses</h3>
+<p>Calon penerima harus memiliki prestasi akademik yang baik, karakter yang kuat, dan motivasi untuk berkontribusi kepada masyarakat. Proses seleksi transparan dan melibatkan berbagai stakeholder untuk memastikan keadilan.</p>
+
+<h3 class="text-lg font-bold text-purple-700">Dampak Jangka Panjang</h3>
+<p>Alumni penerima beasiswa Muhammadiyah kini menjadi profesional sukses di berbagai bidang, dari pendidikan, kesehatan, teknologi, hingga bisnis. Mereka membawa nilai dan semangat Muhammadiyah ke dalam pekerjaan mereka.</p>
+</article>
+</div>
+</div>
+</div>
+
+<!-- Modal 6: Testimoni -->
+<div id="berita-6-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onclick="closeNewsModal('berita-6')">
+<div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+<div class="bg-gradient-to-r from-rose-400 to-red-600 text-white p-6 lg:p-8 relative">
+<button onclick="closeNewsModal('berita-6')" class="absolute top-4 right-4 p-2 hover:bg-white/20 rounded-lg transition-colors" aria-label="Tutup modal">
+<span class="material-symbols-rounded">close</span>
+</button>
+<span class="text-xs font-semibold bg-white/20 px-3 py-1 rounded-full inline-block mb-3">Testimoni</span>
+<h2 class="text-2xl lg:text-4xl font-black mb-2">Kisah Sukses Siswa: Dari Keterbatasan Menjadi Prestasi</h2>
+<div class="flex items-center gap-2 text-sm text-white/80">
+<span>15 Maret 2026</span>
+<span>•</span>
+<span>Baca: 8 menit</span>
+</div>
+</div>
+<div class="p-6 lg:p-8 space-y-6 text-on-surface">
+<figure class="rounded-2xl overflow-hidden bg-gradient-to-br from-rose-400 to-red-600 h-64">
+</figure>
+<article class="prose prose-sm max-w-none space-y-4 text-on-surface">
+<h3 class="text-lg font-bold text-red-700">Transformasi Nyata</h3>
+<p>Testimoni inspiratif dari siswa-siswa yang telah mengalami transformasi positif berkat pendidikan inklusif Muhammadiyah yang mengutamakan karakter dan kualitas. Kisah-kisah ini membuktikan bahwa tidak ada keterbatasan yang dapat menghentikan mimpi, dengan dukungan yang tepat.</p>
+
+<h3 class="text-lg font-bold text-red-700">Kisah Pertama: Reni - Dari Diskriminasi ke Penghargaan</h3>
+<p>Reni, penyandang disabilitas fisik, sempat merasa tersingkir. Namun di sekolah Muhammadiyah, ia menemukan lingkungan yang menerima dan mendukung. Kini dia adalah mahasiswa berprestasi dan menjadi duta aksesibilitas di kampusnya.</p>
+
+<h3 class="text-lg font-bold text-red-700">Kisah Kedua: Akbar - Dari Gangguan Pembelajaran ke Kesuksesan Akademik</h3>
+<p>Akbar memiliki disleksia, yang membuat pembelajaran tradisional sangat sulit. Program adaptif Muhammadiyah membantu dia mengembangkan strategi pembelajaran yang efektif. Hari ini, dia tidak hanya lulus, tetapi masuk TOP 10 di kelasnya.</p>
+
+<h3 class="text-lg font-bold text-red-700">Kisah Ketiga: Siti - Dari Keluarga Kurang Mampu ke Pemimpin Komunitas</h3>
+<p>Dengan beasiswa Muhammadiyah, Siti dapat melanjutkan pendidikan dan sekarang memimpin program pemberdayaan perempuan di desanya. Dia membuktikan bahwa latar belakang ekonomi bukan halangan untuk mencapai impian.</p>
+
+<h3 class="text-lg font-bold text-red-700">Pesan Harapan</h3>
+<p>Kisah-kisah ini menginspirasi kami untuk terus berinovasi dan memberikan dukungan maksimal kepada setiap siswa. Pendidikan bukan hanya tentang nilai, tetapi tentang membangun manusia yang berkualitas, berkarakter, dan siap berkontribusi untuk bangsa.</p>
+</article>
+</div>
+</div>
+</div>
+
+<script>
+function openNewsModal(modalId) {
+  document.getElementById(modalId + '-modal').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeNewsModal(modalId) {
+  document.getElementById(modalId + '-modal').classList.add('hidden');
+  document.body.style.overflow = 'auto';
+}
+
+// Close modal on ESC key
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape') {
+    const modals = document.querySelectorAll('[id$="-modal"]');
+    modals.forEach(modal => {
+      if (!modal.classList.contains('hidden')) {
+        modal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      }
+    });
+  }
+});
+</script>
+
+</main>
+
+<nav class="mobile-quick-nav fixed bottom-0 left-0 right-0 z-40 lg:hidden" aria-label="Navigasi cepat mobile">
+<div class="grid grid-cols-5 gap-1 px-2 py-2">
+<a href="#beranda" class="flex flex-col items-center gap-0.5 py-2 rounded-lg text-[11px] text-on-surface-muted hover:bg-mui-light hover:text-primary">
+<span class="material-symbols-rounded text-lg">home</span>
+<span>Beranda</span>
+</a>
+<a href="#jenjang" class="flex flex-col items-center gap-0.5 py-2 rounded-lg text-[11px] text-on-surface-muted hover:bg-mui-light hover:text-primary">
+<span class="material-symbols-rounded text-lg">school</span>
+<span>Jenjang</span>
+</a>
+<button onclick="document.getElementById('ppdb-modal').classList.remove('hidden'); document.body.style.overflow='hidden';" class="flex flex-col items-center gap-0.5 py-2 rounded-lg text-[11px] text-on-surface-muted hover:bg-mui-light hover:text-primary bg-transparent border-none cursor-pointer" aria-label="Buka formulir pendaftaran">
+<span class="material-symbols-rounded text-lg">how_to_reg</span>
+<span>Daftar</span>
+</button>
+<a href="#berita" class="flex flex-col items-center gap-0.5 py-2 rounded-lg text-[11px] text-on-surface-muted hover:bg-mui-light hover:text-primary">
+<span class="material-symbols-rounded text-lg">newspaper</span>
+<span>Berita</span>
+</a>
+<a href="#kontak" class="flex flex-col items-center gap-0.5 py-2 rounded-lg text-[11px] text-on-surface-muted hover:bg-mui-light hover:text-primary">
+<span class="material-symbols-rounded text-lg">contact_support</span>
+<span>Kontak</span>
+</a>
+</div>
+</nav>
+
+<!-- Footer -->
+<footer id="kontak" class="bg-primary text-white py-10 overflow-x-hidden">
+<div class="max-w-7xl mx-auto px-6 lg:px-12">
+<div class="flex flex-col md:flex-row items-center md:items-start justify-between gap-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center">
+<span class="material-symbols-rounded text-xl text-accent">school</span>
+</div>
+<div>
+<h4 class="font-bold text-lg">Digital Muhammadiyah</h4>
+<p class="text-xs text-white/60">Pendidikan Inklusif Berkemajuan</p>
+</div>
+</div>
+
+<div class="flex flex-wrap items-center justify-center gap-6">
+<a href="#beranda" class="text-sm text-white/70 hover:text-white transition-colors">Beranda</a>
+<a href="#tentang" class="text-sm text-white/70 hover:text-white transition-colors">Tentang</a>
+<a href="#jenjang" class="text-sm text-white/70 hover:text-white transition-colors">Jenjang</a>
+</div>
+
+<div class="w-full md:w-auto max-w-full">
+<div class="grid sm:grid-cols-2 gap-3 text-sm text-white/80">
+<a href="mailto:info@digitalmuhammadiyah.id" class="flex items-start gap-2 hover:text-white transition-colors">
+<span class="material-symbols-rounded text-lg">mail</span>
+<span class="break-all">info@digitalmuhammadiyah.id</span>
+</a>
+<a href="tel:+622112345678" class="flex items-start gap-2 hover:text-white transition-colors">
+<span class="material-symbols-rounded text-lg">call</span>
+<span class="break-words">(021) 1234 5678</span>
+</a>
+<a href="https://wa.me/628111222333" target="_blank" rel="noopener" class="flex items-start gap-2 hover:text-white transition-colors">
+<span class="material-symbols-rounded text-lg">chat</span>
+<span>WhatsApp PPDB: 0811-1222-333</span>
+</a>
+<span class="flex items-start gap-2">
+<span class="material-symbols-rounded text-lg">schedule</span>
+<span>Senin-Jumat, 07.00-16.00 WIB</span>
+</span>
+<span class="sm:col-span-2 flex items-start gap-2">
+<span class="material-symbols-rounded text-lg">location_on</span>
+<span>Jl. KH. Ahmad Dahlan No. 12, Yogyakarta 55123</span>
+</span>
+</div>
+</div>
+</div>
+
+<div class="border-t border-white/10 mt-8 pt-6 text-center">
+<p class="text-xs text-white/50">© 2024 Digital Muhammadiyah School. All Rights Reserved.</p>
+</div>
+</div>
+</footer>
+
+<!-- Login Modals -->
+<div id="jenjang-modal" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 overflow-y-auto">
+<div class="jenjang-picker p-6 lg:p-8 max-w-2xl w-full my-8">
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-5">
+<div>
+<p class="login-badge text-primary border-primary/30 bg-primary/10 mb-3"><span class="material-symbols-rounded text-sm">account_balance</span>Portal Umum Muhammadiyah</p>
+<h3 class="text-2xl font-black text-primary">Pilih Jenjang dan Sekolah</h3>
+<p class="text-sm text-on-surface-muted mt-2">Anda bisa langsung pilih sekolah dari semua jenjang, atau pilih jenjang dulu untuk memfilter daftar sekolah. Setelah itu pilih peran pengguna lalu login portal.</p>
+</div>
+<button onclick="closeModal('jenjang-modal')" class="p-2 hover:bg-white/80 rounded-full">
+<span class="material-symbols-rounded">close</span>
+</button>
+</div>
+
+<div class="grid md:grid-cols-3 gap-3 mb-4" id="jenjang-options" role="group" aria-label="Pilih Jenjang Pendidikan">
+<button type="button" class="jenjang-option" data-jenjang="SD/MI" onclick="selectJenjang('SD/MI')" aria-pressed="false">
+<p class="font-bold text-primary">SD / MI</p>
+<p class="text-xs text-on-surface-muted mt-1">Fondasi adab, literasi, numerasi, dan tahfidz.</p>
+</button>
+<button type="button" class="jenjang-option" data-jenjang="SMP/MTs" onclick="selectJenjang('SMP/MTs')" aria-pressed="false">
+<p class="font-bold text-secondary">SMP / MTs</p>
+<p class="text-xs text-on-surface-muted mt-1">Penguatan karakter, eksplorasi sains, dan project.</p>
+</button>
+<button type="button" class="jenjang-option" data-jenjang="SMA/MA" onclick="selectJenjang('SMA/MA')" aria-pressed="false">
+<p class="font-bold text-tertiary">SMA / MA</p>
+<p class="text-xs text-on-surface-muted mt-1">Pendalaman minat bakat dan persiapan kampus/karir.</p>
+</button>
+</div>
+
+<div class="space-y-3 mb-5">
+<div>
+<label class="block text-sm font-semibold mb-2">Sekolah Muhammadiyah</label>
+<div id="school-options" class="grid md:grid-cols-2 gap-3" role="group" aria-label="Pilih Sekolah Muhammadiyah">
+<div class="text-center text-sm text-on-surface-muted py-4">Daftar sekolah semua jenjang akan tampil di sini. Pilih jenjang untuk memfilter.</div>
+</div>
+</div>
+<div class="login-note" role="status" aria-live="polite">
+<p class="font-semibold">Pilihan Anda:</p>
+<p id="selection-preview">Jenjang dan sekolah belum dipilih.</p>
+</div>
+
+<div role="group" aria-label="Pilih Peran Pengguna">
+<label class="block text-sm font-semibold mb-2">Peran Pengguna</label>
+<div class="grid sm:grid-cols-3 gap-2" id="role-options">
+<button type="button" class="role-option" data-role="siswa" onclick="selectRole('siswa')" aria-pressed="false">Siswa</button>
+<button type="button" class="role-option" data-role="guru" onclick="selectRole('guru')" aria-pressed="false">Guru / Tendik</button>
+<button type="button" class="role-option" data-role="ortu" onclick="selectRole('ortu')" aria-pressed="false">Orang Tua</button>
+</div>
+</div>
+</div>
+
+<div class="flex flex-col sm:flex-row gap-3">
+<button type="button" onclick="closeModal('jenjang-modal')" class="w-full sm:w-auto px-5 py-3 rounded-xl border border-outline font-semibold">Nanti Saja</button>
+<button id="continue-login-btn" type="button" onclick="continueToLogin()" class="w-full btn-primary py-3 text-white font-semibold rounded-xl disabled:opacity-50 disabled:cursor-not-allowed" disabled>Lanjut ke Login Portal</button>
+</div>
+</div>
+</div>
+</div>
+
+<div id="jenjang-role-modal" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50" role="dialog" aria-modal="true">
+<div class="bg-white rounded-2xl max-w-md w-full p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="text-xs uppercase tracking-wider text-primary font-semibold">Akses Cepat Jenjang</p>
+<h3 class="text-xl font-bold text-on-surface">Masuk Sebagai Siapa?</h3>
+<p id="role-jenjang-label" class="text-sm text-on-surface-muted mt-1">Jenjang belum dipilih</p>
+</div>
+<button type="button" onclick="closeModal('jenjang-role-modal')" class="p-2 rounded-lg hover:bg-mui-light" aria-label="Tutup pilihan peran">
+<span class="material-symbols-rounded">close</span>
+</button>
+</div>
+<div class="space-y-3 mb-4">
+<div>
+<label for="role-school-selector" class="block text-sm font-semibold mb-1.5 text-on-surface">Pilih Sekolah Tujuan *</label>
+<select id="role-school-selector" class="chooser-field" onchange="handleQuickSchoolChange(this.value)">
+<option value="">Pilih sekolah sesuai jenjang</option>
+</select>
+</div>
+<div id="role-school-detail" class="p-3 rounded-xl bg-mui-light border border-primary/20 text-sm text-on-surface-muted">
+Pilih sekolah tujuan untuk melihat detail profil sekolah.
+</div>
+<p id="role-step-guide" class="text-xs text-on-surface-muted">Langkah berikutnya: pilih sekolah dulu, lalu pilih login sebagai siswa, orang tua, atau guru.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+<button type="button" onclick="chooseRoleFromJenjang('siswa')" class="quick-role-btn p-3 rounded-xl bg-green-50 hover:bg-green-100 border border-green-200 text-sm font-semibold text-primary disabled:opacity-50 disabled:cursor-not-allowed" data-role="siswa" disabled aria-disabled="true">Siswa</button>
+<button type="button" onclick="chooseRoleFromJenjang('guru')" class="quick-role-btn p-3 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-sm font-semibold text-secondary disabled:opacity-50 disabled:cursor-not-allowed" data-role="guru" disabled aria-disabled="true">Guru / Tendik</button>
+<button type="button" onclick="chooseRoleFromJenjang('ortu')" class="quick-role-btn p-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-sm font-semibold text-tertiary disabled:opacity-50 disabled:cursor-not-allowed" data-role="ortu" disabled aria-disabled="true">Orang Tua</button>
+</div>
+<p class="text-xs text-on-surface-muted mt-4">Pilih sekolah tujuan dan peran, lalu login. Sistem akan mengarahkan Anda ke dashboard jenjang yang dipilih.</p>
+</div>
+</div>
+
+<div id="login-siswa" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
+<div class="login-shell login-siswa p-6 lg:p-8 max-w-md w-full">
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-5">
+<div>
+<p class="login-badge mb-3"><span class="material-symbols-rounded text-sm">auto_awesome</span>Portal Berkemajuan</p>
+<h3 class="login-headline text-2xl text-primary"><span class="material-symbols-rounded">school</span>Login Siswa</h3>
+<p class="text-sm text-on-surface-muted mt-2">Belajar cerdas, disiplin, dan berakhlak melalui ekosistem Digital Muhammadiyah.</p>
+<p id="login-context-siswa" class="text-xs font-medium text-primary mt-2">Jenjang: belum dipilih • Sekolah: belum dipilih</p>
+</div>
+<button onclick="document.getElementById('login-siswa').classList.add('hidden'); document.body.style.overflow='auto';" class="p-2 hover:bg-white/80 rounded-full">
+<span class="material-symbols-rounded">close</span>
+</button>
+</div>
+<form class="space-y-4" onsubmit="return goToPortal(event, 'siswa.html')" aria-label="Form Login Siswa">
+<div>
+<label for="login-siswa-nisn" class="block text-sm font-medium mb-2 text-primary">NISN</label>
+<input type="text" id="login-siswa-nisn" class="login-input" placeholder="Masukkan NISN" required autocomplete="username">
+</div>
+<div>
+<label for="login-siswa-password" class="block text-sm font-medium mb-2 text-primary">Password</label>
+<input type="password" id="login-siswa-password" class="login-input" placeholder="Masukkan password" required autocomplete="current-password">
+</div>
+<div class="login-note">
+<p class="font-semibold">Budaya Islami Harian</p>
+<p>Mulai hari dengan niat baik, disiplin ibadah, dan semangat belajar.</p>
+</div>
+<button type="submit" class="w-full btn-primary py-3 text-white font-semibold rounded-xl" aria-label="Masuk ke Portal Siswa">Masuk ke Portal Siswa</button>
+<p class="text-xs text-center text-on-surface-muted mt-4">Belum punya akun? <button type="button" onclick="openRegistrationFromLogin('login-siswa')" class="text-primary font-semibold hover:underline">Daftar di sini</button></p>
+</form>
+</div>
+</div>
+</div>
+
+<div id="login-ortu" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
+<div class="login-shell login-ortu p-6 lg:p-8 max-w-md w-full">
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-5">
+<div>
+<p class="login-badge mb-3"><span class="material-symbols-rounded text-sm">favorite</span>Kolaborasi Keluarga</p>
+<h3 class="login-headline text-2xl text-primary"><span class="material-symbols-rounded">family_restroom</span>Login Orang Tua</h3>
+<p class="text-sm text-on-surface-muted mt-2">Pantau perkembangan putra-putri secara berkala dan terhubung langsung dengan sekolah.</p>
+<p id="login-context-ortu" class="text-xs font-medium text-primary mt-2">Jenjang: belum dipilih • Sekolah: belum dipilih</p>
+</div>
+<button onclick="document.getElementById('login-ortu').classList.add('hidden'); document.body.style.overflow='auto';" class="p-2 hover:bg-white/80 rounded-full">
+<span class="material-symbols-rounded">close</span>
+</button>
+</div>
+<form class="space-y-4" onsubmit="return goToPortal(event, 'orangtua.html')" aria-label="Form Login Orang Tua">
+<div>
+<label for="login-ortu-hp" class="block text-sm font-medium mb-2 text-primary">No. HP</label>
+<input type="tel" id="login-ortu-hp" class="login-input" placeholder="08xxxxxxxxxx" required autocomplete="tel">
+</div>
+<div>
+<label for="login-ortu-password" class="block text-sm font-medium mb-2 text-primary">Password</label>
+<input type="password" id="login-ortu-password" class="login-input" placeholder="Masukkan password" required autocomplete="current-password">
+</div>
+<div class="login-note">
+<p class="font-semibold">Mitra Pendidikan Utama</p>
+<p>Monitoring rutin dan komunikasi hangat mendukung pembentukan karakter anak.</p>
+</div>
+<button type="submit" class="w-full py-3 text-white font-semibold rounded-xl btn-primary" aria-label="Masuk ke Portal Orang Tua">Masuk ke Portal Orang Tua</button>
+<p class="text-xs text-center text-on-surface-muted mt-4">Belum punya akun? <button type="button" onclick="openRegistrationFromLogin('login-ortu')" class="text-primary font-semibold hover:underline">Daftar di sini</button></p>
+</form>
+</div>
+</div>
+</div>
+
+<div id="login-guru" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
+<div class="login-shell login-guru p-6 lg:p-8 max-w-md w-full">
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-5">
+<div>
+<p class="login-badge mb-3"><span class="material-symbols-rounded text-sm">workspace_premium</span>Profesional & Amanah</p>
+<h3 class="login-headline text-2xl text-primary"><span class="material-symbols-rounded">co_present</span>Login Guru / Tendik</h3>
+<p class="text-sm text-on-surface-muted mt-2">Kelola pembelajaran, evaluasi, dan komunikasi kelas dalam satu portal terpadu.</p>
+<p id="login-context-guru" class="text-xs font-medium text-primary mt-2">Jenjang: belum dipilih • Sekolah: belum dipilih</p>
+</div>
+<button onclick="document.getElementById('login-guru').classList.add('hidden'); document.body.style.overflow='auto';" class="p-2 hover:bg-white/80 rounded-full">
+<span class="material-symbols-rounded">close</span>
+</button>
+</div>
+<form class="space-y-4" onsubmit="return goToPortal(event, 'guru.html')" aria-label="Form Login Guru">
+<div>
+<label for="login-guru-nip" class="block text-sm font-medium mb-2 text-primary">NIP</label>
+<input type="text" id="login-guru-nip" class="login-input" placeholder="Masukkan NIP" required autocomplete="username">
+</div>
+<div>
+<label for="login-guru-password" class="block text-sm font-medium mb-2 text-primary">Password</label>
+<input type="password" id="login-guru-password" class="login-input" placeholder="Masukkan password" required autocomplete="current-password">
+</div>
+<div class="login-note">
+<p class="font-semibold">Semangat Muhammadiyah</p>
+<p>Pengajaran berkemajuan, berkarakter, dan berpihak pada perkembangan setiap siswa.</p>
+</div>
+<button type="submit" class="w-full py-3 text-white font-semibold rounded-xl btn-primary" aria-label="Masuk ke Portal Guru">Masuk ke Portal Guru</button>
+<p class="text-xs text-center text-on-surface-muted mt-4">Belum punya akun? <button type="button" onclick="openRegistrationFromLogin('login-guru')" class="text-primary font-semibold hover:underline">Daftar di sini</button></p>
+</form>
+</div>
+</div>
+</div>
+
+<div id="register-account-modal" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60" role="dialog" aria-modal="true">
+<div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl">
+<!-- Header dengan Progress -->
+<div class="bg-gradient-to-r from-primary to-primary-light p-5 lg:p-6">
+<div class="flex justify-between items-start gap-4 mb-4">
+<div>
+<p class="text-xs uppercase tracking-widest text-white/80 font-bold">Pendaftaran Akun</p>
+<h3 id="register-title" class="text-xl lg:text-2xl font-black text-white">Pilih Jenjang & Sekolah</h3>
+</div>
+<button type="button" onclick="closeModal('register-account-modal')" class="p-2 rounded-lg bg-white/20 hover:bg-white/30 text-white" aria-label="Tutup form daftar akun">
+<span class="material-symbols-rounded">close</span>
+</button>
+</div>
+<!-- Progress Bar -->
+<div class="flex gap-2">
+<div class="flex-1 h-1 bg-white/30 rounded-full overflow-hidden">
+<div id="register-progress" class="h-full bg-white w-1/4 transition-all duration-300"></div>
+</div>
+<span id="register-step-label" class="text-xs text-white/80 font-semibold">Langkah 1 dari 3</span>
+</div>
+</div>
+
+<!-- Content Area - Scrollable -->
+<div class="overflow-y-auto flex-1 p-5 lg:p-6 bg-surface">
+<form id="account-registration-form" class="space-y-4" onsubmit="handleAccountRegistration(event)">
+
+<!-- Step 1: Jenjang & Sekolah -->
+<div id="register-step-1" class="space-y-4">
+<div>
+<label for="register-jenjang" class="block text-sm font-bold text-primary mb-2">Pilih Jenjang Pendidikan *</label>
+<select id="register-jenjang" class="chooser-field w-full" onchange="handleRegistrationJenjangChange(this.value)" required>
+<option value="">-- Pilih Jenjang --</option>
+<option value="SD/MI">SD / MI (Kelas 1-6)</option>
+<option value="SMP/MTs">SMP / MTs (Kelas 7-9)</option>
+<option value="SMA/MA">SMA / MA (Kelas 10-12)</option>
+</select>
+<p class="text-xs text-on-surface-muted mt-1">Pilih sesuai dengan jenjang sekolah saat ini.</p>
+</div>
+
+<div>
+<label for="register-school" class="block text-sm font-bold text-primary mb-2">Pilih Sekolah Tujuan *</label>
+<select id="register-school" class="chooser-field w-full" onchange="updateRegisterSteps()" required>
+<option value="">-- Pilih Sekolah --</option>
+</select>
+<p class="text-xs text-on-surface-muted mt-1">Pilih sekolah Muhammadiyah atau Aisyiyah di daerah Anda.</p>
+</div>
+
+<div class="p-4 rounded-lg bg-primary/10 border border-primary/30">
+<p class="text-xs font-bold text-primary mb-1 flex items-center gap-2"><span class="material-symbols-rounded text-sm">info</span>Informasi Sekolah</p>
+<p id="register-school-info" class="text-xs text-on-surface-muted">Pilih sekolah untuk melihat informasi detail di sini.</p>
+</div>
+</div>
+
+<!-- Step 2: Data Umum -->
+<div id="register-step-2" class="hidden space-y-4">
+<div>
+<label for="register-fullname" class="block text-sm font-bold text-primary mb-2">Nama Lengkap *</label>
+<input id="register-fullname" type="text" class="login-input w-full" placeholder="Masukkan nama lengkap Anda" required>
+</div>
+
+<div class="grid sm:grid-cols-2 gap-3">
+<div>
+<label for="register-whatsapp" class="block text-sm font-bold text-primary mb-2">No. WhatsApp Aktif *</label>
+<input id="register-whatsapp" type="tel" class="login-input w-full" placeholder="08xxxxxxxxxx" required>
+</div>
+<div>
+<label for="register-email" class="block text-sm font-bold text-primary mb-2">Email</label>
+<input id="register-email" type="email" class="login-input w-full" placeholder="email@example.com">
+</div>
+</div>
+
+<!-- Data Spesifik Siswa -->
+<div id="register-fields-siswa" class="hidden p-4 rounded-xl bg-surface-green border-2 border-primary/30 space-y-3">
+<p class="text-sm font-bold text-primary flex items-center gap-2"><span class="material-symbols-rounded text-base">school</span>Data Siswa</p>
+<div class="grid sm:grid-cols-2 gap-3">
+<div>
+<label for="register-siswa-nisn" class="block text-xs font-semibold text-primary mb-1">NISN *</label>
+<input id="register-siswa-nisn" type="text" class="login-input w-full text-sm" placeholder="10 digit NISN">
+</div>
+<div>
+<label for="register-siswa-kelas" class="block text-xs font-semibold text-primary mb-1">Kelas Saat Ini *</label>
+<input id="register-siswa-kelas" type="text" class="login-input w-full text-sm" placeholder="Contoh: 8A">
+</div>
+</div>
+<div>
+<label for="register-siswa-ortu" class="block text-xs font-semibold text-primary mb-1">Nama Orang Tua/Wali *</label>
+<input id="register-siswa-ortu" type="text" class="login-input w-full text-sm" placeholder="Nama orang tua atau wali">
+</div>
+</div>
+
+<!-- Data Spesifik Orang Tua -->
+<div id="register-fields-ortu" class="hidden p-4 rounded-xl bg-surface-green border-2 border-primary/30 space-y-3">
+<p class="text-sm font-bold text-primary flex items-center gap-2"><span class="material-symbols-rounded text-base">family_restroom</span>Data Anak</p>
+<p class="text-xs text-on-surface-muted">Cukup isi data inti. Detail dapat dilengkapi setelah akun aktif.</p>
+<div class="grid sm:grid-cols-2 gap-3">
+<div>
+<label for="register-ortu-anak" class="block text-xs font-semibold text-primary mb-1">Nama Anak *</label>
+<input id="register-ortu-anak" type="text" class="login-input w-full text-sm" placeholder="Nama lengkap anak">
+</div>
+<div>
+<label for="register-ortu-hubungan" class="block text-xs font-semibold text-primary mb-1">Hubungan *</label>
+<select id="register-ortu-hubungan" class="chooser-field w-full text-sm">
+<option value="">Pilih hubungan</option>
+<option>Ayah</option>
+<option>Ibu</option>
+<option>Wali</option>
+</select>
+</div>
+</div>
+</div>
+
+<!-- Data Spesifik Guru -->
+<div id="register-fields-guru" class="hidden p-4 rounded-xl bg-surface-green border-2 border-primary/30 space-y-3">
+<p class="text-sm font-bold text-primary flex items-center gap-2"><span class="material-symbols-rounded text-base">co_present</span>Data Guru</p>
+<div class="grid sm:grid-cols-2 gap-3">
+<div>
+<label for="register-guru-id" class="block text-xs font-semibold text-primary mb-1">NIP/NUPTK *</label>
+<input id="register-guru-id" type="text" class="login-input w-full text-sm" placeholder="Nomor identitas guru">
+</div>
+<div>
+<label for="register-guru-mapel" class="block text-xs font-semibold text-primary mb-1">Bidang Ajar/Unit *</label>
+<input id="register-guru-mapel" type="text" class="login-input w-full text-sm" placeholder="Contoh: Matematika">
+</div>
+</div>
+</div>
+</div>
+
+<!-- Step 4: Password & Konfirmasi -->
+<div id="register-step-3" class="hidden space-y-4">
+<div>
+<label for="register-password" class="block text-sm font-bold text-primary mb-2">Password *</label>
+<input id="register-password" type="password" class="login-input w-full" minlength="8" placeholder="Minimal 8 karakter">
+<p class="text-xs text-on-surface-muted mt-1">Gunakan kombinasi huruf, angka, dan simbol untuk keamanan lebih baik.</p>
+</div>
+
+<div>
+<label for="register-password-confirm" class="block text-sm font-bold text-primary mb-2">Konfirmasi Password *</label>
+<input id="register-password-confirm" type="password" class="login-input w-full" minlength="8" placeholder="Ulangi password Anda">
+</div>
+
+<div class="p-4 rounded-lg bg-accent/10 border border-accent/30">
+<p class="text-xs font-bold text-primary mb-2 flex items-center gap-2"><span class="material-symbols-rounded text-sm">verified_user</span>Keamanan Akun</p>
+<ul class="text-xs text-on-surface-muted space-y-1">
+<li>✓ Password terenkripsi dengan aman</li>
+<li>✓ Verifikasi melalui WhatsApp untuk tambahan</li>
+<li>✓ Anda dapat mengubah password kapan saja</li>
+</ul>
+</div>
+
+<div class="p-4 rounded-lg bg-primary/5 border border-primary/30">
+<p class="text-xs font-bold text-primary mb-1 flex items-center gap-2"><span class="material-symbols-rounded text-sm">info</span>Persetujuan</p>
+<p class="text-xs text-on-surface-muted">Dengan mendaftar, Anda menyetujui Kebijakan Privasi dan Syarat Layanan Digital Muhammadiyah dalam semangat Muhammadiyah dan Aisyiyah.</p>
+</div>
+</div>
+
+</form>
+</div>
+
+<!-- Footer Button -->
+<div class="border-t bg-white p-4 lg:p-5 flex gap-3 justify-between">
+<button type="button" id="register-btn-back" onclick="goToRegisterStep(-1)" class="px-5 py-2.5 border-2 border-primary text-primary font-semibold rounded-lg hover:bg-primary/5 transition-all hidden">
+<span class="material-symbols-rounded text-base align-middle mr-1">arrow_back</span>Kembali
+</button>
+<button type="button" onclick="closeModal('register-account-modal')" class="px-5 py-2.5 border-2 border-outline text-on-surface font-semibold rounded-lg hover:bg-gray-50 transition-all">Batal</button>
+<button type="button" id="register-btn-next" onclick="goToRegisterStep(1)" class="px-6 py-2.5 btn-primary text-white font-semibold rounded-lg flex items-center gap-2">
+<span>Lanjut</span>
+<span class="material-symbols-rounded text-base">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+
+<div id="ppdb-modal" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60" role="dialog" aria-modal="true" onclick="if(event.target === this) document.getElementById('ppdb-modal').classList.add('hidden'); document.body.style.overflow='auto';">
+<div class="bg-white rounded-2xl w-full max-w-3xl shadow-2xl max-h-[90vh] overflow-hidden flex flex-col">
+<!-- Header -->
+<div class="bg-gradient-to-r from-[#00503a] to-[#0b6b52] p-5 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+<span class="material-symbols-rounded text-white text-2xl">mosque</span>
+</div>
+<div>
+<h3 class="text-white font-bold text-lg">Pendaftaran Sekolah</h3>
+<p class="text-white/80 text-xs">Nuansa Muhammadiyah dan Aisyiyah</p>
+</div>
+</div>
+<button onclick="document.getElementById('ppdb-modal').classList.add('hidden'); document.body.style.overflow='auto';" class="p-2 bg-white/20 rounded-lg hover:bg-white/30">
+<span class="material-symbols-rounded text-white">close</span>
+</button>
+</div>
+
+<!-- Form Content -->
+<div class="overflow-y-auto p-5 space-y-4 flex-1 bg-[#f7fbf9]">
+<form id="school-registration" class="space-y-4" onsubmit="handleSchoolRegistration(event)">
+
+<div class="rounded-xl p-4 bg-white border border-primary/20">
+<h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="material-symbols-rounded text-sm">badge</span>Identitas Sekolah</h4>
+<div class="grid md:grid-cols-3 gap-3">
+<div><label class="text-xs font-medium text-primary">Nama Sekolah *</label><input type="text" id="school-name" class="w-full px-3 py-2 border border-primary/30 rounded-lg text-sm bg-white" required></div>
+<div><label class="text-xs font-medium text-primary">NPSN *</label><input type="text" id="school-npsn" class="w-full px-3 py-2 border border-primary/30 rounded-lg text-sm bg-white" maxlength="8" required placeholder="8 digit"></div>
+<div><label class="text-xs font-medium text-primary">Jenjang *</label><select id="school-jenjang" class="w-full px-3 py-2 border border-primary/30 rounded-lg text-sm bg-white" required><option value="">Pilih</option><option>SD</option><option>MI</option><option>SMP</option><option>MTs</option><option>SMA</option><option>MA</option></select></div>
+</div>
+<div class="grid md:grid-cols-3 gap-3 mt-2">
+<div><label class="text-xs font-medium text-primary">Status *</label><select id="school-status" class="w-full px-3 py-2 border border-primary/30 rounded-lg text-sm bg-white" required><option value="">Pilih</option><option>Negeri</option><option>Swasta</option></select></div>
+<div><label class="text-xs font-medium text-primary">Akreditasi</label><select id="school-akreditasi" class="w-full px-3 py-2 border border-primary/30 rounded-lg text-sm bg-white"><option value="">Pilih</option><option>A</option><option>B</option><option>C</option></select></div>
+<div><label class="text-xs font-medium text-primary">Kurikulum</label><select id="school-kurikulum" class="w-full px-3 py-2 border border-primary/30 rounded-lg text-sm bg-white"><option value="">Pilih</option><option>Merdeka</option><option>K13</option></select></div>
+</div>
+</div>
+
+<div class="rounded-xl p-4 bg-white border border-primary/20">
+<h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="material-symbols-rounded text-sm">location_on</span>Lokasi dan Alamat</h4>
+<div class="grid md:grid-cols-2 gap-3">
+<div><label class="text-xs font-medium text-primary">Alamat Lengkap *</label><input type="text" id="school-alamat" class="w-full px-3 py-2 border border-primary/30 rounded-lg text-sm bg-white" required></div>
+<div><label class="text-xs font-medium text-primary">Kota/Kabupaten *</label><input type="text" id="school-kota" class="w-full px-3 py-2 border border-primary/30 rounded-lg text-sm bg-white" required></div>
+</div>
+<div class="grid md:grid-cols-3 gap-3 mt-2">
+<div><label class="text-xs font-medium text-primary">Provinsi *</label><input type="text" id="school-provinsi" class="w-full px-3 py-2 border border-primary/30 rounded-lg text-sm bg-white" required></div>
+<div><label class="text-xs font-medium text-primary">Kecamatan</label><input type="text" id="school-kecamatan" class="w-full px-3 py-2 border border-primary/30 rounded-lg text-sm bg-white"></div>
+<div><label class="text-xs font-medium text-primary">Kode Pos</label><input type="text" id="school-kodepos" class="w-full px-3 py-2 border border-primary/30 rounded-lg text-sm bg-white"></div>
+</div>
+</div>
+
+<div class="rounded-xl p-4 bg-white border border-primary/20">
+<h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="material-symbols-rounded text-sm">school</span>Data Kepala Sekolah</h4>
+<div class="grid md:grid-cols-2 gap-3">
+<div><label class="text-xs font-medium text-primary">Nama *</label><input type="text" id="school-kepala" class="w-full px-3 py-2 border border-primary/30 rounded-lg text-sm bg-white" required></div>
+<div><label class="text-xs font-medium text-primary">NIP</label><input type="text" id="school-nip-kepala" class="w-full px-3 py-2 border border-primary/30 rounded-lg text-sm bg-white"></div>
+</div>
+</div>
+
+<div class="rounded-xl p-4 bg-white border border-primary/20">
+<h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="material-symbols-rounded text-sm">groups</span>Data Operasional</h4>
+<div class="grid md:grid-cols-3 gap-3">
+<div><label class="text-xs font-medium text-primary">Jumlah Guru</label><input type="number" id="school-jumlah-guru" class="w-full px-3 py-2 border border-primary/30 rounded-lg text-sm bg-white" placeholder="0"></div>
+<div><label class="text-xs font-medium text-primary">Jumlah Siswa</label><input type="number" id="school-jumlah-siswa" class="w-full px-3 py-2 border border-primary/30 rounded-lg text-sm bg-white" placeholder="0"></div>
+<div><label class="text-xs font-medium text-primary">Tahun Ajaran</label><input type="text" id="school-tahun-ajaran" class="w-full px-3 py-2 border border-primary/30 rounded-lg text-sm bg-white" placeholder="2026/2027"></div>
+</div>
+</div>
+
+<div class="rounded-xl p-4 bg-white border border-primary/20">
+<h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="material-symbols-rounded text-sm">contact_phone</span>Kontak Sekolah</h4>
+<div class="grid md:grid-cols-2 gap-3">
+<div><label class="text-xs font-medium text-primary">WhatsApp *</label><input type="tel" id="school-whatsapp" class="w-full px-3 py-2 border border-primary/30 rounded-lg text-sm bg-white" required></div>
+<div><label class="text-xs font-medium text-primary">Email *</label><input type="email" id="school-email" class="w-full px-3 py-2 border border-primary/30 rounded-lg text-sm bg-white" required></div>
+</div>
+<div class="grid md:grid-cols-2 gap-3 mt-2">
+<div><label class="text-xs font-medium text-primary">Telepon</label><input type="tel" id="school-phone" class="w-full px-3 py-2 border border-primary/30 rounded-lg text-sm bg-white"></div>
+<div><label class="text-xs font-medium text-primary">Website</label><input type="text" id="school-website" class="w-full px-3 py-2 border border-primary/30 rounded-lg text-sm bg-white"></div>
+</div>
+</div>
+
+<div class="rounded-xl p-4 bg-[#fdf7f9] border border-tertiary/30">
+<h4 class="font-bold text-tertiary mb-3 flex items-center gap-2"><span class="material-symbols-rounded text-sm">admin_panel_settings</span>Akun Admin Sekolah</h4>
+<div class="grid md:grid-cols-2 gap-3">
+<div><label class="text-xs font-medium text-tertiary">Nama Admin *</label><input type="text" id="school-admin" class="w-full px-3 py-2 border border-tertiary/40 rounded-lg text-sm bg-white" required></div>
+<div><label class="text-xs font-medium text-tertiary">HP Admin *</label><input type="tel" id="school-admin-hp" class="w-full px-3 py-2 border border-tertiary/40 rounded-lg text-sm bg-white" required></div>
+</div>
+<div class="grid md:grid-cols-2 gap-3 mt-2">
+<div><label class="text-xs font-medium text-tertiary">Password *</label><input type="password" id="school-password" class="w-full px-3 py-2 border border-tertiary/40 rounded-lg text-sm bg-white" minlength="8" required></div>
+<div><label class="text-xs font-medium text-tertiary">Konfirmasi *</label><input type="password" id="school-password-confirm" class="w-full px-3 py-2 border border-tertiary/40 rounded-lg text-sm bg-white" required></div>
+</div>
+</div>
+
+<div class="rounded-xl p-4 bg-white border border-primary/20">
+<h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="material-symbols-rounded text-sm">upload_file</span>Dokumen Pendukung</h4>
+<div class="grid md:grid-cols-2 gap-3">
+<div><label class="text-xs font-medium text-primary">Logo Sekolah</label><input type="file" id="school-logo" class="w-full px-3 py-2 border border-primary/30 rounded-lg text-sm bg-white" accept="image/*"></div>
+<div><label class="text-xs font-medium text-primary">Izin Operasional</label><input type="file" id="school-izin" class="w-full px-3 py-2 border border-primary/30 rounded-lg text-sm bg-white" accept="pdf,image/*"></div>
+</div>
+</div>
+
+<div class="p-3 rounded-lg border border-primary/20 bg-white">
+<p class="text-xs text-primary">Assalamu'alaikum. Data pendaftaran sekolah akan diverifikasi dalam 1-2 hari kerja sebelum portal diaktifkan.</p>
+</div>
+
+</form>
+</div>
+
+<!-- Footer Button -->
+<div class="p-4 border-t bg-white flex gap-3">
+<button type="button" onclick="document.getElementById('ppdb-modal').classList.add('hidden'); document.body.style.overflow='auto';" class="px-5 py-3 border border-outline rounded-xl font-semibold text-on-surface">Tutup</button>
+<button type="submit" form="school-registration" class="flex-1 px-6 py-3 text-white rounded-xl font-semibold transition-all shadow-lg bg-primary hover:brightness-110">
+Daftar Sekarang
+</button>
+</div>
+</div></div>
+</div>
+
+<!-- Accessibility Settings Modal -->
+<div id="a11y-settings-modal" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60" role="dialog" aria-modal="true">
+<div class="bg-white rounded-2xl max-w-md w-full p-6 max-h-[90vh] overflow-y-auto">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="text-xl font-bold text-primary">Pengaturan Aksesibilitas</h3>
+<p class="text-xs text-on-surface-muted mt-1">Sesuaikan pengalaman pengguna Anda</p>
+</div>
+<button onclick="closeModal('a11y-settings-modal')" class="p-2 hover:bg-gray-100 rounded-lg">
+<span class="material-symbols-rounded">close</span>
+</button>
+</div>
+
+<div class="space-y-4">
+<!-- Contrast Mode -->
+<div class="p-4 rounded-xl bg-surface border border-outline">
+<label class="flex items-center gap-3 cursor-pointer">
+<input type="checkbox" id="a11y-contrast-toggle" onclick="toggleHighContrast()" class="w-5 h-5 rounded">
+<div>
+<p class="font-semibold text-sm">Mode Kontras Tinggi</p>
+<p class="text-xs text-on-surface-muted">Warna hitam & putih untuk visibility</p>
+</div>
+</label>
+</div>
+
+<!-- Dark Mode -->
+<div class="p-4 rounded-xl bg-surface border border-outline">
+<label class="flex items-center gap-3 cursor-pointer">
+<input type="checkbox" id="a11y-dark-toggle" onclick="toggleDarkMode()" class="w-5 h-5 rounded">
+<div>
+<p class="font-semibold text-sm">Mode Gelap</p>
+<p class="text-xs text-on-surface-muted">Kurangi kelelahan mata</p>
+</div>
+</label>
+</div>
+
+<!-- Motion Reduction -->
+<div class="p-4 rounded-xl bg-surface border border-outline">
+<label class="flex items-center gap-3 cursor-pointer">
+<input type="checkbox" id="a11y-motion-toggle" onclick="toggleMotionReduction()" class="w-5 h-5 rounded">
+<div>
+<p class="font-semibold text-sm">Kurangi Animasi</p>
+<p class="text-xs text-on-surface-muted">Untuk motion sensitivity</p>
+</div>
+</label>
+</div>
+
+<!-- Enhanced Focus -->
+<div class="p-4 rounded-xl bg-surface border border-outline">
+<label class="flex items-center gap-3 cursor-pointer">
+<input type="checkbox" id="a11y-focus-toggle" onclick="toggleEnhancedFocus()" class="w-5 h-5 rounded">
+<div>
+<p class="font-semibold text-sm">Perbesar Indikator Fokus</p>
+<p class="text-xs text-on-surface-muted">Outline fokus lebih jelas</p>
+</div>
+</label>
+</div>
+
+<!-- Dyslexia Font -->
+<div class="p-4 rounded-xl bg-surface border border-outline">
+<label class="flex items-center gap-3 cursor-pointer">
+<input type="checkbox" id="a11y-dyslexia-toggle" onclick="toggleReadableFont()" class="w-5 h-5 rounded">
+<div>
+<p class="font-semibold text-sm">Font Ramah Dyslexia</p>
+<p class="text-xs text-on-surface-muted">Lebih mudah dibaca</p>
+</div>
+</label>
+</div>
+
+<!-- Color Blind Mode -->
+<div class="p-4 rounded-xl bg-surface border border-outline">
+<label class="flex items-center gap-3 cursor-pointer">
+<input type="checkbox" id="a11y-colorblind-toggle" onclick="toggleMonochromatic()" class="w-5 h-5 rounded">
+<div>
+<p class="font-semibold text-sm">Mode Color Blind</p>
+<p class="text-xs text-on-surface-muted">Grayscale untuk isochromacy</p>
+</div>
+</label>
+</div>
+
+
+
+<!-- Font Size Control -->
+<div class="p-4 rounded-xl bg-surface border border-outline">
+<p class="font-semibold text-sm mb-3">Ukuran Font</p>
+<div class="flex items-center gap-2">
+<button onclick="adjustFontSize(-30)" class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-white font-bold">−</button>
+<div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
+<div id="font-size-indicator" class="h-full bg-primary" style="width: 50%;"></div>
+</div>
+<button onclick="adjustFontSize(30)" class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-white font-bold">+</button>
+<span id="font-size-display" class="text-sm font-semibold text-primary ml-2">100%</span>
+</div>
+</div>
+</div>
+
+<button onclick="closeModal('a11y-settings-modal')" class="w-full mt-6 px-4 py-3 bg-primary text-white font-semibold rounded-xl hover:bg-primary-dark transition-all">
+Tutup
+</button>
+</div>
+</div>
+
+<script>
+let fontSize = 100;
+let isHighContrast = false;
+let isMotionReduced = false;
+let isEnhancedFocus = false;
+let isVoiceNavActive = false;
+let currentVoiceNavElement = null;
+const body = document.body;
+const navbar = document.getElementById('navbar');
+const mobileMenu = document.getElementById('mobile-menu');
+const mobileMenuButton = document.getElementById('mobile-menu-button');
+const a11yStatus = document.getElementById('a11y-status');
+
+function skipToContent(event) {
+  event.preventDefault();
+  const mainContent = document.getElementById('main-content');
+  if (mainContent) {
+    mainContent.setAttribute('tabindex', '-1');
+    mainContent.focus();
+    announceStatus('Berhasil menuju konten utama');
+  }
+}
+
+function toggleVoiceNavigation() {
+  isVoiceNavActive = !isVoiceNavActive;
+  const voiceBtn = document.getElementById('voice-toggle-btn');
+  voiceBtn.setAttribute('aria-pressed', String(isVoiceNavActive));
+  
+  if (isVoiceNavActive) {
+    voiceBtn.classList.add('ring-4', 'ring-accent');
+    announceStatus('Navigasi suara aktif. Tekan tombol panah untuk navigasi, Space untuk aktivasi');
+    startVoiceNavigation();
+  } else {
+    voiceBtn.classList.remove('ring-4', 'ring-accent');
+    announceStatus('Navigasi suara nonaktif');
+    stopVoiceNavigation();
+  }
+}
+
+function startVoiceNavigation() {
+  document.body.classList.add('voice-navigation');
+  const focusableElements = document.querySelectorAll('a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])');
+  focusableElements.forEach(el => {
+    el.setAttribute('data-voice-nav', 'true');
+    el.addEventListener('focus', handleVoiceNavFocus);
+    el.addEventListener('click', handleVoiceNavClick);
+  });
+}
+
+function stopVoiceNavigation() {
+  document.body.classList.remove('voice-navigation');
+  const focusableElements = document.querySelectorAll('[data-voice-nav]');
+  focusableElements.forEach(el => {
+    el.removeAttribute('data-voice-nav');
+    el.removeEventListener('focus', handleVoiceNavFocus);
+    el.removeEventListener('click', handleVoiceNavClick);
+  });
+  if (currentVoiceNavElement) {
+    currentVoiceNavElement.classList.remove('voice-nav-highlight');
+    currentVoiceNavElement = null;
+  }
+  stopSpeaking();
+}
+
+function handleVoiceNavFocus(event) {
+  if (!isVoiceNavActive) return;
+  const element = event.target;
+  if (currentVoiceNavElement && currentVoiceNavElement !== element) {
+    currentVoiceNavElement.classList.remove('voice-nav-highlight');
+  }
+  currentVoiceNavElement = element;
+  element.classList.add('voice-nav-highlight');
+  
+  const textToSpeak = getElementDescription(element);
+  speak(textToSpeak);
+}
+
+function handleVoiceNavClick(event) {
+  if (!isVoiceNavActive) return;
+  stopSpeaking();
+}
+
+function getElementDescription(element) {
+  const tagName = element.tagName.toLowerCase();
+  let description = '';
+  
+  if (element.getAttribute('aria-label')) {
+    description = element.getAttribute('aria-label');
+  } else if (element.textContent) {
+    description = element.textContent.trim().substring(0, 100);
+  } else if (element.getAttribute('placeholder')) {
+    description = 'Input: ' + element.getAttribute('placeholder');
+  } else if (element.id) {
+    description = element.id;
+  } else {
+    description = tagName;
+  }
+  
+  if (element.getAttribute('aria-expanded') === 'true') {
+    description += ' (terbuka)';
+  } else if (element.getAttribute('aria-expanded') === 'false') {
+    description += ' (tertutup)';
+  }
+  
+  return description;
+}
+
+
+
+function toggleMotionPreference() {
+  isMotionReduced = !isMotionReduced;
+  body.classList.toggle('motion-reduced', isMotionReduced);
+  const motionBtn = document.getElementById('motion-toggle-btn');
+  if (motionBtn) {
+    motionBtn.setAttribute('aria-pressed', String(isMotionReduced));
+  }
+  announceStatus(isMotionReduced ? 'Animasi dinonaktifkan' : 'Animasi diaktifkan');
+}
+
+function toggleFocusIndicator() {
+  isEnhancedFocus = !isEnhancedFocus;
+  body.classList.toggle('enhanced-focus', isEnhancedFocus);
+  body.classList.toggle('high-contrast-focus', isHighContrast && isEnhancedFocus);
+  const focusBtn = document.getElementById('focus-toggle-btn');
+  if (focusBtn) {
+    focusBtn.setAttribute('aria-pressed', String(isEnhancedFocus));
+  }
+  announceStatus(isEnhancedFocus ? 'Indikator fokus diperbesar' : 'Indikator fokus normal');
+}
+
+const SCHOOL_OPTIONS = {
+  'SD/MI': [
+    'SD Muhammadiyah 1 Yogyakarta',
+    'MI Muhammadiyah Surakarta',
+    'SD Muhammadiyah Plus Jakarta',
+    'SD Muhammadiyah 2 Depok',
+    'SD Muhammadiyah 3 Bandung',
+    'MI Muhammadiyah Semarang',
+    'SD Muhammadiyah Unggulan Bekasi',
+    'MI Muhammadiyah Cirebon',
+  ],
+  'SMP/MTs': [
+    'SMP Muhammadiyah 2 Yogyakarta',
+    'MTs Muhammadiyah Bandung',
+    'SMP Muhammadiyah Unggulan Makassar',
+    'SMP Muhammadiyah 1 Solo',
+    'MTs Muhammadiyah Semarang',
+    'SMP Muhammadiyah Malang',
+    'MTs Muhammadiyah Depok',
+    'SMP Muhammadiyah Pekanbaru',
+  ],
+  'SMA/MA': [
+    'SMA Muhammadiyah 1 Yogyakarta',
+    'MA Muhammadiyah Malang',
+    'SMA Muhammadiyah Boarding School',
+    'SMA Muhammadiyah 2 Surakarta',
+    'MA Muhammadiyah Bandung',
+    'SMA Muhammadiyah Semarang',
+    'MA Muhammadiyah Makassar',
+    'SMA Muhammadiyah Plus Jakarta',
+  ],
+};
+
+const SCHOOL_DETAILS = {
+  'SD Muhammadiyah 1 Yogyakarta': {
+    lokasi: 'Yogyakarta',
+    status: 'Swasta',
+    akreditasi: 'A',
+    program: 'Tahfidz, Literasi Digital, Inklusi',
+    kontak: '(0274) 551234',
+  },
+  'MI Muhammadiyah Surakarta': {
+    lokasi: 'Surakarta',
+    status: 'Swasta',
+    akreditasi: 'A',
+    program: 'Tahfidz, Sains Dasar, Karakter Islami',
+    kontak: '(0271) 712345',
+  },
+  'SD Muhammadiyah Plus Jakarta': {
+    lokasi: 'Jakarta Selatan',
+    status: 'Swasta',
+    akreditasi: 'A',
+    program: 'STEAM, Bilingual, Kelas Inklusif',
+    kontak: '(021) 7654321',
+  },
+  'SMP Muhammadiyah 2 Yogyakarta': {
+    lokasi: 'Yogyakarta',
+    status: 'Swasta',
+    akreditasi: 'A',
+    program: 'Lab Sains, Coding Club, Tahfidz',
+    kontak: '(0274) 552233',
+  },
+  'MTs Muhammadiyah Bandung': {
+    lokasi: 'Bandung',
+    status: 'Swasta',
+    akreditasi: 'A',
+    program: 'Bahasa Arab, Robotik, Karakter Qurani',
+    kontak: '(022) 778899',
+  },
+  'SMP Muhammadiyah Unggulan Makassar': {
+    lokasi: 'Makassar',
+    status: 'Swasta',
+    akreditasi: 'A',
+    program: 'Riset Siswa, Tahfidz, Leadership Camp',
+    kontak: '(0411) 443322',
+  },
+  'SMA Muhammadiyah 1 Yogyakarta': {
+    lokasi: 'Yogyakarta',
+    status: 'Swasta',
+    akreditasi: 'A',
+    program: 'Persiapan PTN, OSN, Kelas Riset',
+    kontak: '(0274) 556677',
+  },
+  'MA Muhammadiyah Malang': {
+    lokasi: 'Malang',
+    status: 'Swasta',
+    akreditasi: 'A',
+    program: 'Tahfidz Intensif, Sains Terapan, Bahasa',
+    kontak: '(0341) 667788',
+  },
+  'SMA Muhammadiyah Boarding School': {
+    lokasi: 'Sleman',
+    status: 'Swasta Boarding',
+    akreditasi: 'A',
+    program: 'Asrama, PTN Focus, Leadership Islami',
+    kontak: '(0274) 778899',
+  },
+};
+
+const ROLE_CONFIG = {
+  siswa: { modalId: 'login-siswa', path: 'siswa.html', label: 'Siswa' },
+  guru: { modalId: 'login-guru', path: 'guru.html', label: 'Guru / Tendik' },
+  ortu: { modalId: 'login-ortu', path: 'orangtua.html', label: 'Orang Tua' },
+};
+
+const DASHBOARD_ROUTE_BY_ROLE_JENJANG = {
+  siswa: {
+    'SD/MI': 'siswa.html',
+    'SMP/MTs': 'siswa.html',
+    'SMA/MA': 'siswa.html',
+  },
+  guru: {
+    'SD/MI': 'guru.html',
+    'SMP/MTs': 'guru.html',
+    'SMA/MA': 'guru.html',
+  },
+  ortu: {
+    'SD/MI': 'orangtua.html',
+    'SMP/MTs': 'orangtua.html',
+    'SMA/MA': 'orangtua.html',
+  },
+};
+
+function directLogin(role, jenjang) {
+  selectedJenjang = jenjang;
+  pendingRole = role;
+  const roleConfig = ROLE_CONFIG[role];
+  setDefaultSchoolForJenjang(jenjang);
+  setLoginContext();
+  document.getElementById(roleConfig.modalId).classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  announceStatus('Membuka login ' + roleConfig.label + ' untuk ' + jenjang);
+}
+
+let selectedJenjang = '';
+let selectedSchool = '';
+let pendingRole = '';
+let registerJenjang = '';
+let registerRole = '';
+
+function announceStatus(message) {
+  if (!a11yStatus) return;
+  a11yStatus.textContent = '';
+  setTimeout(() => {
+    a11yStatus.textContent = message;
+  }, 50);
+}
+
+function updateSekolahOptions() {
+  const jenjang = document.getElementById('ppdb-jenjang').value;
+  const sekolahSelect = document.getElementById('ppdb-sekolah');
+  
+  if (!jenjang || !SCHOOL_OPTIONS[jenjang]) {
+    sekolahSelect.innerHTML = '<option value="">Pilih jenjang terlebih dahulu</option>';
+    sekolahSelect.disabled = true;
+    return;
+  }
+  
+  sekolahSelect.disabled = false;
+  sekolahSelect.innerHTML = '<option value="">Pilih Sekolah</option>';
+  SCHOOL_OPTIONS[jenjang].forEach((sekolah) => {
+    const option = document.createElement('option');
+    option.value = sekolah;
+    option.textContent = sekolah;
+    sekolahSelect.appendChild(option);
+  });
+  announceStatus('Pilih sekolah ' + jenjang);
+}
+
+function updateModalSekolahOptions() {
+  const jenjang = document.getElementById('modal-ppdb-jenjang').value;
+  const sekolahSelect = document.getElementById('modal-ppdb-sekolah');
+  
+  if (!jenjang || !SCHOOL_OPTIONS[jenjang]) {
+    sekolahSelect.innerHTML = '<option value="">Pilih jenjang terlebih dahulu</option>';
+    sekolahSelect.disabled = true;
+    return;
+  }
+  
+  sekolahSelect.disabled = false;
+  sekolahSelect.innerHTML = '<option value="">Pilih Sekolah</option>';
+  SCHOOL_OPTIONS[jenjang].forEach((sekolah) => {
+    const option = document.createElement('option');
+    option.value = sekolah;
+    option.textContent = sekolah;
+    sekolahSelect.appendChild(option);
+  });
+  announceStatus('Pilih sekolah ' + jenjang);
+}
+
+function handleSchoolRegistration(event) {
+  event.preventDefault();
+  
+  const password = document.getElementById('school-password').value;
+  const passwordConfirm = document.getElementById('school-password-confirm').value;
+  
+  if (password !== passwordConfirm) {
+    alert('❌ Kata sandi dan konfirmasi tidak cocok!');
+    document.getElementById('school-password-confirm').focus();
+    return false;
+  }
+  
+  if (password.length < 8) {
+    alert('❌ Kata sandi minimal 8 karakter!');
+    document.getElementById('school-password').focus();
+    return false;
+  }
+  
+  const namaSekolah = document.getElementById('school-name').value;
+  const npsn = document.getElementById('school-npsn').value;
+  const jenjang = document.getElementById('school-jenjang').value;
+  const status = document.getElementById('school-status').value;
+  const akreditasi = document.getElementById('school-akreditasi').value;
+  const kurikulum = document.getElementById('school-kurikulum').value;
+  const alamat = document.getElementById('school-alamat').value;
+  const kota = document.getElementById('school-kota').value;
+  const prov = document.getElementById('school-provinsi').value;
+  const kecamatan = document.getElementById('school-kecamatan').value;
+  const kelurahan = document.getElementById('school-kelurahan').value;
+  const kodepos = document.getElementById('school-kodepos').value;
+  const koordinat = document.getElementById('school-koordinat').value;
+  const kepala = document.getElementById('school-kepala').value;
+  const nipKepala = document.getElementById('school-nip-kepala').value;
+  const jumlahGuru = document.getElementById('school-jumlah-guru').value;
+  const jumlahSiswa = document.getElementById('school-jumlah-siswa').value;
+  const tahunAjaran = document.getElementById('school-tahun-ajaran').value;
+  const phone = document.getElementById('school-phone').value;
+  const whatsapp = document.getElementById('school-whatsapp').value;
+  const email = document.getElementById('school-email').value;
+  const website = document.getElementById('school-website').value;
+  const admin = document.getElementById('school-admin').value;
+  const adminHp = document.getElementById('school-admin-hp').value;
+  
+  const successMessage = `
+🏫 PENDAFTARAN SEKOLAH BERHASIL!
+
+📋 IDENTITAS:
+• Nama: ${namaSekolah}
+• NPSN: ${npsn}
+• Jenjang: ${jenjang} | Status: ${status}
+• Akreditasi: ${akreditasi || '-'} | Kurikulum: ${kurikulum || '-'}
+
+📍 LOKASI:
+• ${alamat}
+• ${kecamatan ? kecamatan + ', ' : ''}${kelurahan ? kelurahan + ', ' : ''}${kota}, ${prov}
+• Kode Pos: ${kodepos || '-'}
+• Koordinat: ${koordinat || '-'}
+
+👨‍🏫 KEPALA SEKOLAH:
+• ${kepala}${nipKepala ? ' (NIP: ' + nipKepala + ')' : ''}
+
+📊 OPERASIONAL:
+• Guru: ${jumlahGuru || '-'} | Siswa: ${jumlahSiswa || '-'}
+• Tahun Ajaran: ${tahunAjaran || '-'}
+
+📞 KONTAK:
+• Telp: ${phone || '-'} | WA: ${whatsapp}
+• Email: ${email}
+• Web: ${website || '-'}
+
+👤 ADMIN:
+• ${admin} (${adminHp})
+
+━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ Data sekolah telah disimpan.
+✅ Akan diverifikasi dalam 1-2 hari kerja.
+✅ Setelah aktif, sekolah muncul di menu Jenjang.
+  `;
+  
+  announceStatus('Pendaftaran sekolah berhasil! Akan diverifikasi dalam 1-2 hari kerja.');
+  alert(successMessage);
+  document.getElementById('ppdb-modal').classList.add('hidden');
+  document.body.style.overflow = 'auto';
+  event.target.reset();
+  return false;
+}
+
+function handleRegistration(event) {
+  event.preventDefault();
+  const nama = document.getElementById('ppdb-nama').value;
+  const jenjang = document.getElementById('ppdb-jenjang').value;
+  const sekolah = document.getElementById('ppdb-sekolah').value;
+  const ortu = document.getElementById('ppdb-ortu').value;
+  
+  if (!sekolah) {
+    announceStatus('Silakan pilih sekolah terlebih dahulu');
+    document.getElementById('ppdb-sekolah').focus();
+    return false;
+  }
+  
+  announceStatus('Pendaftaran berhasil! Silakan login untuk mengakses portal akademik ' + sekolah);
+  alert('Pendaftaran berhasil!\n\nNama: ' + nama + '\nJenjang: ' + jenjang + '\nSekolah: ' + sekolah + '\nOrang Tua: ' + ortu + '\n\nSilakan login di menu Jenjang untuk mengakses portal akademik.');
+  event.target.reset();
+  document.getElementById('ppdb-sekolah').disabled = true;
+  document.getElementById('ppdb-sekolah').innerHTML = '<option value="">Pilih jenjang terlebih dahulu</option>';
+  return false;
+}
+
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 50) {
+    navbar.classList.add('glass', 'shadow-lg');
+  } else {
+    navbar.classList.remove('glass', 'shadow-lg');
+  }
+});
+
+function toggleMobileMenu() {
+  const isHidden = mobileMenu.classList.contains('hidden');
+  mobileMenu.classList.toggle('hidden');
+  mobileMenuButton.setAttribute('aria-expanded', String(isHidden));
+  announceStatus(isHidden ? 'Menu mobile dibuka' : 'Menu mobile ditutup');
+}
+
+function closeMobileMenu() {
+  mobileMenu.classList.add('hidden');
+  mobileMenuButton.setAttribute('aria-expanded', 'false');
+}
+
+function focusPortal(role) {
+  if (!ROLE_CONFIG[role]) return;
+  pendingRole = role;
+  selectedJenjang = selectedJenjang || '';
+  selectedSchool = selectedSchool || '';
+  document.querySelectorAll('.role-option').forEach((item) => {
+    item.classList.toggle('active', item.dataset.role === role);
+  });
+  renderSchoolOptions();
+  updateSelectionPreview();
+  updateContinueButton();
+  const continueBtn = document.getElementById('continue-login-btn');
+  continueBtn.textContent = `Lanjut ke Login ${ROLE_CONFIG[role].label}`;
+  openModal('jenjang-modal');
+  announceStatus('Pilih jenjang dan sekolah sebelum login portal');
+}
+
+function startJenjangAccess(jenjang) {
+  selectedJenjang = jenjang;
+  pendingRole = '';
+  setDefaultSchoolForJenjang(jenjang);
+  renderQuickSchoolOptions();
+  renderQuickSchoolDetail();
+  updateQuickRoleButtons();
+  const roleJenjangLabel = document.getElementById('role-jenjang-label');
+  if (roleJenjangLabel) {
+    roleJenjangLabel.textContent = 'Jenjang dipilih: ' + jenjang;
+  }
+  openModal('jenjang-role-modal');
+  announceStatus('Jenjang ' + jenjang + ' dipilih. Silakan pilih sekolah tujuan terlebih dahulu.');
+}
+
+function setDefaultSchoolForJenjang(jenjang) {
+  selectedSchool = '';
+}
+
+function renderQuickSchoolOptions() {
+  const quickSelector = document.getElementById('role-school-selector');
+  if (!quickSelector) return;
+  quickSelector.innerHTML = '<option value="">Pilih sekolah sesuai jenjang</option>';
+  if (!selectedJenjang || !SCHOOL_OPTIONS[selectedJenjang]) {
+    updateQuickRoleButtons();
+    return;
+  }
+
+  SCHOOL_OPTIONS[selectedJenjang].forEach((school) => {
+    const option = document.createElement('option');
+    option.value = school;
+    option.textContent = school;
+    quickSelector.appendChild(option);
+  });
+
+  if (selectedSchool && SCHOOL_OPTIONS[selectedJenjang].includes(selectedSchool)) {
+    quickSelector.value = selectedSchool;
+  } else {
+    quickSelector.selectedIndex = 0;
+    selectedSchool = '';
+  }
+  renderQuickSchoolDetail();
+  updateQuickRoleButtons();
+}
+
+function handleQuickSchoolChange(school) {
+  selectedSchool = school;
+  renderQuickSchoolDetail();
+  updateQuickRoleButtons();
+  if (school) {
+    announceStatus('Sekolah tujuan ' + school + ' dipilih');
+  } else {
+    announceStatus('Silakan pilih sekolah tujuan terlebih dahulu');
+  }
+}
+
+function updateQuickRoleButtons() {
+  const roleButtons = document.querySelectorAll('.quick-role-btn');
+  const canChooseRole = Boolean(selectedJenjang && selectedSchool);
+  roleButtons.forEach((button) => {
+    button.disabled = !canChooseRole;
+    button.setAttribute('aria-disabled', String(!canChooseRole));
+  });
+
+  const guide = document.getElementById('role-step-guide');
+  if (!guide) return;
+  if (canChooseRole) {
+    guide.textContent = 'Sekolah dipilih. Lanjutkan dengan memilih login sebagai siswa, orang tua, atau guru.';
+  } else {
+    guide.textContent = 'Langkah berikutnya: pilih sekolah dulu, lalu pilih login sebagai siswa, orang tua, atau guru.';
+  }
+}
+
+function renderQuickSchoolDetail() {
+  const detailBox = document.getElementById('role-school-detail');
+  if (!detailBox) return;
+
+  if (!selectedSchool) {
+    detailBox.className = 'p-3 rounded-xl bg-mui-light border border-primary/20 text-sm text-on-surface-muted';
+    detailBox.textContent = 'Pilih sekolah tujuan untuk melihat detail profil sekolah.';
+    return;
+  }
+
+  const detail = SCHOOL_DETAILS[selectedSchool];
+  if (!detail) {
+    detailBox.className = 'p-3 rounded-xl bg-mui-light border border-primary/20 text-sm text-on-surface-muted';
+    detailBox.textContent = selectedSchool;
+    return;
+  }
+
+  detailBox.className = 'p-3 rounded-xl bg-white border border-primary/20 text-sm';
+  detailBox.innerHTML = `
+    <p class="font-semibold text-primary">${selectedSchool}</p>
+    <div class="grid grid-cols-2 gap-1 mt-2 text-xs text-on-surface-muted">
+      <p><span class="font-medium text-on-surface">Lokasi:</span> ${detail.lokasi}</p>
+      <p><span class="font-medium text-on-surface">Status:</span> ${detail.status}</p>
+      <p><span class="font-medium text-on-surface">Akreditasi:</span> ${detail.akreditasi}</p>
+      <p><span class="font-medium text-on-surface">Kontak:</span> ${detail.kontak}</p>
+    </div>
+    <p class="text-xs text-on-surface-muted mt-2"><span class="font-medium text-on-surface">Program:</span> ${detail.program}</p>
+  `;
+}
+
+function chooseRoleFromJenjang(role) {
+  if (!ROLE_CONFIG[role]) return;
+  if (!selectedJenjang) {
+    announceStatus('Pilih jenjang terlebih dahulu');
+    return;
+  }
+  if (!selectedSchool) {
+    announceStatus('Pilih sekolah tujuan terlebih dahulu');
+    const quickSelector = document.getElementById('role-school-selector');
+    if (quickSelector) quickSelector.focus();
+    return;
+  }
+  pendingRole = role;
+  setLoginContext();
+  closeModal('jenjang-role-modal');
+  openModal(ROLE_CONFIG[role].modalId);
+  announceStatus('Membuka login ' + ROLE_CONFIG[role].label + ' untuk jenjang ' + selectedJenjang);
+}
+
+function openRegistrationForJenjang(jenjang, preferredRole) {
+  registerJenjang = jenjang;
+  registerRole = preferredRole || '';
+  currentRegisterStep = 1;
+
+  const jenjangSelect = document.getElementById('register-jenjang');
+  if (jenjangSelect) {
+    jenjangSelect.value = jenjang;
+  }
+  populateRegistrationSchools(jenjang);
+
+  const registrationForm = document.getElementById('account-registration-form');
+  if (registrationForm) {
+    registrationForm.reset();
+    if (jenjangSelect) jenjangSelect.value = jenjang;
+    populateRegistrationSchools(jenjang);
+  }
+
+  // Hide all steps except step 1
+  for (let i = 1; i <= 3; i++) {
+    const stepDiv = document.getElementById(`register-step-${i}`);
+    if (stepDiv) {
+      stepDiv.classList.toggle('hidden', i !== 1);
+    }
+  }
+  
+  updateRegisterProgress();
+  updateRegisterRoleState();
+
+  openModal('register-account-modal');
+  if (preferredRole && ROLE_CONFIG[preferredRole]) {
+    announceStatus('Form pendaftaran ' + ROLE_CONFIG[preferredRole].label + ' jenjang ' + jenjang + ' dibuka');
+  } else {
+    announceStatus('Form pendaftaran akun jenjang ' + jenjang + ' dibuka');
+  }
+}
+
+function openRegistrationFromLogin(loginModalId) {
+  // Close the login modal
+  closeModal(loginModalId);
+  
+  // Determine role based on which login modal was clicked
+  let roleFromLoginModal = '';
+  if (loginModalId === 'login-siswa') {
+    roleFromLoginModal = 'siswa';
+  } else if (loginModalId === 'login-guru') {
+    roleFromLoginModal = 'guru';
+  } else if (loginModalId === 'login-ortu') {
+    roleFromLoginModal = 'ortu';
+  }
+  
+  // Set the role based on login modal
+  registerRole = roleFromLoginModal;
+  
+  // Reset registration form to step 1
+  currentRegisterStep = 1;
+  const registrationForm = document.getElementById('account-registration-form');
+  if (registrationForm) {
+    registrationForm.reset();
+  }
+
+  // Hide all steps except step 1
+  for (let i = 1; i <= 3; i++) {
+    const stepDiv = document.getElementById(`register-step-${i}`);
+    if (stepDiv) {
+      stepDiv.classList.toggle('hidden', i !== 1);
+    }
+  }
+  
+  updateRegisterProgress();
+  updateRegisterRoleState();
+
+  // Open registration modal
+  openModal('register-account-modal');
+  announceStatus('Form pendaftaran akun baru dibuka untuk peran ' + (ROLE_CONFIG[roleFromLoginModal]?.label || 'pengguna'));
+}
+
+function startParentQuickRegistration() {
+  const jenjangPicker = document.getElementById('quick-parent-jenjang');
+  const selected = jenjangPicker ? jenjangPicker.value : 'SD/MI';
+  openRegistrationForJenjang(selected, 'ortu');
+}
+
+function handleRegistrationJenjangChange(jenjang) {
+  registerJenjang = jenjang;
+  populateRegistrationSchools(jenjang);
+  updateRegisterSteps();
+  announceStatus('Jenjang pendaftaran diubah ke ' + (jenjang || 'belum dipilih'));
+}
+
+function populateRegistrationSchools(jenjang) {
+  const schoolSelect = document.getElementById('register-school');
+  if (!schoolSelect) return;
+
+  schoolSelect.innerHTML = '<option value="">Pilih sekolah sesuai jenjang</option>';
+  if (!jenjang || !SCHOOL_OPTIONS[jenjang]) return;
+
+  SCHOOL_OPTIONS[jenjang].forEach((school) => {
+    const option = document.createElement('option');
+    option.value = school;
+    option.textContent = school;
+    schoolSelect.appendChild(option);
+  });
+}
+
+let currentRegisterStep = 1;
+
+function chooseRegisterRole(role) {
+  registerRole = role;
+  updateRegisterRoleState();
+  const label = ROLE_CONFIG[role] ? ROLE_CONFIG[role].label : role;
+  announceStatus('Peran pendaftaran ' + label + ' dipilih');
+}
+
+function updateRegisterSteps() {
+  const jenjang = document.getElementById('register-jenjang')?.value;
+  const school = document.getElementById('register-school')?.value;  
+  const fullName = document.getElementById('register-fullname')?.value;
+  
+  if (jenjang && school) {
+    const schoolInfo = document.getElementById('register-school-info');
+    if (schoolInfo) {
+      schoolInfo.textContent = `Jenjang: ${jenjang} • Sekolah: ${school}`;
+    }
+  }
+}
+
+function goToRegisterStep(direction) {
+  const newStep = currentRegisterStep + direction;
+  if (newStep < 1 || newStep > 3) return;
+
+  // Validasi step saat ini sebelum lanjut ke step berikutnya
+  if (direction > 0) {
+    if (!validateRegisterStep(currentRegisterStep)) {
+      return;
+    }
+  }
+
+  const currentStepDiv = document.getElementById(`register-step-${currentRegisterStep}`);
+  if (currentStepDiv) currentStepDiv.classList.add('hidden');
+
+  currentRegisterStep = newStep;
+
+  const nextStepDiv = document.getElementById(`register-step-${currentRegisterStep}`);
+  if (nextStepDiv) nextStepDiv.classList.remove('hidden');
+
+  updateRegisterProgress();
+  announceStatus(`Langkah ${currentRegisterStep} dari 3`);
+}
+
+function validateRegisterStep(step) {
+  if (step === 1) {
+    const jenjang = document.getElementById('register-jenjang')?.value;
+    const school = document.getElementById('register-school')?.value;
+    if (!jenjang) {
+      announceStatus('Pilih jenjang terlebih dahulu');
+      document.getElementById('register-jenjang').focus();
+      return false;
+    }
+    if (!school) {
+      announceStatus('Pilih sekolah terlebih dahulu');
+      document.getElementById('register-school').focus();
+      return false;
+    }
+    return true;
+  }
+  
+  if (step === 2) {
+    const fullName = document.getElementById('register-fullname')?.value?.trim();
+    const whatsapp = document.getElementById('register-whatsapp')?.value?.trim();
+    
+    if (!fullName) {
+      announceStatus('Lengkapi nama lengkap');
+      document.getElementById('register-fullname').focus();
+      return false;
+    }
+    if (!whatsapp) {
+      announceStatus('Lengkapi nomor WhatsApp');
+      document.getElementById('register-whatsapp').focus();
+      return false;
+    }
+    
+    if (registerRole === 'siswa') {
+      const nisn = document.getElementById('register-siswa-nisn')?.value?.trim();
+      const kelas = document.getElementById('register-siswa-kelas')?.value?.trim();
+      if (!nisn || !kelas) {
+        announceStatus('Lengkapi NISN dan kelas siswa');
+        return false;
+      }
+    } else if (registerRole === 'ortu') {
+      const anak = document.getElementById('register-ortu-anak')?.value?.trim();
+      const hubungan = document.getElementById('register-ortu-hubungan')?.value?.trim();
+      if (!anak || !hubungan) {
+        announceStatus('Lengkapi nama anak dan hubungan');
+        return false;
+      }
+    } else if (registerRole === 'guru') {
+      const nip = document.getElementById('register-guru-id')?.value?.trim();
+      const mapel = document.getElementById('register-guru-mapel')?.value?.trim();
+      if (!nip || !mapel) {
+        announceStatus('Lengkapi NIP/NUPTK dan bidang ajar');
+        return false;
+      }
+    }
+    return true;
+  }
+  
+  if (step === 3) {
+    const password = document.getElementById('register-password')?.value?.trim();
+    const passwordConfirm = document.getElementById('register-password-confirm')?.value?.trim();
+    
+    if (!password) {
+      announceStatus('Buat password minimal 8 karakter');
+      document.getElementById('register-password').focus();
+      return false;
+    }
+    if (password.length < 8) {
+      announceStatus('Password minimal 8 karakter');
+      return false;
+    }
+    if (password !== passwordConfirm) {
+      announceStatus('Konfirmasi password tidak cocok');
+      return false;
+    }
+    return true;
+  }
+  
+  return true;
+}
+
+function updateRegisterProgress() {
+  const progressBar = document.getElementById('register-progress');
+  const stepLabel = document.getElementById('register-step-label');
+  const btnBack = document.getElementById('register-btn-back');
+  const btnNext = document.getElementById('register-btn-next');
+  const titleEl = document.getElementById('register-title');
+
+  const titles = [
+    'Pilih Jenjang & Sekolah',
+    'Lengkapi Data Diri',
+    'Buat Password & Selesai'
+  ];
+
+  if (titleEl) titleEl.textContent = titles[currentRegisterStep - 1];
+  if (progressBar) progressBar.style.width = ((currentRegisterStep / 3) * 100) + '%';
+  if (stepLabel) stepLabel.textContent = `Langkah ${currentRegisterStep} dari 3`;
+  
+  if (btnBack) {
+    if (currentRegisterStep === 1) {
+      btnBack.classList.add('hidden');
+    } else {
+      btnBack.classList.remove('hidden');
+    }
+  }
+
+  if (btnNext) {
+    if (currentRegisterStep === 4) {
+      btnNext.textContent = '✓ Selesai & Login';
+      btnNext.onclick = function() {
+        document.getElementById('account-registration-form').dispatchEvent(new Event('submit'));
+      };
+    } else {
+      btnNext.innerHTML = '<span>Lanjut</span><span class="material-symbols-rounded text-base">arrow_forward</span>';
+      btnNext.onclick = function() { goToRegisterStep(1); };
+    }
+  }
+}
+
+function handleRegistrationJenjangChange(jenjang) {
+  registerJenjang = jenjang;
+  populateRegistrationSchools(jenjang);
+  updateRegisterSteps();
+  announceStatus('Jenjang pendaftaran diubah ke ' + (jenjang || 'belum dipilih'));
+}
+
+function updateRegisterRoleState() {
+  document.querySelectorAll('.register-role-btn').forEach((button) => {
+    button.classList.toggle('active', button.dataset.registerRole === registerRole);
+  });
+
+  const note = document.getElementById('register-role-note');
+  if (note) {
+    note.textContent = registerRole
+      ? 'Peran terpilih: ' + ROLE_CONFIG[registerRole].label + '. Lengkapi data sesuai peran.'
+      : 'Pilih peran untuk menampilkan form khusus yang sesuai.';
+  }
+
+  const siswaFields = document.getElementById('register-fields-siswa');
+  const ortuFields = document.getElementById('register-fields-ortu');
+  const guruFields = document.getElementById('register-fields-guru');
+
+  if (siswaFields) siswaFields.classList.toggle('hidden', registerRole !== 'siswa');
+  if (ortuFields) ortuFields.classList.toggle('hidden', registerRole !== 'ortu');
+  if (guruFields) guruFields.classList.toggle('hidden', registerRole !== 'guru');
+}
+
+function handleAccountRegistration(event) {
+  event.preventDefault();
+
+  const jenjang = document.getElementById('register-jenjang').value;
+  const school = document.getElementById('register-school').value;
+  const fullName = document.getElementById('register-fullname').value;
+  const whatsapp = document.getElementById('register-whatsapp').value;
+  const password = document.getElementById('register-password').value;
+  const passwordConfirm = document.getElementById('register-password-confirm').value;
+
+  if (!registerRole) {
+    announceStatus('Pilih peran pendaftaran terlebih dahulu');
+    return false;
+  }
+
+  if (!jenjang || !school) {
+    announceStatus('Pilih jenjang dan sekolah tujuan terlebih dahulu');
+    return false;
+  }
+
+  if (password !== passwordConfirm) {
+    announceStatus('Konfirmasi password belum sama');
+    alert('Konfirmasi password tidak sama. Silakan cek kembali.');
+    return false;
+  }
+
+  if (registerRole === 'siswa') {
+    const nisn = document.getElementById('register-siswa-nisn').value.trim();
+    const kelas = document.getElementById('register-siswa-kelas').value.trim();
+    const wali = document.getElementById('register-siswa-ortu').value.trim();
+    if (!nisn || !kelas || !wali) {
+      announceStatus('Lengkapi data siswa terlebih dahulu');
+      return false;
+    }
+  }
+
+  if (registerRole === 'ortu') {
+    const anak = document.getElementById('register-ortu-anak').value.trim();
+    const hubungan = document.getElementById('register-ortu-hubungan').value.trim();
+    if (!anak || !hubungan) {
+      announceStatus('Lengkapi data inti orang tua dan anak');
+      return false;
+    }
+  }
+
+  if (registerRole === 'guru') {
+    const guruId = document.getElementById('register-guru-id').value.trim();
+    const mapel = document.getElementById('register-guru-mapel').value.trim();
+    if (!guruId || !mapel) {
+      announceStatus('Lengkapi data guru terlebih dahulu');
+      return false;
+    }
+  }
+
+  selectedJenjang = jenjang;
+  selectedSchool = school;
+  pendingRole = registerRole;
+  setLoginContext();
+
+  const roleLabel = ROLE_CONFIG[registerRole].label;
+  alert(
+    'Pendaftaran akun berhasil!\n\n' +
+    'Nama: ' + fullName + '\n' +
+    'WhatsApp: ' + whatsapp + '\n' +
+    'Jenjang: ' + jenjang + '\n' +
+    'Sekolah: ' + school + '\n' +
+    'Peran: ' + roleLabel + '\n\n' +
+    'Selanjutnya Anda akan diarahkan ke form login.'
+  );
+
+  closeModal('register-account-modal');
+  openModal(ROLE_CONFIG[registerRole].modalId);
+  announceStatus('Pendaftaran selesai. Membuka login ' + roleLabel);
+  return false;
+}
+
+function selectJenjang(jenjang) {
+  selectedJenjang = jenjang;
+  selectedSchool = '';
+  document.querySelectorAll('.jenjang-option').forEach((item) => {
+    const isActive = item.dataset.jenjang === jenjang;
+    item.classList.toggle('active', isActive);
+    item.setAttribute('aria-pressed', String(isActive));
+  });
+  renderSchoolOptions();
+  updateSelectionPreview();
+  updateContinueButton();
+  announceStatus('Jenjang ' + jenjang + ' dipilih. Silakan pilih sekolah.');
+}
+
+function selectRole(role) {
+  if (!ROLE_CONFIG[role]) return;
+  pendingRole = role;
+  document.querySelectorAll('.role-option').forEach((item) => {
+    const isActive = item.dataset.role === role;
+    item.classList.toggle('active', isActive);
+    item.setAttribute('aria-pressed', String(isActive));
+  });
+  const continueBtn = document.getElementById('continue-login-btn');
+  continueBtn.textContent = `Lanjut ke Login ${ROLE_CONFIG[role].label}`;
+  continueBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+  updateContinueButton();
+  announceStatus('Peran ' + ROLE_CONFIG[role].label + ' dipilih');
+}
+
+function renderSchoolOptions() {
+  const schoolContainer = document.getElementById('school-options');
+  if (!schoolContainer) return;
+  
+  schoolContainer.innerHTML = '';
+  
+  const schoolItems = [];
+
+  if (selectedJenjang && SCHOOL_OPTIONS[selectedJenjang]) {
+    SCHOOL_OPTIONS[selectedJenjang].forEach((school) => {
+      schoolItems.push({ jenjang: selectedJenjang, school: school });
+    });
+  } else {
+    Object.entries(SCHOOL_OPTIONS).forEach(([jenjang, schools]) => {
+      schools.forEach((school) => {
+        schoolItems.push({ jenjang: jenjang, school: school });
+      });
+    });
+  }
+
+  schoolItems.forEach((item) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    const isActive = item.school === selectedSchool;
+    button.className = 'school-option' + (isActive ? ' active' : '');
+    button.dataset.school = item.school;
+    button.dataset.jenjang = item.jenjang;
+    button.setAttribute('aria-pressed', String(isActive));
+
+    if (selectedJenjang) {
+      button.textContent = item.school;
+    } else {
+      button.innerHTML = `
+        <p class="font-semibold text-on-surface">${item.school}</p>
+        <p class="text-xs text-on-surface-muted mt-1">Jenjang: ${item.jenjang}</p>
+      `;
+    }
+
+    button.onclick = function(e) {
+      e.preventDefault();
+      selectSchool(item.school, item.jenjang);
+    };
+    schoolContainer.appendChild(button);
+  });
+}
+
+function selectSchool(school, jenjangFromSchool = '') {
+  if (!selectedJenjang && jenjangFromSchool && SCHOOL_OPTIONS[jenjangFromSchool]) {
+    selectedJenjang = jenjangFromSchool;
+    document.querySelectorAll('.jenjang-option').forEach((item) => {
+      const isActiveJenjang = item.dataset.jenjang === selectedJenjang;
+      item.classList.toggle('active', isActiveJenjang);
+      item.setAttribute('aria-pressed', String(isActiveJenjang));
+    });
+  }
+
+  selectedSchool = school;
+  document.querySelectorAll('.school-option').forEach((item) => {
+    const isActive = item.dataset.school === school;
+    item.classList.toggle('active', isActive);
+    item.setAttribute('aria-pressed', String(isActive));
+  });
+  document.querySelectorAll('.role-option').forEach((item) => {
+    const isActive = item.dataset.role === pendingRole;
+    item.classList.toggle('active', isActive);
+  });
+  updateSelectionPreview();
+  updateContinueButton();
+  if (school) {
+    announceStatus('Sekolah ' + school + ' dipilih');
+  }
+}
+
+function updateSelectionPreview() {
+  const preview = document.getElementById('selection-preview');
+  if (!selectedJenjang && !selectedSchool && !pendingRole) {
+    preview.textContent = 'Jenjang, sekolah, dan peran belum dipilih.';
+    return;
+  }
+  const jenjangLabel = selectedJenjang || 'belum dipilih';
+  const schoolLabel = selectedSchool || 'belum dipilih';
+  const roleLabel = pendingRole ? ROLE_CONFIG[pendingRole].label : 'belum dipilih';
+  preview.textContent = `Jenjang ${jenjangLabel} • ${schoolLabel} • Peran ${roleLabel}`;
+}
+
+function updateContinueButton() {
+  const continueBtn = document.getElementById('continue-login-btn');
+  continueBtn.disabled = !(selectedJenjang && selectedSchool && pendingRole);
+}
+
+function setLoginContext() {
+  const contextText = `Jenjang: ${selectedJenjang || 'belum dipilih'} • Sekolah: ${selectedSchool || 'belum dipilih'}`;
+  const siswaContext = document.getElementById('login-context-siswa');
+  const guruContext = document.getElementById('login-context-guru');
+  const ortuContext = document.getElementById('login-context-ortu');
+  if (siswaContext) siswaContext.textContent = contextText;
+  if (guruContext) guruContext.textContent = contextText;
+  if (ortuContext) ortuContext.textContent = contextText;
+}
+
+function continueToLogin() {
+  if (!(selectedJenjang && selectedSchool && pendingRole)) {
+    announceStatus('Lengkapi jenjang dan sekolah terlebih dahulu');
+    return;
+  }
+
+  const role = ROLE_CONFIG[pendingRole];
+  setLoginContext();
+  closeModal('jenjang-modal');
+  openModal(role.modalId);
+  announceStatus(`Membuka login ${role.label} untuk jenjang ${selectedJenjang}`);
+}
+
+function openModal(id) {
+  if (id === 'jenjang-modal') {
+    document.querySelectorAll('.jenjang-option').forEach((item) => {
+      const isActive = item.dataset.jenjang === selectedJenjang;
+      item.classList.toggle('active', isActive);
+      item.setAttribute('aria-pressed', String(isActive));
+    });
+    renderSchoolOptions();
+    document.querySelectorAll('.school-option').forEach((item) => {
+      const isActive = item.dataset.school === selectedSchool;
+      item.classList.toggle('active', isActive);
+      item.setAttribute('aria-pressed', String(isActive));
+    });
+    document.querySelectorAll('.role-option').forEach((item) => {
+      const isActive = item.dataset.role === pendingRole;
+      item.classList.toggle('active', isActive);
+      item.setAttribute('aria-pressed', String(isActive));
+    });
+    updateSelectionPreview();
+    updateContinueButton();
+  }
+  const modal = document.getElementById(id);
+  modal.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  
+  setTimeout(() => {
+    const firstFocusable = modal.querySelector('button, input, select, textarea, [tabindex]:not([tabindex="-1"])');
+    if (firstFocusable) {
+      firstFocusable.focus();
+    }
+  }, 100);
+  
+  const modalTitle = modal.querySelector('h2, h3, h4');
+  if (modalTitle) {
+    announceStatus('Modal ' + modalTitle.textContent + ' dibuka');
+  }
+}
+
+function closeModal(id) {
+  const modal = document.getElementById(id);
+  modal.classList.add('hidden');
+  
+  if (id === 'jenjang-modal') {
+    document.querySelectorAll('.role-option').forEach((item) => {
+      item.classList.toggle('active', item.dataset.role === pendingRole);
+    });
+  }
+  document.body.style.overflow = 'auto';
+  
+  const trigger = document.querySelector('[aria-controls="' + id + '"]');
+  if (trigger) {
+    trigger.focus();
+  }
+  announceStatus('Modal ditutup');
+}
+
+function goToPortal(event, path) {
+  event.preventDefault();
+  if (!selectedJenjang || !selectedSchool) {
+    announceStatus('Pilih jenjang dan sekolah sebelum masuk portal');
+    openModal('jenjang-role-modal');
+    return false;
+  }
+
+  let selectedRole = '';
+  if (path === 'siswa.html') selectedRole = 'siswa';
+  if (path === 'guru.html') selectedRole = 'guru';
+  if (path === 'orangtua.html') selectedRole = 'ortu';
+
+  const roleRouteMap = DASHBOARD_ROUTE_BY_ROLE_JENJANG[selectedRole] || {};
+  const targetPath = roleRouteMap[selectedJenjang] || path;
+  const query = `?jenjang=${encodeURIComponent(selectedJenjang)}&sekolah=${encodeURIComponent(selectedSchool)}&role=${encodeURIComponent(selectedRole || '-')}`;
+
+  document.querySelectorAll('.modal').forEach((modal) => modal.classList.add('hidden'));
+  document.body.style.overflow = 'auto';
+  announceStatus(`Login berhasil. Mengarahkan ke dashboard ${selectedJenjang} - ${selectedSchool}`);
+  setTimeout(() => {
+    window.location.href = targetPath + query;
+  }, 250);
+  return false;
+}
+
+function toggleHighContrast() {
+  isHighContrast = !isHighContrast;
+  body.classList.toggle('contrast-mode', isHighContrast);
+  const contrastBtn = document.getElementById('contrast-toggle-btn');
+  if (contrastBtn) {
+    contrastBtn.setAttribute('aria-pressed', String(isHighContrast));
+  }
+  localStorage.setItem('a11y-high-contrast', String(isHighContrast));
+  syncQuickA11yButtons();
+  updateA11yCheckboxes();
+  announceStatus(isHighContrast ? 'Mode kontras tinggi aktif' : 'Mode kontras tinggi nonaktif');
+}
+
+function adjustFontSize(delta) {
+  fontSize = Math.max(70, Math.min(150, fontSize + delta));
+  body.style.fontSize = fontSize + '%';
+  localStorage.setItem('a11y-font-size', String(fontSize));
+  updateA11yCheckboxes();
+  announceStatus('Ukuran font diatur ke ' + fontSize + ' persen');
+}
+
+function toggleDarkMode() {
+  const isDark = body.classList.toggle('dark');
+  const darkBtn = document.getElementById('dark-toggle-btn');
+  if (darkBtn) {
+    darkBtn.setAttribute('aria-pressed', String(isDark));
+  }
+  localStorage.setItem('a11y-dark-mode', String(isDark));
+  syncQuickA11yButtons();
+  updateA11yCheckboxes();
+  announceStatus(isDark ? 'Mode gelap aktif' : 'Mode gelap nonaktif');
+}
+
+function toggleMotionReduction() {
+  isMotionReduced = !isMotionReduced;
+  body.classList.toggle('motion-reduced', isMotionReduced);
+  const motionBtn = document.getElementById('motion-toggle-btn');
+  if (motionBtn) {
+    motionBtn.setAttribute('aria-pressed', String(isMotionReduced));
+  }
+  localStorage.setItem('a11y-motion-reduced', String(isMotionReduced));
+  syncQuickA11yButtons();
+  updateA11yCheckboxes();
+  announceStatus(isMotionReduced ? 'Pengurangan animasi diaktifkan' : 'Pengurangan animasi dinonaktifkan');
+}
+
+function toggleEnhancedFocus() {
+  isEnhancedFocus = !isEnhancedFocus;
+  body.classList.toggle('enhanced-focus', isEnhancedFocus);
+  const focusBtn = document.getElementById('focus-toggle-btn');
+  if (focusBtn) {
+    focusBtn.setAttribute('aria-pressed', String(isEnhancedFocus));
+  }
+  localStorage.setItem('a11y-enhanced-focus', String(isEnhancedFocus));
+  syncQuickA11yButtons();
+  updateA11yCheckboxes();
+  announceStatus(isEnhancedFocus ? 'Indikator fokus diperbesar' : 'Indikator fokus normal');
+}
+
+function toggleReadableFont() {
+  const isReadable = body.classList.toggle('readable-font');
+  localStorage.setItem('a11y-readable-font', String(isReadable));
+  syncQuickA11yButtons();
+  updateA11yCheckboxes();
+  announceStatus(isReadable ? 'Font ramah dyslexia diaktifkan' : 'Font normal diaktifkan');
+}
+
+function toggleMonochromatic() {
+  const isMono = body.classList.toggle('monochromatic');
+  localStorage.setItem('a11y-monochromatic', String(isMono));
+  syncQuickA11yButtons();
+  updateA11yCheckboxes();
+  announceStatus(isMono ? 'Mode monokrom (warna penuh) diaktifkan untuk pengguna color blind' : 'Mode warna normal diaktifkan');
+}
+
+function syncQuickA11yButtons() {
+  const quickStates = [
+    { id: 'contrast-toggle-btn', active: isHighContrast },
+    { id: 'dark-toggle-btn', active: body.classList.contains('dark') },
+    { id: 'motion-toggle-btn', active: isMotionReduced },
+    { id: 'focus-toggle-btn', active: isEnhancedFocus },
+    { id: 'dyslexia-toggle-btn', active: body.classList.contains('readable-font') },
+    { id: 'colorblind-toggle-btn', active: body.classList.contains('monochromatic') },
+  ];
+
+  quickStates.forEach((item) => {
+    const btn = document.getElementById(item.id);
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', String(item.active));
+    btn.classList.toggle('bg-primary', item.active);
+    btn.classList.toggle('text-white', item.active);
+    btn.classList.toggle('hover:bg-primary-dark', item.active);
+    btn.classList.toggle('bg-surface', !item.active);
+    btn.classList.toggle('hover:bg-primary/10', !item.active);
+  });
+}
+
+function restoreAccessibilityPreferences() {
+  try {
+    const highContrastPref = localStorage.getItem('a11y-high-contrast') === 'true';
+    const fontSizePref = parseInt(localStorage.getItem('a11y-font-size')) || 100;
+    const darkModePref = localStorage.getItem('a11y-dark-mode') === 'true';
+    const motionReducedPref = localStorage.getItem('a11y-motion-reduced') === 'true';
+    const enhancedFocusPref = localStorage.getItem('a11y-enhanced-focus') === 'true';
+    const readableFontPref = localStorage.getItem('a11y-readable-font') === 'true';
+    const monochromaticPref = localStorage.getItem('a11y-monochromatic') === 'true';
+
+    if (highContrastPref) {
+      body.classList.add('contrast-mode');
+      isHighContrast = true;
+      const btn = document.getElementById('contrast-toggle-btn');
+      if (btn) btn.setAttribute('aria-pressed', 'true');
+    }
+
+    if (fontSizePref !== 100) {
+      fontSize = fontSizePref;
+      body.style.fontSize = fontSize + '%';
+    }
+
+    if (darkModePref) {
+      body.classList.add('dark');
+      const btn = document.getElementById('dark-toggle-btn');
+      if (btn) btn.setAttribute('aria-pressed', 'true');
+    }
+
+    if (motionReducedPref) {
+      body.classList.add('motion-reduced');
+      isMotionReduced = true;
+      const btn = document.getElementById('motion-toggle-btn');
+      if (btn) btn.setAttribute('aria-pressed', 'true');
+    }
+
+    if (enhancedFocusPref) {
+      body.classList.add('enhanced-focus');
+      isEnhancedFocus = true;
+      const btn = document.getElementById('focus-toggle-btn');
+      if (btn) btn.setAttribute('aria-pressed', 'true');
+    }
+
+    if (readableFontPref) {
+      body.classList.add('readable-font');
+    }
+
+    if (monochromaticPref) {
+      body.classList.add('monochromatic');
+    }
+
+
+  } catch (e) {
+    console.log('Aksesibilitas preferensi tidak bisa dipulihkan');
+  }
+}
+
+function openAccessibilityMenu() {
+  openModal('a11y-settings-modal');
+  updateA11yCheckboxes();
+  announceStatus('Menu pengaturan aksesibilitas dibuka');
+}
+
+function toggleA11yMenu() {
+  const menu = document.getElementById('a11y-quick-menu');
+  const btn = document.getElementById('a11y-main-btn');
+  const isHidden = menu.classList.contains('hidden');
+  
+  menu.classList.toggle('hidden');
+  btn.setAttribute('aria-expanded', String(isHidden));
+  
+  if (!isHidden) {
+    announceStatus('Menu aksesibilitas ditutup');
+  } else {
+    announceStatus('Menu aksesibilitas dibuka. Gunakan arrow keys untuk navigasi atau klik tombol');
+    setTimeout(() => {
+      const firstButton = menu.querySelector('button:not(#a11y-main-btn)');
+      if (firstButton) firstButton.focus();
+    }, 100);
+  }
+}
+
+// Tutup menu aksesibilitas saat klik di luar
+document.addEventListener('click', (e) => {
+  const a11yMenu = document.getElementById('a11y-quick-menu');
+  const a11yBtn = document.getElementById('a11y-main-btn');
+  
+  if (!a11yMenu.classList.contains('hidden') && !a11yMenu.contains(e.target) && !a11yBtn.contains(e.target)) {
+    a11yMenu.classList.add('hidden');
+    a11yBtn.setAttribute('aria-expanded', 'false');
+  }
+});
+
+function initA11yQuickMenuBehavior() {
+  const a11yMenu = document.getElementById('a11y-quick-menu');
+  const a11yBtn = document.getElementById('a11y-main-btn');
+  if (a11yMenu) {
+    a11yMenu.addEventListener('click', (event) => {
+      event.stopPropagation();
+    });
+  }
+  if (a11yBtn) {
+    a11yBtn.addEventListener('click', (event) => {
+      event.stopPropagation();
+    });
+  }
+}
+
+function updateA11yCheckboxes() {
+  const contrastCheck = document.getElementById('a11y-contrast-toggle');
+  const darkCheck = document.getElementById('a11y-dark-toggle');
+  const motionCheck = document.getElementById('a11y-motion-toggle');
+  const focusCheck = document.getElementById('a11y-focus-toggle');
+  const dyslexiaCheck = document.getElementById('a11y-dyslexia-toggle');
+  const colorblindCheck = document.getElementById('a11y-colorblind-toggle');
+  const fontSizeDisplay = document.getElementById('font-size-display');
+  const fontSizeIndicator = document.getElementById('font-size-indicator');
+  
+  if (contrastCheck) contrastCheck.checked = isHighContrast;
+  if (darkCheck) darkCheck.checked = body.classList.contains('dark');
+  if (motionCheck) motionCheck.checked = isMotionReduced;
+  if (focusCheck) focusCheck.checked = isEnhancedFocus;
+  if (dyslexiaCheck) dyslexiaCheck.checked = body.classList.contains('readable-font');
+  if (colorblindCheck) colorblindCheck.checked = body.classList.contains('monochromatic');
+  if (fontSizeDisplay) fontSizeDisplay.textContent = fontSize + '%';
+  if (fontSizeIndicator) fontSizeIndicator.style.width = ((fontSize - 70) / 80 * 100) + '%';
+}
+
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  restoreAccessibilityPreferences();
+  initA11yQuickMenuBehavior();
+  syncQuickA11yButtons();
+  updateA11yCheckboxes();
+});
+
+document.addEventListener('keydown', (e) => {
+  // Accessibility shortcuts
+  if (e.altKey && e.shiftKey) {
+    const key = e.key.toUpperCase();
+    
+    // Alt+Shift+C: Toggle Contrast
+    if (key === 'C') {
+      e.preventDefault();
+      toggleHighContrast();
+    }
+    
+    // Alt+Shift+D: Toggle Dark Mode
+    if (key === 'D') {
+      e.preventDefault();
+      toggleDarkMode();
+    }
+    
+    // Alt+Shift+M: Toggle Motion Reduction
+    if (key === 'M') {
+      e.preventDefault();
+      toggleMotionReduction();
+    }
+    
+    // Alt+Shift+F: Toggle Enhanced Focus
+    if (key === 'F') {
+      e.preventDefault();
+      toggleEnhancedFocus();
+    }
+  }
+  
+  if (e.key === 'Escape') {
+    closeMobileMenu();
+    document.querySelectorAll('.modal').forEach(m => m.classList.add('hidden'));
+    document.body.style.overflow = 'auto';
+    announceStatus('Modal ditutup dengan tombol Escape');
+  }
+  
+  if (e.altKey) {
+    const key = e.key.toLowerCase();
+    if (key >= '1' && key <= '6') {
+      e.preventDefault();
+      const navLinks = document.querySelectorAll('#navbar a[href]');
+      const index = parseInt(key) - 1;
+      if (navLinks[index]) {
+        navLinks[index].focus();
+        announceStatus('Fokus ke menu ' + navLinks[index].textContent);
+      }
+    }
+  }
+});
+
+document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+  link.addEventListener('click', closeMobileMenu);
+});
+
+document.addEventListener('click', (event) => {
+  if (mobileMenu.classList.contains('hidden')) return;
+  const clickedInsideMenu = mobileMenu.contains(event.target);
+  const clickedMenuButton = mobileMenuButton.contains(event.target);
+  if (!clickedInsideMenu && !clickedMenuButton) {
+    closeMobileMenu();
+  }
+});
+
+function activateJenjangTab(tabId) {
+  const radio = document.getElementById(tabId);
+  if (!radio) return;
+  if (!radio.checked) {
+    radio.checked = true;
+  }
+  radio.dispatchEvent(new Event('change', { bubbles: true }));
+}
+
+function activateJenjangFlow(tabId, jenjang) {
+  activateJenjangTab(tabId);
+  startJenjangAccess(jenjang);
+}
+
+document.querySelectorAll('.tabs input[type="radio"]').forEach((radio) => {
+  radio.addEventListener('change', (e) => {
+    const selectedId = e.target.id;
+    document.querySelectorAll('.tabs .tab-content').forEach((panel) => {
+      const panelId = panel.id.replace('tabpanel-', 'tab-');
+      panel.hidden = panelId !== selectedId;
+    });
+    document.querySelectorAll('.tabs input[type="radio"]').forEach((r) => {
+      r.setAttribute('aria-selected', r.id === selectedId);
+    });
+    const selectedLabel = document.querySelector(`label[for="${selectedId}"]`);
+    if (selectedLabel) {
+      announceStatus('Tab ' + selectedLabel.textContent + ' dipilih');
+    }
+  });
+});
+
+document.querySelectorAll('.tabs label').forEach((label) => {
+  label.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      const forId = label.getAttribute('for');
+      const jenjangMap = {
+        'tab-sd': 'SD/MI',
+        'tab-smp': 'SMP/MTs',
+        'tab-sma': 'SMA/MA',
+      };
+      if (forId && jenjangMap[forId]) {
+        activateJenjangFlow(forId, jenjangMap[forId]);
+      } else {
+        const radio = document.getElementById(forId);
+        if (radio) {
+          radio.checked = true;
+          radio.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      }
+    }
+  });
+});
+
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  isMotionReduced = true;
+  body.classList.add('motion-reduced');
+  const motionBtn = document.getElementById('motion-toggle-btn');
+  if (motionBtn) {
+    motionBtn.setAttribute('aria-pressed', 'true');
+  }
+}
+</script>
+</body></html>

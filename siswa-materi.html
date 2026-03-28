@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Materi Pelajaran - Portal Siswa Digital Muhammadiyah</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="responsive-dashboard.css" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {"primary": "#00503a", "secondary": "#2d5a7b", "tertiary": "#8b4557", "accent": "#f0c14b"},
+      fontFamily: {"display": ["Outfit", "sans-serif"], "body": ["Space Grotesk", "sans-serif"]},
+    },
+  },
+}
+</script>
+<style>
+*{box-sizing:border-box}body{font-family:'Space Grotesk',sans-serif;background:#f8faf9}
+h1,h2,h3,h4{font-family:'Outfit',sans-serif}
+.nav-link{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;transition:all .2s;color:#6b7280}
+.nav-link:hover{background:#e8f0ed;color:#00503a}
+.nav-link.active{background:#00503a;color:white}
+</style>
+<link href="muhammadiyah-aisyiyah-theme.css" rel="stylesheet"/>
+<link href="accessibility-suite.css" rel="stylesheet"/>
+<script src="accessibility-suite.js" defer></script>
+<link href="portal-rubric-theme.css" rel="stylesheet"/>
+<script src="portal-rubric.js" defer></script>
+</head>
+<body class="flex h-screen overflow-hidden">
+<aside class="w-72 bg-white border-r flex flex-col h-full">
+<div class="p-4 border-b">
+<a href="index.html" class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center"><span class="material-symbols-rounded text-white">school</span></div>
+<div><p class="font-bold text-primary">Digital Muhammadiyah</p><p class="text-xs text-gray-500">Portal Siswa</p></div>
+</a>
+<div class="flex items-center gap-3 p-3 bg-gray-100 rounded-xl">
+<div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-lg">AP</div>
+<div><p class="font-bold text-sm">Ahmad Pratama</p><p class="text-xs text-gray-500">Kelas 8A • SMP</p></div>
+</div>
+</div>
+<nav class="flex-1 p-3 space-y-1 overflow-y-auto">
+<p class="text-xs font-medium text-gray-400 px-3 mb-2">MENU UTAMA</p>
+<a href="siswa-dashboard.html" class="nav-link"><span class="material-symbols-rounded">dashboard</span><span>Dashboard</span></a>
+<a href="siswa-jadwal.html" class="nav-link"><span class="material-symbols-rounded">calendar_month</span><span>Jadwal Kelas</span></a>
+<a href="siswa-materi.html" class="nav-link active"><span class="material-symbols-rounded">menu_book</span><span>Materi Pelajaran</span></a>
+<a href="siswa-tugas.html" class="nav-link"><span class="material-symbols-rounded">assignment</span><span>Tugas Saya</span></a>
+<a href="siswa-nilai.html" class="nav-link"><span class="material-symbols-rounded">school</span><span>Nilai & Raport</span></a>
+<a href="siswa-absensi.html" class="nav-link"><span class="material-symbols-rounded">how_to_reg</span><span>Absensi</span></a>
+<p class="text-xs font-medium text-gray-400 px-3 mb-2 mt-4">AKADEMIK</p>
+<a href="siswa-ujian.html" class="nav-link"><span class="material-symbols-rounded">fact_check</span><span>Jadwal Ujian</span></a>
+<a href="siswa-perpus.html" class="nav-link"><span class="material-symbols-rounded">local_library</span><span>Perpustakaan</span></a>
+<a href="siswa-ekskul.html" class="nav-link"><span class="material-symbols-rounded">groups</span><span>Ekstrakurikuler</span></a>
+<p class="text-xs font-medium text-gray-400 px-3 mb-2 mt-4">KEUANGAN</p>
+<a href="siswa-pembayaran.html" class="nav-link"><span class="material-symbols-rounded">payments</span><span>Pembayaran SPP</span></a>
+<p class="text-xs font-medium text-gray-400 px-3 mb-2 mt-4">LAINNYA</p>
+<a href="siswa-pesan.html" class="nav-link"><span class="material-symbols-rounded">chat</span><span>Pesan</span></a>
+<a href="siswa-pengumuman.html" class="nav-link"><span class="material-symbols-rounded">campaign</span><span>Pengumuman</span></a>
+<a href="siswa-prestasi.html" class="nav-link"><span class="material-symbols-rounded">emoji_events</span><span>Prestasi</span></a>
+</nav>
+<div class="p-3 border-t">
+<a href="index.html" class="nav-link hover:bg-red-50 hover:text-red-600"><span class="material-symbols-rounded">logout</span><span>Keluar</span></a>
+</div>
+</aside>
+
+<main class="flex-1 flex flex-col h-full overflow-hidden">
+<header class="bg-white border-b px-6 py-4 flex items-center justify-between">
+<div><h1 class="text-xl font-bold">Materi Pelajaran</h1><p class="text-sm text-gray-500">Kelas 8A • Semester Genap 2024/2025</p></div>
+</header>
+
+<div class="flex-1 overflow-y-auto p-6">
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+<div class="bg-white rounded-2xl shadow-sm p-6 hover:shadow-md transition">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center">
+<span class="material-symbols-rounded text-3xl text-primary">calculate</span>
+</div>
+<div>
+<h4 class="font-bold text-lg">Matematika</h4>
+<p class="text-sm text-gray-500">12 Materi</p>
+</div>
+</div>
+<div class="bg-white rounded-2xl shadow-sm p-6 hover:shadow-md transition">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-14 h-14 bg-secondary/10 rounded-2xl flex items-center justify-center">
+<span class="material-symbols-rounded text-3xl text-secondary">science</span>
+</div>
+<div>
+<h4 class="font-bold text-lg">IPA</h4>
+<p class="text-sm text-gray-500">15 Materi</p>
+</div>
+</div>
+<div class="bg-white rounded-2xl shadow-sm p-6 hover:shadow-md transition">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-14 h-14 bg-tertiary/10 rounded-2xl flex items-center justify-center">
+<span class="material-symbols-rounded text-3xl text-tertiary">history_edu</span>
+</div>
+<div>
+<h4 class="font-bold text-lg">Bahasa Indonesia</h4>
+<p class="text-sm text-gray-500">10 Materi</p>
+</div>
+</div>
+<div class="bg-white rounded-2xl shadow-sm p-6 hover:shadow-md transition">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-14 h-14 bg-yellow-100 rounded-2xl flex items-center justify-center">
+<span class="material-symbols-rounded text-3xl text-yellow-700">translate</span>
+</div>
+<div>
+<h4 class="font-bold text-lg">Bahasa Inggris</h4>
+<p class="text-sm text-gray-500">8 Materi</p>
+</div>
+</div>
+<div class="bg-white rounded-2xl shadow-sm p-6 hover:shadow-md transition">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-14 h-14 bg-purple-100 rounded-2xl flex items-center justify-center">
+<span class="material-symbols-rounded text-3xl text-purple-700">groups</span>
+</div>
+<div>
+<h4 class="font-bold text-lg">IPS</h4>
+<p class="text-sm text-gray-500">9 Materi</p>
+</div>
+</div>
+<div class="bg-white rounded-2xl shadow-sm p-6 hover:shadow-md transition">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-14 h-14 bg-green-100 rounded-2xl flex items-center justify-center">
+<span class="material-symbols-rounded text-3xl text-green-700">auto_stories</span>
+</div>
+<div>
+<h4 class="font-bold text-lg">PAI</h4>
+<p class="text-sm text-gray-500">14 Materi</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl shadow-sm p-6">
+<h3 class="font-bold text-lg mb-4">Materi Terbaru - Matematika</h3>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-4 border rounded-xl hover:bg-gray-50 cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-rounded text-primary">description</span>
+<div><p class="font-medium">Persamaan Linear Dua Variabel</p><p class="text-xs text-gray-500">Budi Santoso, M.Pd • 15 Feb 2024</p></div>
+</div>
+<button class="px-4 py-2 bg-primary text-white rounded-lg text-sm">Buka</button>
+</div>
+<div class="flex items-center justify-between p-4 border rounded-xl hover:bg-gray-50 cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-rounded text-primary">description</span>
+<div><p class="font-medium">Sistem Pertidaksamaan Linear</p><p class="text-xs text-gray-500">Budi Santoso, M.Pd • 10 Feb 2024</p></div>
+</div>
+<button class="px-4 py-2 bg-primary text-white rounded-lg text-sm">Buka</button>
+</div>
+<div class="flex items-center justify-between p-4 border rounded-xl hover:bg-gray-50 cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-rounded text-primary">description</span>
+<div><p class="font-medium">Gradien dan Persamaan Garis</p><p class="text-xs text-gray-500">Budi Santoso, M.Pd • 5 Feb 2024</p></div>
+</div>
+<button class="px-4 py-2 bg-primary text-white rounded-lg text-sm">Buka</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

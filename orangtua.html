@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Portal Orang Tua Digital Muhammadiyah - Pantau nilai, kehadiran, dan komunikasi anak"/>
+<title>Portal Orang Tua - Digital Muhammadiyah School</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="responsive-dashboard.css" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        primary: "#00503a",
+        secondary: "#2d5a7b",
+        tertiary: "#8b4557",
+        accent: "#f0c14b",
+        muted: "#6b7280",
+      },
+      fontFamily: {
+        display: ["Outfit", "sans-serif"],
+        body: ["Space Grotesk", "sans-serif"],
+      },
+    },
+  },
+}
+</script>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Space Grotesk',sans-serif;background:#f8faf9}
+h1,h2,h3,h4{font-family:'Outfit',sans-serif}
+.skip-link{position:absolute;top:-40px;left:0;background:#8b4557;color:white;padding:8px 16px;z-index:100;transition:top .3s}
+.skip-link:focus{top:0}
+:focus-visible{outline:3px solid #f0c14b;outline-offset:2px}
+.nav-link{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;transition:.2s;color:#6b7280;width:100%;text-align:left;border:none;cursor:pointer;background:transparent}
+.nav-link:hover{background:#e8f0ed;color:#00503a}
+.nav-link.active{background:#00503a;color:#fff}
+.nav-link:focus-visible{outline:3px solid #f0c14b;outline-offset:2px;box-shadow:0 0 0 5px rgba(240,193,75,0.3)}
+.section-card{background:#fff;border-radius:18px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.kpi{background:linear-gradient(135deg,#f7eef3,#ffffff);border:1px solid #e5e7eb;border-radius:14px;padding:14px}
+.panel{display:none}
+.panel.active{display:block}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.portal-body.contrast-mode{background:#1a1a1a;color:#fff}
+.portal-body.contrast-mode .section-card,.portal-body.contrast-mode .portal-sidebar{background:#262626 !important}
+body.motion-reduced *,.motion-reduced *::before,.motion-reduced *::after{animation:none !important;transition:none !important}
+body.enhanced-focus *:focus-visible{outline:4px solid #f0c14b !important;outline-offset:4px !important}
+</style>
+<link href="muhammadiyah-aisyiyah-theme.css" rel="stylesheet"/>
+<link href="accessibility-suite.css" rel="stylesheet"/>
+<script src="accessibility-suite.js" defer></script>
+<link href="portal-rubric-theme.css" rel="stylesheet"/>
+<script src="portal-rubric.js" defer></script>
+</head>
+<body class="portal-body flex h-screen overflow-hidden" role="application" aria-label="Portal Orang Tua">
+<a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+<div id="a11y-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+<!-- Accessibility Control Panel -->
+<div class="fixed bottom-6 right-6 z-50 flex flex-col gap-2" role="toolbar" aria-label="Pengaturan Aksesibilitas">
+<button onclick="toggleContrast()" aria-label="Mode Kontras Tinggi" class="w-12 h-12 rounded-xl bg-primary text-white shadow-lg hover:scale-110 transition-all flex items-center justify-center"><span class="material-symbols-rounded text-xl">contrast</span></button>
+<button onclick="toggleFocus()" aria-label="Perbesar Indikator Fokus" class="w-12 h-12 rounded-xl bg-white border text-on-surface shadow-lg hover:bg-primary hover:text-white transition-all flex items-center justify-center"><span class="material-symbols-rounded text-xl">center_focus_strong</span></button>
+<button onclick="toggleMotion()" aria-label="Nonaktifkan Animasi" class="w-12 h-12 rounded-xl bg-tertiary text-white shadow-lg hover:scale-110 transition-all flex items-center justify-center"><span class="material-symbols-rounded text-xl">animation</span></button>
+<button onclick="adjustFontSize(15)" aria-label="Perbesar Font" class="w-12 h-12 rounded-xl bg-white border text-on-surface shadow-lg hover:bg-primary hover:text-white transition-all flex items-center justify-center"><span class="material-symbols-rounded text-xl">text_increase</span></button>
+<button onclick="adjustFontSize(-15)" aria-label="Perkecil Font" class="w-12 h-12 rounded-xl bg-white border text-on-surface shadow-lg hover:bg-primary hover:text-white transition-all flex items-center justify-center"><span class="material-symbols-rounded text-xl">text_decrease</span></button>
+</div>
+
+<aside class="portal-sidebar w-72 bg-white border-r flex flex-col h-full" role="navigation" aria-label="Menu Portal Orang Tua">
+  <div class="p-4 border-b">
+    <a href="index.html" class="flex items-center gap-3 mb-4" aria-label="Kembali ke Beranda">
+      <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center"><span class="material-symbols-rounded text-white" aria-hidden="true">school</span></div>
+      <div><p class="font-bold text-primary">Digital Muhammadiyah</p><p class="text-xs text-muted">Portal Orang Tua</p></div>
+    </a>
+    <div class="p-3 bg-rose-50 rounded-xl border border-rose-100" role="status">
+      <p class="font-bold text-sm">Wali dari Ahmad Pratama</p>
+      <p class="text-xs text-muted">Kelas 8A • SMP • Tahun ajaran 2024/2025</p>
+    </div>
+  </div>
+
+  <nav class="flex-1 p-3 space-y-1 overflow-y-auto" role="menubar" aria-label="Navigasi Orang Tua">
+    <button class="nav-link active" data-target="ringkasan" role="menuitem" aria-selected="true"><span class="material-symbols-rounded" aria-hidden="true">dashboard</span><span>Ringkasan</span></button>
+    <button class="nav-link" data-target="akademik" role="menuitem"><span class="material-symbols-rounded" aria-hidden="true">school</span><span>Akademik Anak</span></button>
+    <button class="nav-link" data-target="kehadiran" role="menuitem"><span class="material-symbols-rounded" aria-hidden="true">how_to_reg</span><span>Kehadiran</span></button>
+    <button class="nav-link" data-target="tugas" role="menuitem"><span class="material-symbols-rounded" aria-hidden="true">assignment</span><span>Status Tugas</span></button>
+    <button class="nav-link" data-target="keuangan" role="menuitem"><span class="material-symbols-rounded" aria-hidden="true">payments</span><span>Keuangan</span></button>
+    <button class="nav-link" data-target="komunikasi" role="menuitem"><span class="material-symbols-rounded" aria-hidden="true">chat</span><span>Komunikasi Guru</span></button>
+    <button class="nav-link" data-target="pengumuman" role="menuitem"><span class="material-symbols-rounded" aria-hidden="true">campaign</span><span>Pengumuman</span></button>
+    <button class="nav-link" data-target="rencana" role="menuitem"><span class="material-symbols-rounded" aria-hidden="true">event_note</span><span>Rencana Lanjut</span></button>
+  </nav>
+
+  <div class="p-3 border-t"><a href="index.html" class="nav-link hover:bg-red-50 hover:text-red-600" role="menuitem"><span class="material-symbols-rounded" aria-hidden="true">logout</span><span>Keluar</span></a></div>
+</aside>
+
+<main id="main-content" class="portal-main flex-1 overflow-y-auto p-6" role="main" aria-label="Konten Utama">
+  <header class="portal-header">
+    <h1 id="page-title" class="text-2xl font-bold" tabindex="-1">Dashboard Monitoring Orang Tua</h1>
+    <p class="text-sm text-muted">Klik menu di kiri agar informasi tampil per bagian secara rapi.</p>
+  </header>
+
+  <div class="portal-toolbar" role="status" aria-live="polite">
+    <span class="portal-chip"><span class="material-symbols-rounded text-sm" aria-hidden="true">monitor_heart</span>Pantauan Harian</span>
+    <span class="portal-chip"><span class="material-symbols-rounded text-sm" aria-hidden="true">sms</span>2 Pesan Baru</span>
+    <span class="portal-chip"><span class="material-symbols-rounded text-sm" aria-hidden="true">payments</span>Tagihan Rp450.000</span>
+  </div>
+
+  <section id="panel-ringkasan" class="panel active" role="region" aria-labelledby="ringkasan-ortu">
+    <div class="section-card p-6 bg-gradient-to-r from-tertiary to-[#9b5567] text-white">
+      <h2 class="text-2xl font-bold">Ringkasan Monitoring</h2>
+      <p class="text-white/80 text-sm mt-1">Pantau nilai, kehadiran, tugas, dan komunikasi anak secara real-time.</p>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
+        <div class="kpi"><p class="text-xs text-muted">Rata-rata Nilai</p><p class="text-2xl font-bold text-tertiary">87.5</p></div>
+        <div class="kpi"><p class="text-xs text-muted">Kehadiran</p><p class="text-2xl font-bold text-secondary">96%</p></div>
+        <div class="kpi"><p class="text-xs text-muted">Tugas Belum Selesai</p><p class="text-2xl font-bold text-orange-600">2</p></div>
+        <div class="kpi"><p class="text-xs text-muted">Tagihan Bulan Ini</p><p class="text-2xl font-bold text-primary">Rp450k</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-akademik" class="panel section-card p-6">
+    <h2 class="font-bold text-lg mb-4">Akademik Anak (Detail)</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead><tr class="border-b"><th class="text-left py-2">Mapel</th><th class="text-left py-2">UH</th><th class="text-left py-2">UTS</th><th class="text-left py-2">Proyek</th><th class="text-left py-2">Rata-rata</th><th class="text-left py-2">Catatan Guru</th></tr></thead>
+        <tbody>
+          <tr class="border-b"><td class="py-2">Matematika</td><td>86</td><td>89</td><td>90</td><td class="font-semibold text-primary">88</td><td>Konsisten baik</td></tr>
+          <tr class="border-b"><td class="py-2">IPA</td><td>84</td><td>86</td><td>85</td><td class="font-semibold text-primary">85</td><td>Perlu ketelitian teori</td></tr>
+          <tr class="border-b"><td class="py-2">B. Indonesia</td><td>92</td><td>90</td><td>94</td><td class="font-semibold text-primary">92</td><td>Sangat baik</td></tr>
+          <tr><td class="py-2">B. Inggris</td><td>80</td><td>82</td><td>84</td><td class="font-semibold text-primary">82</td><td>Tingkatkan speaking</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="panel-kehadiran" class="panel section-card p-6">
+    <h2 class="font-bold text-lg mb-4">Kehadiran Bulanan</h2>
+    <div class="grid md:grid-cols-4 gap-4">
+      <div class="kpi text-center"><p class="text-xs text-muted">Hadir</p><p class="text-2xl font-bold text-primary">112</p></div>
+      <div class="kpi text-center"><p class="text-xs text-muted">Izin</p><p class="text-2xl font-bold text-secondary">3</p></div>
+      <div class="kpi text-center"><p class="text-xs text-muted">Sakit</p><p class="text-2xl font-bold text-tertiary">2</p></div>
+      <div class="kpi text-center"><p class="text-xs text-muted">Alpa</p><p class="text-2xl font-bold text-red-600">0</p></div>
+    </div>
+  </section>
+
+  <section id="panel-tugas" class="panel section-card p-6">
+    <h2 class="font-bold text-lg mb-4">Status Tugas Anak</h2>
+    <div class="space-y-3">
+      <div class="border rounded-xl p-4"><p class="font-medium">Matematika • Persamaan Linear Dua Variabel</p><p class="text-sm text-muted">Belum dikumpulkan • Deadline 2 hari lagi</p></div>
+      <div class="border rounded-xl p-4"><p class="font-medium">IPA • Poster Sistem Pencernaan</p><p class="text-sm text-muted">Proses pengerjaan • Deadline 5 hari lagi</p></div>
+      <div class="border rounded-xl p-4"><p class="font-medium">Bahasa Indonesia • Ringkasan Bacaan</p><p class="text-sm text-muted">Selesai • Nilai 90</p></div>
+    </div>
+  </section>
+
+  <section id="panel-keuangan" class="panel section-card p-6">
+    <h2 class="font-bold text-lg mb-4">Keuangan Sekolah</h2>
+    <div class="space-y-3">
+      <div class="border rounded-xl p-4 flex items-center justify-between gap-3">
+        <div><p class="font-medium">SPP Maret 2026</p><p class="text-sm text-muted">Nominal: Rp450.000 • Jatuh tempo: 10 Maret</p></div>
+        <button class="px-3 py-2 bg-primary text-white rounded-lg text-xs">Bayar Sekarang</button>
+      </div>
+      <div class="border rounded-xl p-4"><p class="font-medium">Riwayat Pembayaran</p><p class="text-sm text-muted">Februari 2026 • Lunas • Rp450.000</p></div>
+    </div>
+  </section>
+
+  <section id="panel-komunikasi" class="panel section-card p-6">
+    <h2 class="font-bold text-lg mb-4">Komunikasi Guru</h2>
+    <div class="space-y-3">
+      <div class="border rounded-xl p-4"><p class="font-medium">Budi Santoso, M.Pd</p><p class="text-sm text-muted">Mohon dampingi latihan matematika 20 menit per hari minggu ini.</p></div>
+      <div class="border rounded-xl p-4"><p class="font-medium">Wali Kelas 8A</p><p class="text-sm text-muted">Pertemuan orang tua murid Jumat, pukul 09.00.</p></div>
+    </div>
+  </section>
+
+  <section id="panel-pengumuman" class="panel section-card p-6">
+    <h2 class="font-bold text-lg mb-4">Pengumuman Sekolah</h2>
+    <div class="space-y-3">
+      <div class="border rounded-xl p-4"><p class="font-medium">Libur Nasional</p><p class="text-sm text-muted">Kegiatan belajar libur pada tanggal 1 April.</p></div>
+      <div class="border rounded-xl p-4"><p class="font-medium">Tryout Internal</p><p class="text-sm text-muted">Tryout dilaksanakan minggu depan untuk kelas 8 dan 9.</p></div>
+    </div>
+  </section>
+
+  <section id="panel-rencana" class="panel section-card p-6">
+    <h2 class="font-bold text-lg mb-4">Rencana Tindak Lanjut Orang Tua</h2>
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="border rounded-xl p-4"><p class="font-medium">Akademik</p><p class="text-sm text-muted">Jadwalkan 30 menit belajar mandiri matematika setiap malam.</p></div>
+      <div class="border rounded-xl p-4"><p class="font-medium">Disiplin</p><p class="text-sm text-muted">Pastikan persiapan sekolah selesai malam sebelumnya.</p></div>
+      <div class="border rounded-xl p-4"><p class="font-medium">Komunikasi</p><p class="text-sm text-muted">Cek portal minimal 3 kali seminggu untuk notifikasi baru.</p></div>
+      <div class="border rounded-xl p-4"><p class="font-medium">Kesejahteraan</p><p class="text-sm text-muted">Jaga pola tidur 8 jam agar konsentrasi optimal.</p></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+let fontSize = 100;
+let isContrast = false;
+let isEnhancedFocus = false;
+let isMotionReduced = false;
+const a11yStatus = document.getElementById('a11y-status');
+const body = document.body;
+
+function announce(msg) {
+  if (!a11yStatus) return;
+  a11yStatus.textContent = '';
+  setTimeout(() => { a11yStatus.textContent = msg; }, 50);
+}
+
+const pageTitle = document.getElementById('page-title');
+const navLinks = document.querySelectorAll('.nav-link[data-target]');
+const panels = document.querySelectorAll('.panel');
+const titles = {
+  ringkasan: 'Dashboard Monitoring Orang Tua',
+  akademik: 'Akademik Anak',
+  kehadiran: 'Kehadiran',
+  tugas: 'Status Tugas',
+  keuangan: 'Keuangan',
+  komunikasi: 'Komunikasi Guru',
+  pengumuman: 'Pengumuman',
+  rencana: 'Rencana Tindak Lanjut',
+};
+
+function openPanel(target) {
+  navLinks.forEach((link) => {
+    const isActive = link.dataset.target === target;
+    link.classList.toggle('active', isActive);
+    link.setAttribute('aria-selected', String(isActive));
+  });
+  panels.forEach((panel) => panel.classList.toggle('active', panel.id === `panel-${target}`));
+  pageTitle.textContent = titles[target] || 'Portal Orang Tua';
+  pageTitle.focus();
+  announce('Halaman ' + titles[target] + ' ditampilkan');
+}
+
+navLinks.forEach((link) => {
+  link.addEventListener('click', () => openPanel(link.dataset.target));
+});
+
+function toggleContrast() {
+  isContrast = !isContrast;
+  body.classList.toggle('contrast-mode', isContrast);
+  announce(isContrast ? 'Mode kontras tinggi aktif' : 'Mode kontras tinggi nonaktif');
+}
+
+function toggleFocus() {
+  isEnhancedFocus = !isEnhancedFocus;
+  body.classList.toggle('enhanced-focus', isEnhancedFocus);
+  announce(isEnhancedFocus ? 'Indikator fokus diperbesar' : 'Indikator fokus normal');
+}
+
+function toggleMotion() {
+  isMotionReduced = !isMotionReduced;
+  body.classList.toggle('motion-reduced', isMotionReduced);
+  announce(isMotionReduced ? 'Animasi dinonaktifkan' : 'Animasi diaktifkan');
+}
+
+function adjustFontSize(delta) {
+  fontSize = Math.max(70, Math.min(150, fontSize + delta));
+  body.style.fontSize = fontSize + '%';
+  announce('Ukuran font ' + fontSize + '%');
+}
+
+const ortuParams = new URLSearchParams(window.location.search);
+const ortuJenjang = ortuParams.get('jenjang');
+const ortuSekolah = ortuParams.get('sekolah');
+
+if (ortuJenjang) {
+  pageTitle.textContent = `Dashboard Monitoring Orang Tua - ${ortuJenjang}`;
+}
+
+if (ortuSekolah) {
+  const ortuInfo = document.querySelector('.p-3.bg-rose-50.rounded-xl.border.border-rose-100 .text-xs.text-muted');
+  if (ortuInfo) {
+    ortuInfo.textContent = `Sekolah Tujuan: ${ortuSekolah}`;
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.altKey && e.key >= '1' && e.key <= '8') {
+    const idx = parseInt(e.key) - 1;
+    const targets = ['ringkasan', 'akademik', 'kehadiran', 'tugas', 'keuangan', 'komunikasi', 'pengumuman', 'rencana'];
+    if (targets[idx]) openPanel(targets[idx]);
+  }
+});
+
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  body.classList.add('motion-reduced');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Portal Siswa Digital Muhammadiyah - Akses nilai, tugas, materi, dan jadwal akademik"/>
+<title>Portal Siswa - Digital Muhammadiyah School</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="responsive-dashboard.css" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        primary: "#00503a",
+        secondary: "#2d5a7b",
+        tertiary: "#8b4557",
+        accent: "#f0c14b",
+        muted: "#6b7280",
+      },
+      fontFamily: {
+        display: ["Outfit", "sans-serif"],
+        body: ["Space Grotesk", "sans-serif"],
+      },
+    },
+  },
+}
+</script>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Space Grotesk',sans-serif;background:#f8faf9}
+h1,h2,h3,h4{font-family:'Outfit',sans-serif}
+.skip-link{position:absolute;top:-40px;left:0;background:#00503a;color:white;padding:8px 16px;z-index:100;transition:top .3s}
+.skip-link:focus{top:0}
+:focus-visible{outline:3px solid #f0c14b;outline-offset:2px}
+.nav-link{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;transition:.2s;color:#6b7280;width:100%;text-align:left;border:none;cursor:pointer;background:transparent;text-decoration:none}
+.nav-link:hover{background:#e8f0ed;color:#00503a}
+.nav-link.active{background:#00503a;color:#fff}
+.nav-link:focus-visible{outline:3px solid #f0c14b;outline-offset:2px;box-shadow:0 0 0 5px rgba(240,193,75,0.3)}
+.section-card{background:#fff;border-radius:18px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.kpi{background:linear-gradient(135deg,#f1f5f4,#ffffff);border:1px solid #e5e7eb;border-radius:14px;padding:14px}
+.panel{display:none}
+.panel.active{display:block}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.portal-body.contrast-mode{background:#1a1a1a;color:#fff}
+.portal-body.contrast-mode .section-card,.portal-body.contrast-mode .portal-sidebar{background:#262626 !important}
+.portal-body.contrast-mode .nav-link{color:#fff !important}
+.portal-body.contrast-mode .nav-link:hover,.portal-body.contrast-mode .nav-link.active{background:#00503a !important}
+body.motion-reduced *,.motion-reduced *::before,.motion-reduced *::after{animation:none !important;transition:none !important}
+body.enhanced-focus *:focus-visible{outline:4px solid #f0c14b !important;outline-offset:4px !important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+</style>
+<link href="muhammadiyah-aisyiyah-theme.css" rel="stylesheet"/>
+<link href="accessibility-suite.css" rel="stylesheet"/>
+<script src="accessibility-suite.js" defer></script>
+<link href="portal-rubric-theme.css" rel="stylesheet"/>
+<script src="portal-rubric.js" defer></script>
+</head>
+<body class="portal-body flex h-screen overflow-hidden" role="application" aria-label="Portal Akademik Siswa">
+<a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+<div id="a11y-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+<!-- Accessibility Control Panel -->
+<div class="fixed bottom-6 right-6 z-50 flex flex-col gap-2" role="toolbar" aria-label="Pengaturan Aksesibilitas">
+<button onclick="toggleContrast()" aria-label="Mode Kontras Tinggi" class="w-12 h-12 rounded-xl bg-primary text-white shadow-lg hover:scale-110 transition-all flex items-center justify-center"><span class="material-symbols-rounded text-xl">contrast</span></button>
+<button onclick="toggleFocus()" aria-label="Perbesar Indikator Fokus" class="w-12 h-12 rounded-xl bg-white border text-on-surface shadow-lg hover:bg-primary hover:text-white transition-all flex items-center justify-center"><span class="material-symbols-rounded text-xl">center_focus_strong</span></button>
+<button onclick="toggleMotion()" aria-label="Nonaktifkan Animasi" class="w-12 h-12 rounded-xl bg-tertiary text-white shadow-lg hover:scale-110 transition-all flex items-center justify-center"><span class="material-symbols-rounded text-xl">animation</span></button>
+<button onclick="adjustFontSize(15)" aria-label="Perbesar Font" class="w-12 h-12 rounded-xl bg-white border text-on-surface shadow-lg hover:bg-primary hover:text-white transition-all flex items-center justify-center"><span class="material-symbols-rounded text-xl">text_increase</span></button>
+<button onclick="adjustFontSize(-15)" aria-label="Perkecil Font" class="w-12 h-12 rounded-xl bg-white border text-on-surface shadow-lg hover:bg-primary hover:text-white transition-all flex items-center justify-center"><span class="material-symbols-rounded text-xl">text_decrease</span></button>
+</div>
+
+<aside class="portal-sidebar w-72 bg-white border-r flex flex-col h-full" role="navigation" aria-label="Menu Portal Siswa">
+  <div class="p-4 border-b">
+    <a href="index.html" class="flex items-center gap-3 mb-4" aria-label="Kembali ke Beranda">
+      <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center"><span class="material-symbols-rounded text-white" aria-hidden="true">school</span></div>
+      <div><p class="font-bold text-primary">Digital Muhammadiyah</p><p class="text-xs text-muted">Portal Siswa</p></div>
+    </a>
+    <div class="p-3 bg-green-50 rounded-xl border border-green-100" role="status">
+      <p class="font-bold text-sm">Ahmad Pratama</p>
+      <p class="text-xs text-muted">Kelas 8A • SMP • NISN 0098877611</p>
+    </div>
+  </div>
+
+  <nav class="flex-1 p-3 space-y-1 overflow-y-auto" role="menubar" aria-label="Navigasi Utama">
+    <button class="nav-link active" data-target="ringkasan" role="menuitem" aria-selected="true"><span class="material-symbols-rounded" aria-hidden="true">dashboard</span><span>Ringkasan</span></button>
+    <button class="nav-link" data-target="jadwal" role="menuitem"><span class="material-symbols-rounded" aria-hidden="true">calendar_month</span><span>Jadwal Mingguan</span></button>
+    <button class="nav-link" data-target="materi" role="menuitem"><span class="material-symbols-rounded" aria-hidden="true">menu_book</span><span>Materi Belajar</span></button>
+    <button class="nav-link" data-target="tugas" role="menuitem"><span class="material-symbols-rounded" aria-hidden="true">assignment</span><span>Tugas & Deadline</span></button>
+    <button class="nav-link" data-target="nilai" role="menuitem"><span class="material-symbols-rounded" aria-hidden="true">school</span><span>Nilai Detail</span></button>
+    <button class="nav-link" data-target="absensi" role="menuitem"><span class="material-symbols-rounded" aria-hidden="true">how_to_reg</span><span>Absensi Bulanan</span></button>
+    <button class="nav-link" data-target="pengembangan" role="menuitem"><span class="material-symbols-rounded" aria-hidden="true">trending_up</span><span>Pengembangan Diri</span></button>
+    <button class="nav-link" data-target="pesan" role="menuitem"><span class="material-symbols-rounded" aria-hidden="true">chat</span><span>Pesan & Notifikasi</span></button>
+    <button class="nav-link" data-target="profil" role="menuitem"><span class="material-symbols-rounded" aria-hidden="true">person</span><span>Profil Siswa</span></button>
+  </nav>
+
+  <div class="p-3 border-t"><a href="index.html" class="nav-link hover:bg-red-50 hover:text-red-600" role="menuitem"><span class="material-symbols-rounded" aria-hidden="true">logout</span><span>Keluar</span></a></div>
+</aside>
+
+<main id="main-content" class="portal-main flex-1 overflow-y-auto p-6" role="main" aria-label="Konten Utama">
+  <header class="portal-header">
+    <h1 id="page-title" class="text-2xl font-bold" tabindex="-1">Dashboard Akademik Siswa</h1>
+    <p class="text-sm text-muted">Pilih menu di kiri untuk menampilkan konten sesuai kebutuhan.</p>
+  </header>
+
+  <div class="portal-toolbar" role="status" aria-live="polite">
+    <span class="portal-chip"><span class="material-symbols-rounded text-sm" aria-hidden="true">task_alt</span>Target Pekan Ini</span>
+    <span class="portal-chip"><span class="material-symbols-rounded text-sm" aria-hidden="true">menu_book</span>6 Materi Baru</span>
+    <span class="portal-chip"><span class="material-symbols-rounded text-sm" aria-hidden="true">bolt</span>2 Deadline Dekat</span>
+  </div>
+
+  <section id="panel-ringkasan" class="panel active space-y-6" role="region" aria-labelledby="ringkasan-title">
+    <div class="section-card p-6 bg-gradient-to-r from-primary to-[#007255] text-white">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold">Ringkasan Semester Genap 2024/2025</h2>
+          <p class="text-white/80 text-sm mt-1">Fokus pekan ini: Matematika, IPA, dan ketepatan pengumpulan tugas.</p>
+        </div>
+        <button class="px-4 py-2 bg-white text-primary rounded-lg font-semibold text-sm" data-open-target="tugas">Lihat Tugas Prioritas</button>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
+        <div class="kpi"><p class="text-xs text-muted">Rata-rata Nilai</p><p class="text-2xl font-bold text-primary">87.5</p></div>
+        <div class="kpi"><p class="text-xs text-muted">Tugas Aktif</p><p class="text-2xl font-bold text-orange-600">5</p></div>
+        <div class="kpi"><p class="text-xs text-muted">Kehadiran</p><p class="text-2xl font-bold text-secondary">96%</p></div>
+        <div class="kpi"><p class="text-xs text-muted">Ranking Kelas</p><p class="text-2xl font-bold text-tertiary">#3</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-jadwal" class="panel section-card p-6">
+    <h2 class="font-bold text-lg mb-4">Jadwal Mingguan Detail</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead><tr class="border-b"><th class="text-left py-2">Hari</th><th class="text-left py-2">Jam</th><th class="text-left py-2">Mata Pelajaran</th><th class="text-left py-2">Guru</th><th class="text-left py-2">Ruang</th></tr></thead>
+        <tbody>
+          <tr class="border-b"><td class="py-2">Senin</td><td>07:00 - 08:30</td><td>Matematika</td><td>Budi Santoso, M.Pd</td><td>R.201</td></tr>
+          <tr class="border-b"><td class="py-2">Senin</td><td>09:00 - 10:30</td><td>IPA</td><td>Dra. Siti Aminah</td><td>Lab IPA</td></tr>
+          <tr class="border-b"><td class="py-2">Selasa</td><td>08:00 - 09:30</td><td>Bahasa Indonesia</td><td>Dr. Hasan</td><td>R.202</td></tr>
+          <tr><td class="py-2">Rabu</td><td>10:00 - 11:30</td><td>Bahasa Inggris</td><td>Dra. Maya</td><td>R.204</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="panel-materi" class="panel section-card p-6">
+    <h2 class="font-bold text-lg mb-4">Materi Belajar</h2>
+    <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
+      <article class="border rounded-xl p-4"><p class="font-medium">Matematika • Persamaan Linear</p><p class="text-sm text-muted mt-1">8 video, 4 PDF, 1 latihan mandiri</p></article>
+      <article class="border rounded-xl p-4"><p class="font-medium">IPA • Sistem Pencernaan</p><p class="text-sm text-muted mt-1">5 video praktikum, 2 rangkuman</p></article>
+      <article class="border rounded-xl p-4"><p class="font-medium">B. Indonesia • Teks Eksplanasi</p><p class="text-sm text-muted mt-1">3 modul bacaan, 1 kuis</p></article>
+      <article class="border rounded-xl p-4"><p class="font-medium">B. Inggris • Conversation</p><p class="text-sm text-muted mt-1">Audio dialog dan speaking tasks</p></article>
+      <article class="border rounded-xl p-4"><p class="font-medium">IPS • Dinamika Sosial</p><p class="text-sm text-muted mt-1">Rangkuman dan peta konsep</p></article>
+      <article class="border rounded-xl p-4"><p class="font-medium">PAI • Akhlak Pergaulan</p><p class="text-sm text-muted mt-1">E-book dan refleksi mingguan</p></article>
+    </div>
+  </section>
+
+  <section id="panel-tugas" class="panel section-card p-6">
+    <h2 class="font-bold text-lg mb-4">Tugas & Deadline</h2>
+    <div class="space-y-3">
+      <div class="border rounded-xl p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div><p class="font-medium">Matematika • Persamaan Linear Dua Variabel</p><p class="text-sm text-muted">Batas: 2 hari lagi • Bobot: 20%</p></div>
+        <div class="flex gap-2"><button class="px-3 py-2 bg-primary text-white rounded-lg text-xs">Kirim</button><button class="px-3 py-2 border rounded-lg text-xs">Detail</button></div>
+      </div>
+      <div class="border rounded-xl p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div><p class="font-medium">IPA • Poster Sistem Pencernaan</p><p class="text-sm text-muted">Batas: 5 hari lagi • Bobot: 15%</p></div>
+        <div class="flex gap-2"><button class="px-3 py-2 bg-primary text-white rounded-lg text-xs">Kirim</button><button class="px-3 py-2 border rounded-lg text-xs">Detail</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-nilai" class="panel section-card p-6">
+    <h2 class="font-bold text-lg mb-4">Nilai Detail per Komponen</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead><tr class="border-b"><th class="text-left py-2">Mapel</th><th class="text-left py-2">UH</th><th class="text-left py-2">UTS</th><th class="text-left py-2">Proyek</th><th class="text-left py-2">Rata-rata</th><th class="text-left py-2">Catatan</th></tr></thead>
+        <tbody>
+          <tr class="border-b"><td class="py-2">Matematika</td><td>86</td><td>89</td><td>90</td><td class="font-semibold text-primary">88</td><td>Konsisten baik</td></tr>
+          <tr class="border-b"><td class="py-2">IPA</td><td>84</td><td>86</td><td>85</td><td class="font-semibold text-primary">85</td><td>Perlu ketelitian teori</td></tr>
+          <tr class="border-b"><td class="py-2">B. Indonesia</td><td>92</td><td>90</td><td>94</td><td class="font-semibold text-primary">92</td><td>Sangat baik</td></tr>
+          <tr><td class="py-2">B. Inggris</td><td>80</td><td>82</td><td>84</td><td class="font-semibold text-primary">82</td><td>Tingkatkan speaking</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="panel-absensi" class="panel section-card p-6">
+    <h2 class="font-bold text-lg mb-4">Absensi Bulanan</h2>
+    <div class="grid md:grid-cols-4 gap-4">
+      <div class="kpi text-center"><p class="text-xs text-muted">Hadir</p><p class="text-2xl font-bold text-primary">112</p></div>
+      <div class="kpi text-center"><p class="text-xs text-muted">Izin</p><p class="text-2xl font-bold text-secondary">3</p></div>
+      <div class="kpi text-center"><p class="text-xs text-muted">Sakit</p><p class="text-2xl font-bold text-tertiary">2</p></div>
+      <div class="kpi text-center"><p class="text-xs text-muted">Alpa</p><p class="text-2xl font-bold text-red-600">0</p></div>
+    </div>
+  </section>
+
+  <section id="panel-pengembangan" class="panel section-card p-6">
+    <h2 class="font-bold text-lg mb-4">Pengembangan Diri & Ekstrakurikuler</h2>
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="border rounded-xl p-4"><p class="font-medium">Klub Robotik</p><p class="text-sm text-muted">Kehadiran: 9/10 • Proyek: Line Follower</p></div>
+      <div class="border rounded-xl p-4"><p class="font-medium">Tahfidz</p><p class="text-sm text-muted">Target Juz 30 • Progress: 78%</p></div>
+      <div class="border rounded-xl p-4"><p class="font-medium">Soft Skill</p><p class="text-sm text-muted">Kolaborasi: Baik • Komunikasi: Baik</p></div>
+      <div class="border rounded-xl p-4"><p class="font-medium">Rencana Pekan Depan</p><p class="text-sm text-muted">Fokus latihan soal HOTS Matematika dan IPA</p></div>
+    </div>
+  </section>
+
+  <section id="panel-pesan" class="panel section-card p-6">
+    <h2 class="font-bold text-lg mb-4">Pesan & Notifikasi</h2>
+    <div class="space-y-3">
+      <div class="border rounded-xl p-4"><p class="font-medium">Wali Kelas 8A</p><p class="text-sm text-muted">Harap membawa buku latihan tambahan pada Jumat.</p><p class="text-xs text-muted mt-1">2 jam lalu</p></div>
+      <div class="border rounded-xl p-4"><p class="font-medium">Admin Sekolah</p><p class="text-sm text-muted">SPP bulan ini jatuh tempo tanggal 10.</p><p class="text-xs text-muted mt-1">Kemarin</p></div>
+    </div>
+  </section>
+
+  <section id="panel-profil" class="panel section-card p-6">
+    <h2 class="font-bold text-lg mb-4">Profil Siswa</h2>
+    <div class="grid md:grid-cols-2 gap-4 text-sm">
+      <div class="border rounded-xl p-4"><p class="text-muted">Nama Lengkap</p><p class="font-medium" id="profil-nama">Ahmad Pratama</p></div>
+      <div class="border rounded-xl p-4"><p class="text-muted">NISN</p><p class="font-medium" id="profil-nisn">0098877611</p></div>
+      <div class="border rounded-xl p-4"><p class="text-muted">Jenjang</p><p class="font-medium" id="profil-jenjang">SMP / MTs</p></div>
+      <div class="border rounded-xl p-4"><p class="text-muted">Kelas</p><p class="font-medium">8A</p></div>
+      <div class="border rounded-xl p-4"><p class="text-muted">Sekolah Tujuan</p><p class="font-medium" id="profil-sekolah">SMP Muhammadiyah 2 Yogyakarta</p></div>
+      <div class="border rounded-xl p-4"><p class="text-muted">Asal Sekolah</p><p class="font-medium" id="profil-asal-sekolah">-</p></div>
+      <div class="border rounded-xl p-4"><p class="text-muted">Wali Kelas</p><p class="font-medium">Budi Santoso, M.Pd</p></div>
+      <div class="border rounded-xl p-4"><p class="text-muted">Orang Tua/Wali</p><p class="font-medium">Bapak Dedi Pratama</p></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+let fontSize = 100;
+let isContrast = false;
+let isEnhancedFocus = false;
+let isMotionReduced = false;
+const a11yStatus = document.getElementById('a11y-status');
+const body = document.body;
+
+function announce(msg) {
+  if (!a11yStatus) return;
+  a11yStatus.textContent = '';
+  setTimeout(() => { a11yStatus.textContent = msg; }, 50);
+}
+
+const pageTitle = document.getElementById('page-title');
+const navLinks = document.querySelectorAll('.nav-link[data-target]');
+const panels = document.querySelectorAll('.panel');
+const titles = {
+  ringkasan: 'Dashboard Akademik Siswa',
+  jadwal: 'Jadwal Mingguan',
+  materi: 'Materi Belajar',
+  tugas: 'Tugas & Deadline',
+  nilai: 'Nilai Detail',
+  absensi: 'Absensi Bulanan',
+  pengembangan: 'Pengembangan Diri',
+  pesan: 'Pesan & Notifikasi',
+  profil: 'Profil Siswa',
+};
+
+function openPanel(target) {
+  navLinks.forEach((link) => {
+    const isActive = link.dataset.target === target;
+    link.classList.toggle('active', isActive);
+    link.setAttribute('aria-selected', String(isActive));
+  });
+  panels.forEach((panel) => panel.classList.toggle('active', panel.id === `panel-${target}`));
+  pageTitle.textContent = titles[target] || 'Portal Siswa';
+  pageTitle.focus();
+  announce('Halaman ' + titles[target] + ' ditampilkan');
+}
+
+navLinks.forEach((link) => {
+  link.addEventListener('click', () => openPanel(link.dataset.target));
+});
+
+document.querySelectorAll('[data-open-target]').forEach((btn) => {
+  btn.addEventListener('click', () => openPanel(btn.dataset.openTarget));
+});
+
+function toggleContrast() {
+  isContrast = !isContrast;
+  body.classList.toggle('contrast-mode', isContrast);
+  announce(isContrast ? 'Mode kontras tinggi aktif' : 'Mode kontras tinggi nonaktif');
+}
+
+function toggleFocus() {
+  isEnhancedFocus = !isEnhancedFocus;
+  body.classList.toggle('enhanced-focus', isEnhancedFocus);
+  announce(isEnhancedFocus ? 'Indikator fokus diperbesar' : 'Indikator fokus normal');
+}
+
+function toggleMotion() {
+  isMotionReduced = !isMotionReduced;
+  body.classList.toggle('motion-reduced', isMotionReduced);
+  announce(isMotionReduced ? 'Animasi dinonaktifkan' : 'Animasi diaktifkan');
+}
+
+function adjustFontSize(delta) {
+  fontSize = Math.max(70, Math.min(150, fontSize + delta));
+  body.style.fontSize = fontSize + '%';
+  announce('Ukuran font ' + fontSize + '%');
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    announce('Tombol Escape ditekan');
+  }
+  if (e.altKey && e.key >= '1' && e.key <= '9') {
+    const idx = parseInt(e.key) - 1;
+    const targets = ['ringkasan', 'jadwal', 'materi', 'tugas', 'nilai', 'absensi', 'pengembangan', 'pesan', 'profil'];
+    if (targets[idx]) openPanel(targets[idx]);
+  }
+});
+
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  body.classList.add('motion-reduced');
+}
+
+const profileParams = new URLSearchParams(window.location.search);
+const profileJenjang = profileParams.get('jenjang');
+const profileSekolah = profileParams.get('sekolah');
+const profileAsalSekolah = profileParams.get('asalSekolah');
+
+if (profileJenjang) {
+  const el = document.getElementById('profil-jenjang');
+  if (el) el.textContent = profileJenjang;
+}
+
+if (profileSekolah) {
+  const el = document.getElementById('profil-sekolah');
+  if (el) el.textContent = profileSekolah;
+}
+
+if (profileAsalSekolah) {
+  const el = document.getElementById('profil-asal-sekolah');
+  if (el) el.textContent = profileAsalSekolah;
+}
+</script>
+</body>
+</html>
